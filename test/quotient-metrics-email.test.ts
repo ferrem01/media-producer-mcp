@@ -142,8 +142,8 @@ describe("quotient-metrics-email", () => {
       expect(after.values[1]).toBe("61.5%");
       expect(after.bars[3]).toBeGreaterThan(before.bars[3] * 1.5);
       // Recipients (index 1) now carries the dark underline, Metrics does not.
-      expect(after.active[1]).toBe("rgb(23, 23, 28)");
-      expect(after.active[0]).not.toBe("rgb(23, 23, 28)");
+      expect(after.active[1]).toBe("rgb(49, 35, 29)");
+      expect(after.active[0]).not.toBe("rgb(49, 35, 29)");
       // Scrub back: the value returns to its pre-count state.
       const back = await state(page, 3.9);
       expect(back.values[1]).toBe("44.1%");

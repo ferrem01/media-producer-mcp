@@ -84,7 +84,7 @@ function capWrapText(el, text) {
  */
 function runCapturePerformance(tl, container, data, ctx) {
   var root = container.querySelector('.cap-body') || container;
-  var accent = (data && data.accent) || '#393bf5';
+  var accent = (data && data.accent) || '#445BD1';
 
   var handlers = {
     'highlight': function (tl2, ctr, action, at) {
@@ -128,7 +128,7 @@ function runCapturePerformance(tl, container, data, ctx) {
           var cy = r.top - cr.top + r.height / 2;
           var rad = Math.max(r.width, r.height) * 0.75;
           veil.style.cssText = 'position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle ' +
-            rad + 'px at ' + cx + 'px ' + cy + 'px, transparent 0%, transparent 70%, rgba(10,10,18,0.55) 100%);';
+            rad + 'px at ' + cx + 'px ' + cy + 'px, transparent 0%, transparent 70%, rgba(49, 35, 29, 0.55) 100%);';
           root.appendChild(veil);
           gsap.to(veil, { opacity: 1, duration: 0.4, ease: 'power2.out' });
         }, null, at);
