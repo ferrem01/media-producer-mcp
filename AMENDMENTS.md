@@ -6,6 +6,19 @@ session can pick up mid-thread.
 
 ---
 
+## 2026-12-03 — A film longer than its recording renders its end card
+
+Marc, on the S2 render: "the final scene does not render... it just has the 2 of us
+in the video frozen." The film ran 99.9 s, but its single speaker recording (the
+master) was 94.7 s. `buildSpeakerBase` cut the base at the recording's end, and the
+final composite (`compositeContentOverlay`, `overlay ... shortest=1` plus
+`-shortest`) stops at the shorter input. The output's picture therefore ended at
+94.7 s, its sound ran on to 99.9 s, and players froze on the last camera frame
+over the end card's music. A single clip with no `fit` and no `trim_end` now
+holds its last frame (`tpad=stop_mode=clone`) and pads its sound with silence
+(`apad`), and `-t` caps both at the film's length. Test:
+`speaker-slots.test.ts` "a single recording shorter than the film".
+
 ## 2026-12-03 — The Quotient app mockups move to the 2026 brand
 
 Marc: "we might have to update all the Quotient components to the new brand." The

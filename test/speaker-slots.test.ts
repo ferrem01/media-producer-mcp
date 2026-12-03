@@ -81,4 +81,29 @@ describe("the speaker base covers the frame", () => {
     }
     fs.rmSync(dir, { recursive: true, force: true });
   }, 120000);
+
+  // An end card after the last word: the film runs longer than the recording.
+  // The base must still last the whole film, or the final composite (which
+  // stops at the shorter of base and content) cut the end card off and the
+  // player froze on the last camera frame (Marc, proj_a2d9d07c).
+  it.skipIf(!hasFfmpeg)("a single recording shorter than the film: the base holds its last frame, the sound pads with silence", async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "hold-"));
+    const take = path.join(dir, "take.mp4");
+    execFileSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y",
+      "-f", "lavfi", "-i", "color=c=white:s=160x90:r=30:d=2",
+      "-f", "lavfi", "-i", "sine=f=440:r=48000:d=2",
+      "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest", take]);
+    const out = path.join(dir, "base.mp4");
+    await buildSpeakerBase({ speakerTrack: { clips: [{ source: take }] } as any, totalDuration: 3.5, width: 160, height: 90, outputPath: out, workDir: dir });
+    const dur = (s: string) => parseFloat(execFileSync("ffprobe", ["-v", "error", "-select_streams", s, "-show_entries", "stream=duration", "-of", "csv=p=0", out]).toString());
+    expect(dur("v:0")).toBeGreaterThan(3.4);
+    expect(dur("a:0")).toBeGreaterThan(3.4);
+    // The held frame is the recording's last (white), not black.
+    const px = execFileSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-ss", "3.2", "-i", out, "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "gray", "-"]);
+    expect(px.reduce((a, b) => a + b, 0) / px.length).toBeGreaterThan(200);
+    // ...and the padding is silent.
+    const vol = spawnSync("ffmpeg", ["-hide_banner", "-ss", "2.3", "-i", out, "-af", "volumedetect", "-f", "null", "-"]).stderr.toString();
+    expect(parseFloat(vol.match(/max_volume: (-?[\d.]+)/)![1])).toBeLessThan(-60);
+    fs.rmSync(dir, { recursive: true, force: true });
+  }, 120000);
 });

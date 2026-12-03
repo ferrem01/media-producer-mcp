@@ -384,8 +384,18 @@ function buildSingleClipArgs(
   // cadence); normalise to a stable 30fps so the downstream overlay composite
   // and stitch see the same frame rate the black-canvas synth path uses.
   const setptsPrefix = fitSpeedFactor && fitSpeedFactor > 0 ? `setpts=${fitSpeedFactor.toFixed(6)}*PTS,fps=30,` : "";
+  // A film LONGER than its recording (an end card after the last word): the
+  // base must still run the whole film. The final composite stops at the
+  // shorter of base and content (overlay shortest=1), so a base that ended
+  // with the recording cut the film there and the player froze on the last
+  // camera frame under the end card's sound (Marc, proj_a2d9d07c: "the final
+  // scene does not render... the 2 of us in the video frozen"). Hold the last
+  // frame and pad the sound with silence; -t caps both at the film's length.
+  const padToFilm = !(fitSpeedFactor && fitSpeedFactor > 0) && trimEnd === undefined && totalDuration !== undefined;
+  const holdSuffix = padToFilm ? `,tpad=stop_mode=clone:stop_duration=${totalDuration}` : "";
+  if (padToFilm) args.push("-af", "apad");
   args.push(
-    "-vf", `${setptsPrefix}${coverToFrame(width, height)}`,
+    "-vf", `${setptsPrefix}${coverToFrame(width, height)}${holdSuffix}`,
     "-c:v", "libx264",
     "-preset", "medium",
     "-crf", "23",
