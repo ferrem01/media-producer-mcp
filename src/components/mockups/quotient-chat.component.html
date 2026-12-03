@@ -70,11 +70,11 @@
        over an arbitrary brand page. Borders here are 2px because Chromium
        ROUNDS 1.5px down to a computed 1px at DPR 1 (measured), which both
        thins the edge and forfeits the gate credit. */
-    border: 2px solid #dedcd6;
+    border: 2px solid #DEDBD9;
     border-radius: 14px;
-    box-shadow: 0 10px 32px rgba(23,23,28,0.16);
+    box-shadow: 0 10px 32px rgba(46, 42, 40, 0.16);
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    color: #1a1a1a;
+    color: #31231D;
     overflow: hidden;
   }
   .qch svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
@@ -84,34 +84,34 @@
     display: flex; align-items: center; justify-content: space-between;
     height: 48px; min-height: 48px;
     padding: 0 12px 0 4px;
-    border-bottom: 1px solid #efeeec;
+    border-bottom: 1px solid #F0EEEB;
   }
   .qch-tabrow { display: flex; align-items: center; height: 100%; min-width: 0; }
   .qch-tab {
     display: flex; align-items: center; gap: 8px;
     height: 100%; padding: 0 12px;
-    font-size: 13.5px; font-weight: 600; color: #1a1a1a;
+    font-size: 13.5px; font-weight: 600; color: #31231D;
     border-bottom: 2px solid transparent;
     white-space: nowrap; min-width: 0; cursor: pointer;
     position: relative; top: 1px;
   }
-  .qch-tab.active { border-bottom-color: #1a1a1a; }
-  .qch-tab:not(.active) { color: #6b6963; font-weight: 500; }
+  .qch-tab.active { border-bottom-color: #31231D; }
+  .qch-tab:not(.active) { color: #716762; font-weight: 500; }
   .qch-tab-label { overflow: hidden; text-overflow: ellipsis; max-width: 190px; }
-  .qch-tab-x { color: #6b6963; font-size: 15px; font-weight: 400; }
+  .qch-tab-x { color: #716762; font-size: 15px; font-weight: 400; }
   .qch-tab-spin {
     width: 14px; height: 14px; flex-shrink: 0;
-    color: #b9b7b1;
+    color: #B9B7B4;
     animation: qchSpin 1.6s linear infinite;
   }
   @keyframes qchSpin { to { transform: rotate(360deg); } }
-  .qch-tab-icons { display: flex; align-items: center; gap: 11px; color: #444; flex-shrink: 0; }
+  .qch-tab-icons { display: flex; align-items: center; gap: 11px; color: #4E423C; flex-shrink: 0; }
   .qch-ti { position: relative; display: flex; align-items: center; cursor: pointer; }
   .qch-ti svg { width: 16px; height: 16px; }
-  .qch-ti-close { font-size: 19px; color: #444; }
+  .qch-ti-close { font-size: 19px; color: #4E423C; }
   .qch-ti-badge {
     position: absolute; top: -7px; right: -7px;
-    background: #17171c; color: #fff;
+    background: #31231D; color: #fff;
     font-size: 9px; font-weight: 700;
     padding: 1px 4.5px; border-radius: 7px;
   }
@@ -119,7 +119,7 @@
   /* ── Messages ── */
   .qch-msgs { flex: 1; min-height: 0; overflow-y: auto; padding: 16px 18px; position: relative; }
   .qch-msgs::-webkit-scrollbar { width: 5px; }
-  .qch-msgs::-webkit-scrollbar-thumb { background: #dcdad4; border-radius: 3px; }
+  .qch-msgs::-webkit-scrollbar-thumb { background: #DCDAD7; border-radius: 3px; }
 
   /* ── Full-screen thread mode (data.mode: 'full'): the real app's expanded
      view -- content rides a centered column with roomier type; the composer
@@ -156,31 +156,31 @@
   .qch.is-full .qch-mic { width: 18px; height: 18px; }
   .qch.is-full .qch-ti:nth-child(3) { display: none; }
   /* Inline bold card titles + blue links (the real thread's row anatomy). */
-  .qch-cc-title-inline { color: #1a1a1a; font-weight: 600; }
+  .qch-cc-title-inline { color: #31231D; font-weight: 600; }
   .qch-cc-verb { flex-wrap: wrap; }
-  .qch-link { color: #2f6fed; }
+  .qch-link { color: #445BD1; }
 
   /* Error line: circled-x + muted text (the real thread's failure row). */
   .qch-error { display: flex; align-items: center; gap: 8px; margin: 14px 0 6px;
-    font-size: 13.5px; color: #6b6963; }
+    font-size: 13.5px; color: #716762; }
   .qch.is-full .qch-error { font-size: 15.5px; }
-  .qch-error svg { width: 17px; height: 17px; flex-shrink: 0; stroke: #6b6963; fill: none;
+  .qch-error svg { width: 17px; height: 17px; flex-shrink: 0; stroke: #716762; fill: none;
     stroke-width: 1.7; stroke-linecap: round; }
 
   /* Search-results card: "[mag] All Email Components" + result rows. */
-  .qch-search { margin: 14px 0; border: 1.5px solid #e6e4de; border-radius: 12px;
+  .qch-search { margin: 14px 0; border: 1.5px solid #E6E3E1; border-radius: 12px;
     padding: 6px 10px 10px; background: #fff; }
   .qch-search-head { display: flex; align-items: center; gap: 8px; padding: 8px 4px;
-    font-size: 14.5px; font-weight: 600; color: #1a1a1a; }
-  .qch-search-head svg { width: 16px; height: 16px; stroke: #6b6963; fill: none;
+    font-size: 14.5px; font-weight: 600; color: #31231D; }
+  .qch-search-head svg { width: 16px; height: 16px; stroke: #716762; fill: none;
     stroke-width: 2; stroke-linecap: round; }
   .qch-search-row { display: flex; gap: 10px; align-items: flex-start;
-    border: 1.5px solid #eceae4; border-radius: 10px; padding: 9px 12px; margin-top: 6px; }
-  .qch-search-ico { width: 28px; height: 28px; border-radius: 7px; background: #f6f5f1;
+    border: 1.5px solid #ECEAE7; border-radius: 10px; padding: 9px 12px; margin-top: 6px; }
+  .qch-search-ico { width: 28px; height: 28px; border-radius: 7px; background: #F7F4F2;
     display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-  .qch-search-ico svg { width: 15px; height: 15px; stroke: #55534e; fill: none; stroke-width: 1.8; }
-  .qch-search-rt { font-size: 13.5px; font-weight: 600; color: #1a1a1a; }
-  .qch-search-rd { font-size: 12.5px; color: #6b6963; margin-top: 1px;
+  .qch-search-ico svg { width: 15px; height: 15px; stroke: #5C514B; fill: none; stroke-width: 1.8; }
+  .qch-search-rt { font-size: 13.5px; font-weight: 600; color: #31231D; }
+  .qch-search-rd { font-size: 12.5px; color: #716762; margin-top: 1px;
     overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
   .qch.is-full .qch-search-head { font-size: 16px; }
   .qch.is-full .qch-search-rt { font-size: 15px; }
@@ -200,36 +200,36 @@
      rounding. The result card is the ANSWER -- it should read as a lifted
      object anyway, so it gets a tinted fill, a 2px edge and a real shadow
      rather than the thinnest thing that would clear the gate. */
-  .qch-chart { margin: 14px 0; border: 2px solid #e2e0d9; border-radius: 12px;
-    padding: 6px 12px 12px; background: #fdfdfb;
-    box-shadow: 0 2px 10px rgba(26, 26, 26, 0.06); }
+  .qch-chart { margin: 14px 0; border: 2px solid #E2DFDD; border-radius: 12px;
+    padding: 6px 12px 12px; background: #FDFBF8;
+    box-shadow: 0 2px 10px rgba(46, 42, 40, 0.06); }
   .qch-chart-head { display: flex; align-items: center; gap: 6px; padding: 8px 2px 2px;
-    font-size: 13px; color: #6b6963; }
-  .qch-chart-title { font-size: 14.5px; font-weight: 600; color: #1a1a1a;
+    font-size: 13px; color: #716762; }
+  .qch-chart-title { font-size: 14.5px; font-weight: 600; color: #31231D;
     margin: 2px 2px 10px; }
   .qch-chart-kpis { display: flex; gap: 10px; margin-bottom: 12px; }
-  .qch-kpi { flex: 1; border: 1.5px solid #eceae4; border-radius: 10px; padding: 8px 10px; }
-  .qch-kpi-val { font-size: 19px; font-weight: 700; color: #1a1a1a;
+  .qch-kpi { flex: 1; border: 1.5px solid #ECEAE7; border-radius: 10px; padding: 8px 10px; }
+  .qch-kpi-val { font-size: 19px; font-weight: 700; color: #31231D;
     letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
-  .qch-kpi-lab { font-size: 11.5px; color: #6b6963; margin-top: 1px;
+  .qch-kpi-lab { font-size: 11.5px; color: #716762; margin-top: 1px;
     overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .qch-kpi-delta { font-size: 11px; font-weight: 700; color: var(--mp-color-primary, #393bf5);
+  .qch-kpi-delta { font-size: 11px; font-weight: 700; color: var(--mp-color-primary, #445BD1);
     margin-top: 3px; }
   .qch-bar-row { display: grid; grid-template-columns: 92px 1fr auto; gap: 9px;
     align-items: center; margin-top: 7px; }
-  .qch-bar-lab { font-size: 12.5px; color: #55534e; text-align: right;
+  .qch-bar-lab { font-size: 12.5px; color: #5C514B; text-align: right;
     overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .qch-bar-track { height: 16px; border-radius: 5px; background: #f4f3ef; overflow: hidden; }
+  .qch-bar-track { height: 16px; border-radius: 5px; background: #F5F3F0; overflow: hidden; }
   .qch-bar-fill { height: 100%; width: 0%; border-radius: 5px;
-    background: linear-gradient(90deg, var(--mp-color-primary, #393bf5), #6366f9); }
-  .qch-bar-val { font-size: 12.5px; font-weight: 700; color: #1a1a1a;
+    background: linear-gradient(90deg, var(--mp-color-primary, #445BD1), #445BD1); }
+  .qch-bar-val { font-size: 12.5px; font-weight: 700; color: #31231D;
     font-variant-numeric: tabular-nums; min-width: max-content; }
   .qch-chart-svg { display: block; width: 100%; height: 92px; overflow: visible; }
-  .qch-chart-line { fill: none; stroke: var(--mp-color-primary, #393bf5);
+  .qch-chart-line { fill: none; stroke: var(--mp-color-primary, #445BD1);
     stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-  .qch-chart-area { fill: rgba(57, 59, 245, 0.10); stroke: none; }
+  .qch-chart-area { fill: rgba(68, 91, 209, 0.10); stroke: none; }
   .qch-chart-xlab { display: flex; justify-content: space-between; margin-top: 4px;
-    font-size: 11px; color: #6b6963; }
+    font-size: 11px; color: #716762; }
   .qch.is-full .qch-chart-title { font-size: 16px; }
   .qch.is-full .qch-kpi-val { font-size: 22px; }
   .qch.is-full .qch-bar-lab, .qch.is-full .qch-bar-val { font-size: 14px; }
@@ -237,24 +237,24 @@
   /* To-do list card: 'Created to-do list' + progress ring + task rows. */
   .qch-todo { margin: 14px 0; }
   .qch-todo-head { display: flex; align-items: center; gap: 8px; padding: 8px 2px;
-    font-size: 14.5px; font-weight: 600; color: #1a1a1a; }
-  .qch-todo-chev { width: 15px; height: 15px; stroke: #6b6963; }
+    font-size: 14.5px; font-weight: 600; color: #31231D; }
+  .qch-todo-chev { width: 15px; height: 15px; stroke: #716762; }
   .qch-todo-prog { margin-left: auto; display: flex; align-items: center; gap: 6px;
-    font-size: 13.5px; font-weight: 600; color: #55534e; }
-  .qch-todo-prog svg { width: 17px; height: 17px; stroke: #55534e; stroke-width: 2.4; }
-  .qch-todo-body { border: 1.5px solid #eceae4; border-radius: 12px; background: #fff;
-    padding: 6px 14px; box-shadow: 0 2px 10px rgba(23,23,28,0.05); }
+    font-size: 13.5px; font-weight: 600; color: #5C514B; }
+  .qch-todo-prog svg { width: 17px; height: 17px; stroke: #5C514B; stroke-width: 2.4; }
+  .qch-todo-body { border: 1.5px solid #ECEAE7; border-radius: 12px; background: #fff;
+    padding: 6px 14px; box-shadow: 0 2px 10px rgba(46, 42, 40, 0.05); }
   .qch-todo-item { display: flex; align-items: center; gap: 10px; padding: 9px 2px;
-    font-size: 14px; color: #2a2926; }
+    font-size: 14px; color: #342620; }
   .qch-todo-item svg { width: 18px; height: 18px; flex-shrink: 0; display: none; }
-  .qch-todo-item .qti-next { stroke: #2a2926; }
-  .qch-todo-item .qti-dash { stroke: #b9b7b1; }
-  .qch-todo-item .qti-done { stroke: #4b7bf5; }
+  .qch-todo-item .qti-next { stroke: #342620; }
+  .qch-todo-item .qti-dash { stroke: #B9B7B4; }
+  .qch-todo-item .qti-done { stroke: #445BD1; }
   .qch-todo-item.is-next .qti-next { display: block; }
   .qch-todo-item.is-next .qti-text { font-weight: 600; }
   .qch-todo-item.is-todo .qti-dash { display: block; }
   .qch-todo-item.is-done .qti-done { display: block; }
-  .qch-todo-item.is-done .qti-text { color: #8a887f; }
+  .qch-todo-item.is-done .qti-text { color: #8F8782; }
   .qch.is-full .qch-todo-head { font-size: 16px; }
   .qch.is-full .qch-todo-item { font-size: 15.5px; padding: 10px 2px; }
 
@@ -269,10 +269,10 @@
   .qch-verb { margin: 14px 0 6px; }
   .qch-verb-row {
     display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
-    font-size: 13.5px; color: #6b6963;
+    font-size: 13.5px; color: #716762;
   }
-  .qch-verb-row .qch-vtitle { color: #1f1e1b; font-weight: 600; }
-  .qch-verb-title { font-size: 14.5px; font-weight: 600; margin-top: 5px; color: #1a1a1a; }
+  .qch-verb-row .qch-vtitle { color: #31231D; font-weight: 600; }
+  .qch-verb-title { font-size: 14.5px; font-weight: 600; margin-top: 5px; color: #31231D; }
   .qch-ent {
     display: inline-flex; width: 16px; height: 16px;
     border-radius: 3.5px; overflow: hidden;
@@ -285,8 +285,8 @@
 
   /* Content card: streaming Created/Updated box */
   .qch-cc {
-    border: 2px solid #dedcd6; border-radius: 12px;
-    background: #fcfbfa;
+    border: 2px solid #DEDBD9; border-radius: 12px;
+    background: #FDFBF8;
     margin: 12px 0;
     overflow: hidden;
   }
@@ -295,28 +295,28 @@
     padding: 11px 13px 9px;
     cursor: pointer;
   }
-  .qch-cc-verb { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #6b6963; }
-  .qch-cc-title { font-size: 14.5px; font-weight: 600; margin-top: 4px; color: #1a1a1a; }
-  .qch-cc-chev { color: #63615c; margin-top: 3px; transition: transform 0.2s; }
+  .qch-cc-verb { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #716762; }
+  .qch-cc-title { font-size: 14.5px; font-weight: 600; margin-top: 4px; color: #31231D; }
+  .qch-cc-chev { color: #695F5A; margin-top: 3px; transition: transform 0.2s; }
   .qch-cc-chev svg { width: 15px; height: 15px; }
   .qch-cc:not(.open) .qch-cc-chev { transform: rotate(180deg); }
   .qch-cc-bodywrap { padding: 0 10px 10px; }
   .qch-cc:not(.open) .qch-cc-bodywrap { display: none; }
   .qch-cc-body {
-    border: 1px solid #efede9; border-radius: 10px;
+    border: 1px solid #EFEDEA; border-radius: 10px;
     background: #fff;
     padding: 0 13px;
     max-height: 250px;
     overflow: hidden;
     display: flex; flex-direction: column; justify-content: flex-end;
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 64px);
-    mask-image: linear-gradient(to bottom, transparent 0, #000 64px);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #31231D 64px);
+    mask-image: linear-gradient(to bottom, transparent 0, #31231D 64px);
   }
   .qch-cc-body.short {
     -webkit-mask-image: none; mask-image: none;
     justify-content: flex-start;
   }
-  .qch-cc-content { padding: 12px 0; font-size: 13.5px; line-height: 1.6; color: #3c3b37; }
+  .qch-cc-content { padding: 12px 0; font-size: 13.5px; line-height: 1.6; color: #453933; }
   .qch-cc-content p { margin: 0 0 11px; }
   .qch-cc-content p:last-child { margin-bottom: 0; }
 
@@ -324,33 +324,33 @@
   .qch-task { margin: 14px 0; }
   .qch-task-row {
     display: flex; align-items: center; gap: 6px;
-    font-size: 13.5px; color: #6b6963;
+    font-size: 13.5px; color: #716762;
   }
-  .qch-task-status { display: inline-flex; align-items: center; gap: 5px; color: #1f1e1b; font-weight: 600; }
+  .qch-task-status { display: inline-flex; align-items: center; gap: 5px; color: #31231D; font-weight: 600; }
   .qch-task-half {
     width: 14px; height: 14px; border-radius: 50%;
-    border: 1.6px solid #7c5cf0; position: relative; overflow: hidden;
+    border: 1.6px solid #445BD1; position: relative; overflow: hidden;
     display: inline-block; flex-shrink: 0;
   }
   .qch-task-half::after {
     content: ''; position: absolute; top: 0; right: 0; bottom: 0; width: 50%;
-    background: #7c5cf0;
+    background: #445BD1;
   }
   .qch-task-item {
     display: flex; align-items: center; gap: 7px;
     margin-top: 7px;
-    font-size: 14px; font-weight: 600; color: #1a1a1a;
+    font-size: 14px; font-weight: 600; color: #31231D;
   }
-  .qch-task-item svg { width: 15px; height: 15px; color: #4b7bf5; }
+  .qch-task-item svg { width: 15px; height: 15px; color: #445BD1; }
 
   /* Agent prose + user bubble */
-  .qch-agent { font-size: 14px; line-height: 1.62; color: #2a2926; margin: 13px 0; }
+  .qch-agent { font-size: 14px; line-height: 1.62; color: #342620; margin: 13px 0; }
   .qch-agent p { margin: 0 0 11px; }
   .qch-agent p:last-child { margin-bottom: 0; }
   .qch-agent b { font-weight: 600; }
   .qch-agent code {
     font-family: ui-monospace, monospace; font-size: 12.5px;
-    background: #f1efe9; border-radius: 4px; padding: 1px 5px;
+    background: #F1EEEC; border-radius: 4px; padding: 1px 5px;
   }
   .qch-user { margin: 16px 0; display: flex; flex-direction: column; align-items: flex-end; }
   .qch-user-ava {
@@ -365,31 +365,31 @@
   .qch-user-bubble {
     max-width: 85%;
     /* Real app: user messages are flat light-gray bubbles, no border. */
-    background: #ececec;
+    background: #EEEBE9;
     border-radius: 15px;
     padding: 11px 16px;
-    font-size: 14px; line-height: 1.5; color: #1f1e1b;
+    font-size: 14px; line-height: 1.5; color: #31231D;
   }
 
   /* Summarized divider */
   .qch-summarized {
     display: flex; align-items: center; gap: 12px;
     margin: 18px 0;
-    font-size: 12.5px; color: #b3b1ab;
+    font-size: 12.5px; color: #B3B0AE;
     white-space: nowrap;
   }
   .qch-summarized::before, .qch-summarized::after {
-    content: ''; flex: 1; height: 1px; background: #eceae6;
+    content: ''; flex: 1; height: 1px; background: #ECEAE7;
   }
 
   /* Typing dots */
   .qch-typing {
     display: inline-flex; gap: 4px; margin: 12px 0;
-    padding: 10px 13px; background: #f1efe9; border-radius: 12px;
+    padding: 10px 13px; background: #F1EEEC; border-radius: 12px;
   }
   .qch-typing i {
     width: 6px; height: 6px; border-radius: 50%;
-    background: #6b6963; display: block;
+    background: #716762; display: block;
     animation: qchBlink 1.2s infinite;
   }
   .qch-typing i:nth-child(2) { animation-delay: 0.2s; }
@@ -403,24 +403,24 @@
     transform: translateX(-50%);
     width: 38px; height: 38px; border-radius: 50%;
     background: #fff;
-    border: 1px solid #e8e6e2;
-    box-shadow: 0 4px 14px rgba(0,0,0,0.10);
+    border: 1px solid #E8E6E3;
+    box-shadow: 0 4px 14px rgba(46, 42, 40, 0.10);
     display: flex; align-items: center; justify-content: center;
-    color: #55534e; z-index: 5;
+    color: #5C514B; z-index: 5;
   }
   .qch-scrolldown svg { width: 16px; height: 16px; }
 
   /* ── Composer ── */
   .qch-composer {
     margin: 0 12px 12px;
-    border: 2px solid #d9d7d1; border-radius: 16px;
+    border: 2px solid #D9D6D4; border-radius: 16px;
     background: #fff;
     padding: 13px 14px 11px;
     flex-shrink: 0;
-    box-shadow: 0 2px 10px rgba(23,23,28,0.12);
+    box-shadow: 0 2px 10px rgba(46, 42, 40, 0.12);
   }
-  .qch-input { position: relative; font-size: 14px; color: #1a1a1a; min-height: 21px; }
-  .qch-placeholder { color: #6b6963; position: absolute; left: 0; top: 0; }
+  .qch-input { position: relative; font-size: 14px; color: #31231D; min-height: 21px; }
+  .qch-placeholder { color: #716762; position: absolute; left: 0; top: 0; }
   .qch-input.filled .qch-placeholder { display: none; }
   /* Structural, not timeline-driven: whenever typed text EXISTS the
      placeholder is gone. The `filled` class rides a gsap .call() that does
@@ -429,22 +429,22 @@
      collision on proj_b8eb5c3b. */
   .qch-input-text:not(:empty) ~ .qch-placeholder { display: none; }
   .qch-caret {
-    display: none; width: 1.5px; height: 15px; background: #1a1a1a;
+    display: none; width: 1.5px; height: 15px; background: #31231D;
     vertical-align: -2px; margin-left: 1px;
   }
   .qch-input.typing .qch-caret { display: inline-block; animation: qchCaret 1s steps(1) infinite; }
   @keyframes qchCaret { 50% { opacity: 0; } }
   .qch-input-row { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; }
-  .qch-ir-left { display: flex; align-items: center; gap: 9px; color: #55534e; }
+  .qch-ir-left { display: flex; align-items: center; gap: 9px; color: #5C514B; }
   .qch-clip { width: 16px; height: 16px; }
   .qch-star { width: 15px; height: 15px; stroke: #e0714d; stroke-width: 2.1; stroke-linecap: round; fill: none; }
   .qch-mode { font-size: 13px; }
   .qch-mode-chev { width: 13px; height: 13px; }
-  .qch-ir-right { display: flex; align-items: center; gap: 11px; color: #55534e; }
+  .qch-ir-right { display: flex; align-items: center; gap: 11px; color: #5C514B; }
   .qch-mic { width: 16px; height: 16px; }
   .qch-send {
     width: 34px; height: 34px; border-radius: 50%;
-    background: #63615c; color: #fff;
+    background: #695F5A; color: #fff;
     display: flex; align-items: center; justify-content: center;
   }
   .qch-send svg { width: 15px; height: 15px; }
@@ -454,21 +454,21 @@
     position: absolute;
     top: 50px; right: 44px;
     background: #fff;
-    border: 1px solid #e8e6e2;
+    border: 1px solid #E8E6E3;
     border-radius: 13px;
-    box-shadow: 0 12px 36px rgba(0,0,0,0.14);
+    box-shadow: 0 12px 36px rgba(46, 42, 40, 0.14);
     padding: 13px 14px 8px;
     min-width: 260px; max-width: 88%;
     z-index: 20;
   }
-  .qch-refs-title { font-size: 13px; color: #6b6963; margin-bottom: 7px; }
+  .qch-refs-title { font-size: 13px; color: #716762; margin-bottom: 7px; }
   .qch-ref-row {
     display: flex; align-items: center; gap: 8px;
     padding: 7px 2px;
-    font-size: 13.5px; font-weight: 600; color: #1a1a1a;
+    font-size: 13.5px; font-weight: 600; color: #31231D;
   }
   .qch-ref-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
-  .qch-ref-kind { font-size: 12.5px; font-weight: 400; color: #6b6963; flex-shrink: 0; }
+  .qch-ref-kind { font-size: 12.5px; font-weight: 400; color: #716762; flex-shrink: 0; }
 </style>
 
 <script>
@@ -487,16 +487,16 @@
     function entIcon(entity) {
       var e = String(entity || 'doc').toLowerCase();
       if (e === 'linkedin' || e === 'linkedin-post') return '<span class="qch-ent" style="background:#0A66C2"><svg viewBox="0 0 24 24" style="transform:scale(0.72)">' + IN_PATH + '</svg></span>';
-      if (e === 'x' || e === 'x-post') return '<span class="qch-ent" style="background:#000"><svg viewBox="0 0 24 24" style="transform:scale(0.68)">' + X_PATH + '</svg></span>';
+      if (e === 'x' || e === 'x-post') return '<span class="qch-ent" style="background:#31231D"><svg viewBox="0 0 24 24" style="transform:scale(0.68)">' + X_PATH + '</svg></span>';
       if (e === 'email' || e === 'broadcast') return '<span class="qch-ent plain" style="color:#d48c34"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>';
       if (e === 'doc' || e === 'document' || e === 'template') return '<span class="qch-ent plain" style="color:#d48c34"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg></span>';
-      if (e === 'task') return '<span class="qch-ent plain" style="color:#4b7bf5"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12l3 3 5-6"/></svg></span>';
-      if (e === 'campaign') return '<span class="qch-ent plain" style="color:#4b7bf5"><svg viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg></span>';
-      if (e === 'blog') return '<span class="qch-ent plain" style="color:#55534e"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20V3H6.5A2.5 2.5 0 004 5.5v14z"/><path d="M4 19.5A2.5 2.5 0 006.5 22H20v-5"/></svg></span>';
-      if (e === 'call' || e === 'transcript' || e === 'meeting') return '<span class="qch-ent plain" style="color:#34a853"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3 19.5 19.5 0 01-6-6 19.8 19.8 0 01-3-8.7A2 2 0 014.1 2h3a2 2 0 012 1.7c.13.96.36 1.9.7 2.8a2 2 0 01-.45 2.1L8.1 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0122 16.9z"/></svg></span>';
-      if (e === 'image' || e === 'asset') return '<span class="qch-ent plain" style="color:#7c5cff"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg></span>';
-      if (e === 'memory') return '<span class="qch-ent plain" style="color:#55534e"><svg viewBox="0 0 24 24"><path d="M9.5 3a3 3 0 00-3 3 3.2 3.2 0 00-2.7 3.2 3.2 3.2 0 00.9 2.25A3.4 3.4 0 004 14a3.3 3.3 0 002.6 3.2A3 3 0 009.6 21c1.2 0 2.4-.8 2.4-2V5.2C12 3.9 10.8 3 9.5 3z"/><path d="M14.5 3a3 3 0 013 3 3.2 3.2 0 012.7 3.2 3.2 3.2 0 01-.9 2.25A3.4 3.4 0 0120 14a3.3 3.3 0 01-2.6 3.2A3 3 0 0114.4 21c-1.2 0-2.4-.8-2.4-2V5.2C12 3.9 13.2 3 14.5 3z"/></svg></span>';
-      return '<span class="qch-ent plain" style="color:#6b6963"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></svg></span>';
+      if (e === 'task') return '<span class="qch-ent plain" style="color:#445BD1"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12l3 3 5-6"/></svg></span>';
+      if (e === 'campaign') return '<span class="qch-ent plain" style="color:#445BD1"><svg viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg></span>';
+      if (e === 'blog') return '<span class="qch-ent plain" style="color:#5C514B"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20V3H6.5A2.5 2.5 0 004 5.5v14z"/><path d="M4 19.5A2.5 2.5 0 006.5 22H20v-5"/></svg></span>';
+      if (e === 'call' || e === 'transcript' || e === 'meeting') return '<span class="qch-ent plain" style="color:#10762D"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3 19.5 19.5 0 01-6-6 19.8 19.8 0 01-3-8.7A2 2 0 014.1 2h3a2 2 0 012 1.7c.13.96.36 1.9.7 2.8a2 2 0 01-.45 2.1L8.1 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0122 16.9z"/></svg></span>';
+      if (e === 'image' || e === 'asset') return '<span class="qch-ent plain" style="color:#445BD1"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg></span>';
+      if (e === 'memory') return '<span class="qch-ent plain" style="color:#5C514B"><svg viewBox="0 0 24 24"><path d="M9.5 3a3 3 0 00-3 3 3.2 3.2 0 00-2.7 3.2 3.2 3.2 0 00.9 2.25A3.4 3.4 0 004 14a3.3 3.3 0 002.6 3.2A3 3 0 009.6 21c1.2 0 2.4-.8 2.4-2V5.2C12 3.9 10.8 3 9.5 3z"/><path d="M14.5 3a3 3 0 013 3 3.2 3.2 0 012.7 3.2 3.2 3.2 0 01-.9 2.25A3.4 3.4 0 0120 14a3.3 3.3 0 01-2.6 3.2A3 3 0 0114.4 21c-1.2 0-2.4-.8-2.4-2V5.2C12 3.9 13.2 3 14.5 3z"/></svg></span>';
+      return '<span class="qch-ent plain" style="color:#716762"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></svg></span>';
     }
     function entNoun(entity) {
       var e = String(entity || '').toLowerCase();

@@ -28,7 +28,7 @@
           <span>Chats</span>
         </div>
         <div class="qcp-kebab">
-          <svg viewBox="0 0 24 24" style="fill:#555;stroke:none"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg>
+          <svg viewBox="0 0 24 24" style="fill:#5E534D;stroke:none"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg>
         </div>
       </div>
 
@@ -140,7 +140,7 @@
     width: 100%; height: 100%;
     position: absolute; top: 0; left: 0;
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    color: #1a1a1a;
+    color: #31231D;
     padding: 6px 4px;
   }
   .qcp svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
@@ -149,9 +149,9 @@
     background: #fff;
     /* >= 1.5px border + >= 0.12-alpha shadow: what the ghost-panel gate
        counts as a visible edge at video scale. */
-    border: 2px solid #dedcd6;
+    border: 2px solid #DEDBD9;
     border-radius: 14px;
-    box-shadow: 0 10px 32px rgba(23,23,28,0.16);
+    box-shadow: 0 10px 32px rgba(46, 42, 40, 0.16);
     display: flex; flex-direction: column;
     overflow: hidden;
   }
@@ -165,21 +165,21 @@
     display: flex; align-items: center; gap: 4px;
     padding: 0 18px;
     height: 54px; min-height: 54px;
-    border-bottom: 1px solid #efeeea;
+    border-bottom: 1px solid #F0EEEB;
   }
   .qcp-tab {
     display: flex; align-items: center; gap: 8px;
     padding: 0 14px; height: 100%;
-    font-size: 14.5px; font-weight: 500; color: #63615c;
+    font-size: 14.5px; font-weight: 500; color: #695F5A;
     border-bottom: 2px solid transparent;
     cursor: pointer; position: relative; top: 1px;
   }
   .qcp-tab svg { width: 16px; height: 16px; }
-  .qcp-tab.active { color: #17171c; font-weight: 600; border-bottom-color: #17171c; }
+  .qcp-tab.active { color: #31231D; font-weight: 600; border-bottom-color: #31231D; }
   .qcp-kebab {
     margin-left: auto;
     width: 36px; height: 36px;
-    border: 1px solid #e6e4df; border-radius: 50%;
+    border: 1px solid #E6E3E1; border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
   }
   .qcp-kebab svg { width: 15px; height: 15px; }
@@ -188,37 +188,37 @@
   .qcp-view { flex: 1; min-height: 0; overflow-y: auto; display: none; }
   .qcp-view.active { display: block; }
   .qcp-view::-webkit-scrollbar { width: 6px; }
-  .qcp-view::-webkit-scrollbar-thumb { background: #dcdad4; border-radius: 3px; }
+  .qcp-view::-webkit-scrollbar-thumb { background: #DCDAD7; border-radius: 3px; }
 
   /* ── Brief ── */
   .qcp-brief-inner { max-width: 760px; margin: 0 auto; padding: 30px 28px 40px; }
-  .qcp-updated { font-size: 13.5px; color: #6b6963; margin-bottom: 16px; }
+  .qcp-updated { font-size: 13.5px; color: #716762; margin-bottom: 16px; }
   .qcp-title { font-size: 32px; font-weight: 700; margin: 0 0 22px; letter-spacing: -0.5px; }
   .qcp-meta { display: flex; flex-direction: column; gap: 12px; margin-bottom: 34px; }
   .qcp-meta-row { display: flex; align-items: center; gap: 12px; font-size: 14.5px; }
-  .qcp-meta-label { display: flex; align-items: center; gap: 9px; color: #63615c; min-width: 130px; }
+  .qcp-meta-label { display: flex; align-items: center; gap: 9px; color: #695F5A; min-width: 130px; }
   .qcp-meta-label svg { width: 16px; height: 16px; }
   .qcp-date-chip { display: flex; align-items: center; gap: 7px; font-weight: 600; }
-  .qcp-date-chip svg { width: 15px; height: 15px; color: #55534e; }
-  .qcp-meta-to { color: #63615c; }
+  .qcp-date-chip svg { width: 15px; height: 15px; color: #5C514B; }
+  .qcp-meta-to { color: #695F5A; }
   .qcp-owner { display: flex; align-items: center; gap: 9px; font-weight: 600; }
   .qcp-owner-ava {
     width: 24px; height: 24px; border-radius: 50%;
-    background: #d5e2f5; overflow: hidden; position: relative; display: inline-block;
+    background: #DDE0F1; overflow: hidden; position: relative; display: inline-block;
   }
   .qcp-owner-ava img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .qcp-owner-chev { width: 15px; height: 15px; color: #63615c; margin-left: 130px; }
+  .qcp-owner-chev { width: 15px; height: 15px; color: #695F5A; margin-left: 130px; }
   .qcp-section-h { font-size: 20px; font-weight: 700; margin: 26px 0 12px; }
-  .qcp-section-p { font-size: 15px; line-height: 1.65; color: #33322f; margin: 0 0 12px; }
-  .qcp-section-p a, .qcp-section-p .qcp-link { color: #33322f; }
+  .qcp-section-p { font-size: 15px; line-height: 1.65; color: #3D2F29; margin: 0 0 12px; }
+  .qcp-section-p a, .qcp-section-p .qcp-link { color: #3D2F29; }
   .qcp-section-ul { margin: 4px 0 12px; padding: 0; list-style: none; }
   .qcp-section-ul li {
-    font-size: 15px; line-height: 1.65; color: #33322f;
+    font-size: 15px; line-height: 1.65; color: #3D2F29;
     padding-left: 22px; position: relative; margin-bottom: 6px;
   }
   .qcp-section-ul li::before {
     content: ''; position: absolute; left: 6px; top: 0.62em;
-    width: 5px; height: 5px; border-radius: 50%; background: #b9b7b1;
+    width: 5px; height: 5px; border-radius: 50%; background: #B9B7B4;
   }
 
   /* ── Shared table bits ── */
@@ -227,28 +227,28 @@
     padding: 20px 24px 14px;
   }
   .qcp-view-title { font-size: 21px; font-weight: 700; display: flex; align-items: center; gap: 14px; }
-  .qcp-completed-chip { display: flex; align-items: center; gap: 8px; font-size: 14.5px; font-weight: 500; color: #55534e; }
-  .qcp-completed-count { color: #6b6963; }
+  .qcp-completed-chip { display: flex; align-items: center; gap: 8px; font-size: 14.5px; font-weight: 500; color: #5C514B; }
+  .qcp-completed-count { color: #716762; }
   .qcp-ring {
     width: 15px; height: 15px; border-radius: 50%;
-    border: 1.6px solid #c6c4be; display: inline-block; flex-shrink: 0;
+    border: 1.6px solid #C6C4C1; display: inline-block; flex-shrink: 0;
   }
   .qcp-ring.dashed { border-style: dashed; }
   /* IN PROGRESS: the ring half-fills in the brand colour -- work has started
      but is not done. The agent picks a task up here and checks it off later. */
   /* THE STATUS IS THE ICON, and the icon is the same in the section header
      and on every row under it -- the product's own vocabulary. */
-  .qcp-ring.in-progress { border-color: #2f6df6; border-style: solid; position: relative; }
+  .qcp-ring.in-progress { border-color: #445BD1; border-style: solid; position: relative; }
   .qcp-ring.in-progress::after {
     content: ''; position: absolute; left: 50%; top: 50%; width: 7px; height: 7px;
-    margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: #2f6df6;
+    margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: #445BD1;
   }
-  .qcp-ring.in-review { border-color: #8250df; border-style: solid; position: relative; overflow: hidden; }
+  .qcp-ring.in-review { border-color: #445BD1; border-style: solid; position: relative; overflow: hidden; }
   .qcp-ring.in-review::after {
     content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 50%;
-    background: #8250df;
+    background: #445BD1;
   }
-  .qcp-ring.done { background: #47934f; border-color: #47934f; position: relative; }
+  .qcp-ring.done { background: #10762D; border-color: #10762D; position: relative; }
   .qcp-ring.done::after {
     content: ''; position: absolute; left: 3.5px; top: 5.5px;
     width: 6px; height: 3px;
@@ -259,26 +259,26 @@
   .qcp-btn {
     display: flex; align-items: center; gap: 7px;
     height: 36px; padding: 0 14px;
-    background: #fff; border: 1px solid #e6e4df; border-radius: 10px;
-    font-size: 13.5px; font-weight: 500; color: #33322f;
+    background: #fff; border: 1px solid #E6E3E1; border-radius: 10px;
+    font-size: 13.5px; font-weight: 500; color: #3D2F29;
     font-family: inherit; cursor: pointer;
   }
   .qcp-btn svg { width: 14px; height: 14px; }
-  .qcp-btn-dark { background: #17171c; border-color: #17171c; color: #fff; font-weight: 600; }
+  .qcp-btn-dark { background: #31231D; border-color: #31231D; color: #fff; font-weight: 600; }
   .qcp-toggle {
     display: flex; align-items: center; gap: 4px;
-    border: 1px solid #e6e4df; border-radius: 10px; padding: 5px 7px;
+    border: 1px solid #E6E3E1; border-radius: 10px; padding: 5px 7px;
   }
-  .qcp-toggle svg { width: 15px; height: 15px; color: #55534e; }
-  .qcp-toggle svg:last-child { color: #b9b7b1; }
+  .qcp-toggle svg { width: 15px; height: 15px; color: #5C514B; }
+  .qcp-toggle svg:last-child { color: #B9B7B4; }
   .qcp-group-row {
     display: flex; align-items: center; gap: 9px;
     padding: 4px 26px 10px;
     font-size: 14.5px; font-weight: 600;
   }
-  .qcp-group-row > svg { width: 14px; height: 14px; color: #55534e; }
+  .qcp-group-row > svg { width: 14px; height: 14px; color: #5C514B; }
   .qcp-group-row .qcp-ring { border-style: dashed; }
-  .qcp-group-count { color: #6b6963; font-weight: 500; }
+  .qcp-group-count { color: #716762; font-weight: 500; }
   /* A section with nothing in it is not shown; it opens when a task lands.
      Its height is never animated: tweening to 'auto' measures the section
      while the FIRST row is still opening and then locks that value, so the
@@ -288,12 +288,12 @@
   .qcp-group.is-empty { display: none; }
   .qcp-group .qcp-table { margin-bottom: 18px; }
   .qcp-task-rows .qcp-row { height: 44px; padding-top: 0; padding-bottom: 0; overflow: hidden; }
-  .qcp-table { margin: 0 24px 24px; border: 1px solid #eceae6; border-radius: 12px; overflow: hidden; }
+  .qcp-table { margin: 0 24px 24px; border: 1px solid #ECEAE7; border-radius: 12px; overflow: hidden; }
   .qcp-thead {
     display: grid; align-items: center;
     padding: 10px 16px;
-    font-size: 12.5px; font-weight: 500; color: #6b6963;
-    border-bottom: 1px solid #f0efeb;
+    font-size: 12.5px; font-weight: 500; color: #716762;
+    border-bottom: 1px solid #F1EEEC;
     gap: 10px;
   }
   .qcp-task-grid { grid-template-columns: 1fr 100px 90px 130px 190px; }
@@ -302,25 +302,25 @@
     display: grid; align-items: center; gap: 10px;
     padding: 13px 16px;
     font-size: 13.5px;
-    border-bottom: 1px solid #f4f3ef;
+    border-bottom: 1px solid #F5F3F0;
   }
   .qcp-row:last-child { border-bottom: none; }
   .qcp-cell { display: flex; align-items: center; gap: 8px; min-width: 0; }
   .qcp-cell-txt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .qcp-task-name { font-weight: 500; }
-  .qcp-cal-ico { width: 14px; height: 14px; color: #55534e; flex-shrink: 0; }
+  .qcp-cal-ico { width: 14px; height: 14px; color: #5C514B; flex-shrink: 0; }
   .qcp-pri { display: flex; align-items: end; gap: 1.5px; height: 12px; flex-shrink: 0; }
-  .qcp-pri i { width: 3px; background: #d64545; border-radius: 1px; display: block; }
+  .qcp-pri i { width: 3px; background: #BE372A; border-radius: 1px; display: block; }
   .qcp-pri i:nth-child(1) { height: 5px; }
   .qcp-pri i:nth-child(2) { height: 8px; }
   .qcp-pri i:nth-child(3) { height: 11px; }
   .qcp-pri.medium i { background: #e0a13d; }
   .qcp-pri.medium i:nth-child(3) { opacity: 0.25; }
-  .qcp-pri.low i { background: #6b6963; }
+  .qcp-pri.low i { background: #716762; }
   .qcp-pri.low i:nth-child(2), .qcp-pri.low i:nth-child(3) { opacity: 0.25; }
   .qcp-mini-ava {
     width: 21px; height: 21px; border-radius: 50%;
-    background: #d5e2f5; overflow: hidden; position: relative; flex-shrink: 0;
+    background: #DDE0F1; overflow: hidden; position: relative; flex-shrink: 0;
   }
   .qcp-mini-ava img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .qcp-plat {
@@ -330,56 +330,56 @@
   }
   .qcp-plat svg { width: 12px; height: 12px; }
   .qcp-plat.linkedin { background: #0A66C2; }
-  .qcp-plat.x { background: #000; }
+  .qcp-plat.x { background: #31231D; }
   .qcp-plat.email { background: transparent; }
   .qcp-plat.email svg { width: 17px; height: 17px; color: #d48c34; }
   .qcp-plat.blog { background: transparent; }
-  .qcp-plat.blog svg { width: 17px; height: 17px; color: #55534e; }
+  .qcp-plat.blog svg { width: 17px; height: 17px; color: #5C514B; }
   .qcp-chat-chip {
     display: flex; align-items: center; gap: 7px;
-    border: 1px solid #e6e4df; border-radius: 9px;
+    border: 1px solid #E6E3E1; border-radius: 9px;
     padding: 6px 11px;
     font-size: 12.5px; font-weight: 500; white-space: nowrap;
   }
   .qcp-chat-chip img { width: 16px; height: 16px; border-radius: 4px; }
   .qcp-status { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 500; }
   .qcp-status svg { width: 15px; height: 15px; }
-  .qcp-status.published, .qcp-status.launched { color: #47934f; }
-  .qcp-status.draft { color: #63615c; }
-  .qcp-status.scheduled { color: #5b8fc2; }
+  .qcp-status.published, .qcp-status.launched { color: #10762D; }
+  .qcp-status.draft { color: #695F5A; }
+  .qcp-status.scheduled { color: #445BD1; }
 
   /* ── Activation calendar ── */
   .qcp-activation { overflow: hidden; }
   .qcp-cal { display: flex; height: 100%; }
   .qcp-cal-gutter {
     width: 62px; flex-shrink: 0;
-    border-right: 1px solid #f0efeb;
+    border-right: 1px solid #F1EEEC;
     position: relative;
   }
   .qcp-cal-hour {
     position: absolute; right: 10px;
-    font-size: 12px; color: #6b6963;
+    font-size: 12px; color: #716762;
     transform: translateY(-50%);
   }
   .qcp-cal-days { flex: 1; display: flex; position: relative; }
-  .qcp-cal-day { flex: 1; border-right: 1px solid #f0efeb; position: relative; }
+  .qcp-cal-day { flex: 1; border-right: 1px solid #F1EEEC; position: relative; }
   .qcp-cal-day:last-child { border-right: none; }
-  .qcp-cal-line { position: absolute; left: 0; right: 0; height: 1px; background: #f0efeb; }
+  .qcp-cal-line { position: absolute; left: 0; right: 0; height: 1px; background: #F1EEEC; }
   .qcp-ev {
     position: absolute; left: 5%; width: 90%;
     background: #fff;
-    border: 2px solid #dedcd6; border-radius: 11px;
-    box-shadow: 0 2px 8px rgba(23,23,28,0.12);
+    border: 2px solid #DEDBD9; border-radius: 11px;
+    box-shadow: 0 2px 8px rgba(46, 42, 40, 0.12);
     padding: 10px 12px;
     z-index: 2;
   }
   .qcp-ev-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 7px; }
-  .qcp-ev-kind { display: flex; align-items: center; gap: 7px; font-size: 12px; color: #63615c; font-weight: 500; }
+  .qcp-ev-kind { display: flex; align-items: center; gap: 7px; font-size: 12px; color: #695F5A; font-weight: 500; }
   .qcp-ev-title { font-size: 13px; font-weight: 600; line-height: 1.35; margin-bottom: 3px; }
-  .qcp-ev-time { font-size: 11.5px; color: #6b6963; margin-bottom: 8px; }
+  .qcp-ev-time { font-size: 11.5px; color: #716762; margin-bottom: 8px; }
   .qcp-ev-foot { display: flex; align-items: center; justify-content: space-between; }
   .qcp-ev .qcp-mini-ava { width: 19px; height: 19px; }
-  .qcp-rocket { color: #47934f; }
+  .qcp-rocket { color: #10762D; }
 
   /* ── Deliverables rows ── */
   .qcp-del-name { font-weight: 600; line-height: 1.35; }
@@ -391,32 +391,32 @@
     gap: 12px; padding: 0 24px 16px;
   }
   .qcp-mx-kpi {
-    border: 1px solid #eceae6; border-radius: 12px;
+    border: 1px solid #ECEAE7; border-radius: 12px;
     padding: 14px 16px 13px;
   }
-  .qcp-mx-kpi-label { font-size: 12.5px; font-weight: 500; color: #6b6963; margin-bottom: 6px; }
+  .qcp-mx-kpi-label { font-size: 12.5px; font-weight: 500; color: #716762; margin-bottom: 6px; }
   .qcp-mx-kpi-row { display: flex; align-items: baseline; gap: 9px; }
-  .qcp-mx-kpi-value { font-size: 26px; font-weight: 700; letter-spacing: -0.5px; color: #17171c; }
+  .qcp-mx-kpi-value { font-size: 26px; font-weight: 700; letter-spacing: -0.5px; color: #31231D; }
   .qcp-mx-kpi-delta {
-    font-size: 11.5px; font-weight: 600; color: #47934f;
-    background: #ecf4ed; border-radius: 999px; padding: 2px 8px;
+    font-size: 11.5px; font-weight: 600; color: #10762D;
+    background: #F4F2EF; border-radius: 999px; padding: 2px 8px;
   }
-  .qcp-mx-kpi-delta.down { color: #d64545; background: #faecec; }
+  .qcp-mx-kpi-delta.down { color: #BE372A; background: #F1EEEC; }
   /* Metrics fills its view: the chart card takes whatever height the KPIs
      and channel table leave, so the tab never shows a dead lower half. */
   .qcp-metrics.active { display: flex; flex-direction: column; }
   .qcp-mx-chart-card {
     margin: 0 24px 16px;
-    border: 1px solid #eceae6; border-radius: 12px;
+    border: 1px solid #ECEAE7; border-radius: 12px;
     padding: 14px 16px 8px;
     flex: 1; min-height: 0;
     display: flex; flex-direction: column;
   }
-  .qcp-mx-chart-title { font-size: 13px; font-weight: 600; color: #33322f; margin-bottom: 8px; }
+  .qcp-mx-chart-title { font-size: 13px; font-weight: 600; color: #3D2F29; margin-bottom: 8px; }
   .qcp-mx-chart { width: 100%; flex: 1; min-height: 120px; display: block; }
   .qcp-mx-chart-labels {
     display: flex; justify-content: space-between;
-    font-size: 11.5px; color: #6b6963; padding: 5px 2px 3px;
+    font-size: 11.5px; color: #716762; padding: 5px 2px 3px;
   }
   .qcp-mx-grid { grid-template-columns: 1.4fr 1fr 1fr 0.8fr; }
   .qcp-mx-table { margin-top: 0; }
@@ -730,8 +730,8 @@
         mxLineLen += Math.hypot(xy[i][0] - xy[i - 1][0], xy[i][1] - xy[i - 1][1]);
       }
       mxSvg.innerHTML =
-        '<path class="qcp-mx-area" d="' + dLine + ' L' + xy[xy.length - 1][0].toFixed(1) + ' ' + (H - PAD) + ' L' + PAD + ' ' + (H - PAD) + ' Z" style="fill:rgba(57,59,245,0.10);stroke:none"/>' +
-        '<path class="qcp-mx-line" d="' + dLine + '" style="fill:none;stroke:#393bf5;stroke-width:2.4"/>';
+        '<path class="qcp-mx-area" d="' + dLine + ' L' + xy[xy.length - 1][0].toFixed(1) + ' ' + (H - PAD) + ' L' + PAD + ' ' + (H - PAD) + ' Z" style="fill:rgba(68, 91, 209, 0.10);stroke:none"/>' +
+        '<path class="qcp-mx-line" d="' + dLine + '" style="fill:none;stroke:#445BD1;stroke-width:2.4"/>';
       mxLine = mxSvg.querySelector('.qcp-mx-line');
       mxArea = mxSvg.querySelector('.qcp-mx-area');
       mxLine.style.strokeDasharray = mxLineLen;
@@ -950,12 +950,12 @@
           var node = evEls[action.index || 0];
           if (!node) return;
           var toDay = Math.min(nDays - 1, action.day !== undefined ? action.day : 0);
-          tl2.to(node, { scale: 1.04, boxShadow: '0 10px 28px rgba(0,0,0,0.16)', zIndex: 9,
+          tl2.to(node, { scale: 1.04, boxShadow: '0 10px 28px rgba(46, 42, 40, 0.16)', zIndex: 9,
             duration: 0.18, ease: 'power2.out' }, at);
           var target = { left: (toDay * (100 / nDays) + 0.6) + '%', duration: 0.65, ease: 'power2.inOut' };
           if (action.top !== undefined) target.top = action.top + '%';
           tl2.to(node, target, at + 0.2);
-          tl2.to(node, { scale: 1, boxShadow: '0 1px 6px rgba(0,0,0,0.05)', duration: 0.25, ease: 'power2.out' }, at + 1.1);
+          tl2.to(node, { scale: 1, boxShadow: '0 1px 6px rgba(46, 42, 40, 0.05)', duration: 0.25, ease: 'power2.out' }, at + 1.1);
         },
         'set-event-status': function(tl2, ctr, action, at) {
           var node = evEls[action.index || 0];

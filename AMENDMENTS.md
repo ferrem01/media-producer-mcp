@@ -6,6 +6,33 @@ session can pick up mid-thread.
 
 ---
 
+## 2026-12-03 — The Quotient app mockups move to the 2026 brand
+
+Marc: "we might have to update all the Quotient components to the new brand." The
+app itself was rebranded on `quotientai/quotient` main
+(`packages/core/design-tokens/colors.js`, `apps/mothership/app/globals.css`): it
+kept Inter and its layouts and re-toned colour IN PLACE. Every cool grey became the
+warm neutral of the same luminance (brown over paper for text, ink over paper for
+fills and borders), and the indigo accent became brand blue (`blue-500` and
+`chart-1` are #445BD1 exactly). Primary buttons are brown, and status colours are
+brand red and green. The captured mockups still carried the old palette (#17171c,
+#54545f, #eff0f6, #393bf5).
+
+`scripts/rebrand-colors.mjs` is that same mapping, applied to the 21
+`quotient-*` / `audience-*` mockups plus the shared `activity-feed.js` and
+`capture-performance.js`:
+- Neutrals are matched by luminance. A neutral is low HSL saturation OR low chroma:
+  a near-white like #eff0f6 reads 28% saturated in HSL but is grey.
+- Blue, red and green mid-tones snap to the brand colour itself. Tints and deep
+  shades keep their luminance.
+- Faint shadows warm to ink, and white stays white.
+- Other hues are left alone, because they are third parties' own colours
+  (LinkedIn, Slack and so on).
+
+Run the script on any new capture of the app before it joins the library.
+`test/quotient-brand-palette.test.ts` fails when an old tell-tale colour comes back.
+Four tests that pinned old colour values now pin the new ones.
+
 ## 2026-12-03 — A focused activity feed hides the page above it
 
 Marc, on the S2 launch film's activity beat: "we are clipping the activity screen."

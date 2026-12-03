@@ -111,7 +111,7 @@ function activityResolveDate(spec, today) {
   return base;
 }
 
-/** '#393bf5' -> 'rgba(57,59,245,a)'; GSAP interpolates rgba, not color-mix. */
+/** '#445BD1' -> 'rgba(57,59,245,a)'; GSAP interpolates rgba, not color-mix. */
 function activityRgba(hex, a) {
   var m = String(hex || '').match(/^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i);
   if (!m) return 'rgba(57,59,245,' + a + ')';
@@ -198,7 +198,7 @@ function capActivityFeed(tl, root, events, opts) {
     groups.forEach(function (g) { if (g.el.parentNode) g.el.parentNode.removeChild(g.el); });
     groups = [];
   }
-  var accent = opts.accent || '#393bf5';
+  var accent = opts.accent || '#445BD1';
   var today = opts.today ? activityResolveDate(opts.today, new Date()) : new Date();
   var person = opts.person || '';
 
@@ -245,7 +245,7 @@ function capActivityFeed(tl, root, events, opts) {
       if (ev.source) {
         var pill = document.createElement('span');
         pill.textContent = ev.source;
-        pill.style.cssText = 'display:inline-block;margin-left:8px;padding:0 6px;border:1px solid rgb(228,228,236);border-radius:6px;font-size:11px;line-height:18px;font-weight:500;color:rgb(84,84,95);vertical-align:1px;';
+        pill.style.cssText = 'display:inline-block;margin-left:8px;padding:0 6px;border:1px solid rgb(231, 229, 226);border-radius:6px;font-size:11px;line-height:18px;font-weight:500;color:rgb(94, 83, 77);vertical-align:1px;';
         titleEl.appendChild(pill);
       }
     }
@@ -275,7 +275,7 @@ function capActivityFeed(tl, root, events, opts) {
       var img = avatar.querySelector('img');
       var chip = document.createElement('span');
       chip.textContent = activityInitials(ev.actor);
-      chip.style.cssText = 'display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:9999px;background:rgb(244,244,247);color:rgb(84,84,95);font-size:12px;font-weight:600;';
+      chip.style.cssText = 'display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:9999px;background:rgb(247, 244, 241);color:rgb(94, 83, 77);font-size:12px;font-weight:600;';
       img.parentNode.replaceChild(chip, img);
     }
 

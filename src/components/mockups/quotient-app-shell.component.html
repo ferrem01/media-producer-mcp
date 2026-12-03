@@ -156,16 +156,16 @@
     width: 100%; height: 100%;
     position: absolute; top: 0; left: 0;
     display: flex;
-    background: #f4f4f8;
+    background: #F7F4F1;
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    color: #1a1a1a;
+    color: #31231D;
     overflow: hidden;
     border-radius: 16px;
     /* Cool lavender-gray chrome (matched to the real app); over a light
        backdrop the window edge needs real weight or the shell reads as
        the page itself. */
-    border: 2px solid #d8d7e2;
-    box-shadow: 0 18px 56px rgba(23,23,28,0.28), 0 2px 10px rgba(23,23,28,0.10);
+    border: 2px solid #DAD8D5;
+    box-shadow: 0 18px 56px rgba(46, 42, 40, 0.28), 0 2px 10px rgba(46, 42, 40, 0.10);
   }
   .qas svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 
@@ -175,8 +175,8 @@
     display: flex; flex-direction: column; align-items: center;
     justify-content: space-between;
     padding: 14px 0 16px;
-    border-right: 1px solid #e9e8f1;
-    background: #f4f4f8;
+    border-right: 1px solid #EBE9E6;
+    background: #F7F4F1;
     flex-shrink: 0;
   }
   .qas-rail-top { display: flex; flex-direction: column; align-items: center; gap: 5px; }
@@ -184,16 +184,16 @@
   .qas-rail-btn {
     width: 34px; height: 34px; border-radius: 9px;
     display: flex; align-items: center; justify-content: center;
-    color: #75736e; cursor: pointer;
+    color: #7B726D; cursor: pointer;
   }
   .qas-rail-btn svg { width: 17px; height: 17px; }
-  .qas-rail-btn.active { background: #fff; color: #1a1a1a;
-    border: 2px solid #e7e6ef; box-shadow: 0 2px 8px rgba(23,23,28,0.08); }
+  .qas-rail-btn.active { background: #fff; color: #31231D;
+    border: 2px solid #E9E6E4; box-shadow: 0 2px 8px rgba(46, 42, 40, 0.08); }
   .qas-rail-ava {
     width: 32px; height: 32px; border-radius: 50%;
-    background: #d5e2f5; overflow: hidden; position: relative;
+    background: #DDE0F1; overflow: hidden; position: relative;
     display: flex; align-items: center; justify-content: center;
-    font-size: 12px; font-weight: 700; color: #5b7bb5;
+    font-size: 12px; font-weight: 700; color: #445BD1;
   }
   .qas-rail-ava img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
@@ -203,29 +203,29 @@
   /* ── Header ── */
   /* ── Expanded left nav (data.nav_open) ── */
   .qas-nav { width: 15.5%; min-width: 210px; max-width: 280px; flex-shrink: 0;
-    display: flex; flex-direction: column; background: #f4f4f8;
-    border-right: 1px solid #e9e8f1; padding: 12px 12px 14px; box-sizing: border-box; }
+    display: flex; flex-direction: column; background: #F7F4F1;
+    border-right: 1px solid #EBE9E6; padding: 12px 12px 14px; box-sizing: border-box; }
   .qas-nav-head { display: flex; align-items: center; gap: 8px; padding: 6px 6px 14px; }
   .qas-nav-logo { width: 26px; height: 26px; border-radius: 50%; }
-  .qas-nav-brand { font-size: 15.5px; font-weight: 700; color: #1a1a1a; }
-  .qas-nav-brandchev { width: 14px; height: 14px; color: #6b6a75; }
-  .qas-nav-collapse { margin-left: auto; color: #55565e; display: flex; }
+  .qas-nav-brand { font-size: 15.5px; font-weight: 700; color: #31231D; }
+  .qas-nav-brandchev { width: 14px; height: 14px; color: #746964; }
+  .qas-nav-collapse { margin-left: auto; color: #60544F; display: flex; }
   .qas-nav-collapse svg { width: 17px; height: 17px; }
   .qas-nav-rows { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 2px; overflow: hidden; }
   .qas-nav-row { display: flex; align-items: center; gap: 11px; padding: 8.5px 11px;
-    border-radius: 12px; font-size: 13.5px; font-weight: 500; color: #55565e; }
+    border-radius: 12px; font-size: 13.5px; font-weight: 500; color: #60544F; }
   .qas-nav-row svg { width: 17px; height: 17px; flex-shrink: 0; }
-  .qas-nav-row.active { background: #fff; color: #1a1a1a; font-weight: 600;
-    border: 2px solid #e7e6ef; box-shadow: 0 2px 8px rgba(23,23,28,0.08); padding: 6.5px 9px; }
-  .qas-nav-chev { margin-left: auto; width: 13px !important; height: 13px !important; color: #a9a8b4; }
-  .qas-nav-foot { border-top: 1px solid #e9e8f1; padding: 12px 6px 0; display: flex;
+  .qas-nav-row.active { background: #fff; color: #31231D; font-weight: 600;
+    border: 2px solid #E9E6E4; box-shadow: 0 2px 8px rgba(46, 42, 40, 0.08); padding: 6.5px 9px; }
+  .qas-nav-chev { margin-left: auto; width: 13px !important; height: 13px !important; color: #ABA8A6; }
+  .qas-nav-foot { border-top: 1px solid #EBE9E6; padding: 12px 6px 0; display: flex;
     align-items: center; gap: 10px; }
-  .qas-nav-ava { width: 34px; height: 34px; border-radius: 9px; background: #c9c2f2;
+  .qas-nav-ava { width: 34px; height: 34px; border-radius: 9px; background: #BFC6EB;
     overflow: hidden; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
     font-size: 12px; font-weight: 700; color: #fff; }
   .qas-nav-ava img { width: 100%; height: 100%; object-fit: cover; }
-  .qas-nav-name { font-size: 13px; font-weight: 600; color: #1a1a1a; white-space: nowrap; }
-  .qas-nav-mail { font-size: 11.5px; color: #6b6a75; white-space: nowrap; overflow: hidden;
+  .qas-nav-name { font-size: 13px; font-weight: 600; color: #31231D; white-space: nowrap; }
+  .qas-nav-mail { font-size: 11.5px; color: #746964; white-space: nowrap; overflow: hidden;
     text-overflow: ellipsis; max-width: 150px; }
 
   .qas-header {
@@ -237,37 +237,37 @@
   .qas-header-left { display: flex; align-items: center; gap: 10px; min-width: 0; padding-left: 6px; }
   /* Collapse button lives in the HEADER in the real app, not the rail. */
   .qas-hdr-collapse { display: flex; align-items: center; justify-content: center;
-    width: 36px; height: 36px; border: 2px solid #dddce8; border-radius: 11px;
-    color: #55565e; margin-right: 12px; flex-shrink: 0; }
+    width: 36px; height: 36px; border: 2px solid #DFDDDA; border-radius: 11px;
+    color: #60544F; margin-right: 12px; flex-shrink: 0; }
   .qas-hdr-collapse svg { width: 18px; height: 18px; }
   .qas-crumbs { display: flex; align-items: center; gap: 8px; font-size: 14px; min-width: 0; white-space: nowrap; }
-  .qas-crumb { color: #6f6d68; }
-  .qas-crumb.last { color: #1a1a1a; font-weight: 500; overflow: hidden; text-overflow: ellipsis; max-width: 300px; }
-  .qas-crumb-sep { color: #b9b7b1; font-size: 13px; }
+  .qas-crumb { color: #756C67; }
+  .qas-crumb.last { color: #31231D; font-weight: 500; overflow: hidden; text-overflow: ellipsis; max-width: 300px; }
+  .qas-crumb-sep { color: #B9B7B4; font-size: 13px; }
   .qas-header-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-  .qas-bell { position: relative; color: #55565e; display: flex; padding: 4px; }
+  .qas-bell { position: relative; color: #60544F; display: flex; padding: 4px; }
   .qas-bell svg { width: 18px; height: 18px; }
   .qas-bell-badge {
     position: absolute; top: -6px; left: 10px;
-    background: #e8442e; color: #fff;
+    background: #BE372A; color: #fff;
     font-size: 10px; font-weight: 700;
     padding: 1.5px 6px; border-radius: 9px;
-    border: 2px solid #f4f4f8;
+    border: 2px solid #F7F4F1;
   }
   .qas-search {
     display: flex; align-items: center; gap: 8px;
-    border: 1px solid #e3e2ec; border-radius: 10px;
+    border: 1px solid #E5E2E0; border-radius: 10px;
     background: #fff;
-    padding: 8px 12px; font-size: 13.5px; color: #63626d;
+    padding: 8px 12px; font-size: 13.5px; color: #6C615C;
     min-width: 210px;
   }
-  .qas-search svg { width: 14px; height: 14px; color: #63626d; }
-  .qas-kbd { margin-left: auto; font-size: 11.5px; color: #6b6a75; }
-  .qas-hist-btn { color: #55565e; display: flex; padding: 4px; }
+  .qas-search svg { width: 14px; height: 14px; color: #6C615C; }
+  .qas-kbd { margin-left: auto; font-size: 11.5px; color: #746964; }
+  .qas-hist-btn { color: #60544F; display: flex; padding: 4px; }
   .qas-hist-btn svg { width: 17px; height: 17px; }
   .qas-newchat {
     display: flex; align-items: center; gap: 7px;
-    background: #17171c; color: #fff;
+    background: #31231D; color: #fff;
     border: none; border-radius: 11px;
     padding: 9px 15px; font-size: 13.5px; font-weight: 600;
     font-family: inherit; cursor: pointer;
@@ -279,42 +279,42 @@
   /* The real app's content well is a WHITE rounded card floating on the
      cool chrome, not a flush region. */
   .qas-content { flex: 1; min-width: 0; position: relative; background: #fff;
-    border: 2px solid #dddce8; border-radius: 14px; margin: 0 6px 14px 4px;
-    box-shadow: 0 2px 12px rgba(23,23,28,0.12); overflow: hidden; }
+    border: 2px solid #DFDDDA; border-radius: 14px; margin: 0 6px 14px 4px;
+    box-shadow: 0 2px 12px rgba(46, 42, 40, 0.12); overflow: hidden; }
 
   /* ── Agent panel ── */
   .qas-panel {
     width: 33%; min-width: 300px;
     display: flex; flex-direction: column;
-    /* 2px divider (color on all edges, width only left): #f4f4f8 is ~3.6%
+    /* 2px divider (color on all edges, width only left): #F7F4F1 is ~3.6%
        from a white page and needs a computed >= 1.5px edge. */
-    border: solid #e3e2ec; border-width: 0 0 0 2px;
-    background: #f4f4f8;
+    border: solid #E5E2E0; border-width: 0 0 0 2px;
+    background: #F7F4F1;
     flex-shrink: 0;
   }
   .qas-panel-head {
     display: flex; align-items: center; justify-content: space-between;
     padding: 0 12px;
     height: 46px; min-height: 46px;
-    border-bottom: 1px solid #e9e8f1;
+    border-bottom: 1px solid #EBE9E6;
   }
   .qas-tab {
     display: flex; align-items: center; gap: 8px;
     height: 100%;
     padding: 0 4px;
     font-size: 13.5px; font-weight: 500;
-    border-bottom: 2px solid #1a1a1a;
+    border-bottom: 2px solid #31231D;
     max-width: 70%;
   }
   .qas-tab-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .qas-tab-x { color: #6b6a75; font-size: 15px; }
-  .qas-panel-icons { display: flex; align-items: center; gap: 10px; color: #55565e; }
+  .qas-tab-x { color: #746964; font-size: 15px; }
+  .qas-panel-icons { display: flex; align-items: center; gap: 10px; color: #60544F; }
   .qas-pi { position: relative; display: flex; align-items: center; cursor: pointer; }
   .qas-pi svg { width: 16px; height: 16px; }
-  .qas-pi-close { font-size: 18px; color: #55565e; }
+  .qas-pi-close { font-size: 18px; color: #60544F; }
   .qas-pi-badge {
     position: absolute; top: -7px; right: -7px;
-    background: #17171c; color: #fff;
+    background: #31231D; color: #fff;
     font-size: 9px; font-weight: 700;
     padding: 1px 4.5px; border-radius: 7px;
   }
@@ -322,20 +322,20 @@
   /* ── Messages ── */
   .qas-msgs { flex: 1; min-height: 0; overflow-y: auto; padding: 16px 18px; }
   .qas-msgs::-webkit-scrollbar { width: 5px; }
-  .qas-msgs::-webkit-scrollbar-thumb { background: #dcdad4; border-radius: 3px; }
+  .qas-msgs::-webkit-scrollbar-thumb { background: #DCDAD7; border-radius: 3px; }
 
   .qas-reviewed { margin: 0 0 6px; }
   .qas-reviewed-verb {
     display: flex; align-items: center; gap: 6px;
-    font-size: 13.5px; color: #63626d;
+    font-size: 13.5px; color: #6C615C;
   }
-  .qas-reviewed-title { font-size: 15px; font-weight: 600; margin-top: 5px; color: #1a1a1a; }
+  .qas-reviewed-title { font-size: 15px; font-weight: 600; margin-top: 5px; color: #31231D; }
   .qas-plat-ico { display: inline-flex; width: 15px; height: 15px; border-radius: 3px; overflow: hidden; vertical-align: -2px; }
   .qas-plat-ico svg { width: 100%; height: 100%; }
 
   .qas-toolcard {
     /* 2px: white card on near-white panel, 0.0% from a white page. */
-    border: 2px solid #e8e6e1; border-radius: 12px;
+    border: 2px solid #E8E6E3; border-radius: 12px;
     background: #fff;
     margin: 14px 0;
     overflow: hidden;
@@ -347,10 +347,10 @@
   }
   .qas-toolcard-verb {
     display: flex; align-items: center; gap: 6px;
-    font-size: 13px; color: #63626d;
+    font-size: 13px; color: #6C615C;
   }
-  .qas-toolcard-title { font-size: 14.5px; font-weight: 600; margin-top: 4px; color: #1a1a1a; }
-  .qas-toolcard-chev { color: #63626d; transition: transform 0.2s; margin-top: 3px; }
+  .qas-toolcard-title { font-size: 14.5px; font-weight: 600; margin-top: 4px; color: #31231D; }
+  .qas-toolcard-chev { color: #6C615C; transition: transform 0.2s; margin-top: 3px; }
   .qas-toolcard-chev svg { width: 15px; height: 15px; }
   .qas-toolcard.open .qas-toolcard-chev { transform: rotate(180deg); }
   .qas-toolcard-body {
@@ -360,38 +360,38 @@
   }
   .qas-toolcard.open .qas-toolcard-body { max-height: none; padding: 0 14px 12px; }
   .qas-toolcard-preview {
-    font-size: 13.5px; line-height: 1.55; color: #4b4a46;
-    border: 2px solid #e8e6e1; /* 2px: #fbfbfd preview is ~1.4% from white */
+    font-size: 13.5px; line-height: 1.55; color: #534742;
+    border: 2px solid #E8E6E3; /* 2px: #FDFBF8 preview is ~1.4% from white */
     border-radius: 9px;
     padding: 12px 13px;
-    background: #fbfbfd;
+    background: #FDFBF8;
   }
   .qas-toolcard-preview p { margin: 0 0 10px; }
   .qas-toolcard-preview p:first-child { opacity: 0.45; }
   .qas-toolcard-preview p:last-child { margin-bottom: 0; }
 
-  .qas-agent-msg { font-size: 14px; line-height: 1.6; color: #2a2926; margin: 14px 0; }
+  .qas-agent-msg { font-size: 14px; line-height: 1.6; color: #342620; margin: 14px 0; }
   .qas-agent-msg b { font-weight: 600; }
   .qas-agent-msg code {
     font-family: ui-monospace, monospace; font-size: 12.5px;
-    background: #ececf3; border-radius: 4px; padding: 1px 5px;
+    background: #EFEDEA; border-radius: 4px; padding: 1px 5px;
   }
   .qas-user-msg {
     margin: 14px 0 14px auto;
     max-width: 85%;
     width: fit-content;
-    background: #efede7;
+    background: #EFEDEA;
     border-radius: 14px 14px 4px 14px;
     padding: 10px 14px;
-    font-size: 14px; line-height: 1.5; color: #1f1e1b;
+    font-size: 14px; line-height: 1.5; color: #31231D;
   }
   .qas-typing {
     display: inline-flex; gap: 4px; margin: 12px 0;
-    padding: 10px 13px; background: #ececf3; border-radius: 12px;
+    padding: 10px 13px; background: #EFEDEA; border-radius: 12px;
   }
   .qas-typing i {
     width: 6px; height: 6px; border-radius: 50%;
-    background: #6b6a75; display: block;
+    background: #746964; display: block;
     animation: qasBlink 1.2s infinite;
   }
   .qas-typing i:nth-child(2) { animation-delay: 0.2s; }
@@ -403,16 +403,16 @@
     margin: 0 14px 14px;
     /* 2px: white composer measured 0.0% separation on white pages (house
        precedent: quotient mocks use 2px borders for their light panels). */
-    border: 2px solid #e3e2ec; border-radius: 16px;
+    border: 2px solid #E5E2E0; border-radius: 16px;
     background: #fff;
     padding: 13px 14px 11px;
     flex-shrink: 0;
   }
-  .qas-input { position: relative; font-size: 14px; color: #1a1a1a; min-height: 21px; }
-  .qas-placeholder { color: #6b6a75; position: absolute; left: 0; top: 0; }
+  .qas-input { position: relative; font-size: 14px; color: #31231D; min-height: 21px; }
+  .qas-placeholder { color: #746964; position: absolute; left: 0; top: 0; }
   .qas-input.filled .qas-placeholder { display: none; }
   .qas-caret {
-    display: none; width: 1.5px; height: 15px; background: #1a1a1a;
+    display: none; width: 1.5px; height: 15px; background: #31231D;
     vertical-align: -2px; margin-left: 1px;
   }
   .qas-input.typing .qas-caret { display: inline-block; animation: qasCaret 1s steps(1) infinite; }
@@ -421,15 +421,15 @@
     display: flex; align-items: center; justify-content: space-between;
     margin-top: 12px;
   }
-  .qas-ir-left { display: flex; align-items: center; gap: 9px; color: #55565e; }
+  .qas-ir-left { display: flex; align-items: center; gap: 9px; color: #60544F; }
   .qas-clip { width: 16px; height: 16px; }
-  .qas-mode { font-size: 13px; color: #55565e; }
+  .qas-mode { font-size: 13px; color: #60544F; }
   .qas-mode-chev { width: 13px; height: 13px; }
-  .qas-ir-right { display: flex; align-items: center; gap: 11px; color: #55565e; }
+  .qas-ir-right { display: flex; align-items: center; gap: 11px; color: #60544F; }
   .qas-mic { width: 16px; height: 16px; }
   .qas-send {
     width: 30px; height: 30px; border-radius: 50%;
-    background: #17171c; color: #fff;
+    background: #31231D; color: #fff;
     display: flex; align-items: center; justify-content: center;
   }
   .qas-send svg { width: 14px; height: 14px; }
@@ -522,7 +522,7 @@
 
     // ── Message builders ──
     var IN_SVG = '<svg viewBox="0 0 24 24" style="fill:#0A66C2;stroke:none"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>';
-    var X_SVG = '<svg viewBox="0 0 24 24" style="fill:#000;stroke:none"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>';
+    var X_SVG = '<svg viewBox="0 0 24 24" style="fill:#31231D;stroke:none"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>';
     function platIco(p) {
       if (p === 'linkedin') return '<span class="qas-plat-ico">' + IN_SVG + '</span>';
       if (p === 'x') return '<span class="qas-plat-ico">' + X_SVG + '</span>';

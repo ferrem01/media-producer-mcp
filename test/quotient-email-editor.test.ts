@@ -127,10 +127,10 @@ describe("quotient-email-editor", () => {
     for (const s of r.snaps) if (s.selected !== "none" && visited[visited.length - 1] !== s.selected) visited.push(s.selected);
     expect(visited).toEqual(order.map((i) => `block-${i}`));
     expect(end.selected).toBe(`block-${kinds.indexOf("button")}`);
-    // The panel follows: text block = #6A6A78 body grey, button = brand fill + white text.
+    // The panel follows: text block = #746964 body brown (the 2026 warm neutral), button = brand fill + white text.
     const onText = r.snaps.find((s) => s.selected === `block-${ti}`);
-    expect(onText.fgHex).toBe("#6A6A78");
-    expect(end.bgHex).toBe("#393BF5");
+    expect(onText.fgHex).toBe("#746964");
+    expect(end.bgHex).toBe("#445BD1");
     expect(end.fgHex).toBe("#FFFFFF");
     // The chip, and every word from the defaults.
     expect(end.all).toContain("Drafted with Quotient");
@@ -195,7 +195,7 @@ describe("quotient-email-editor", () => {
     }
     for (const w of ["Your trial ends", "Keep my workspace", "Marc's take", "Klaviyo", "Braze", "Cisco"]) expect(r.text).not.toContain(w);
     expect(r.btnBg).toBe("rgb(15, 118, 110)");
-    expect(r.quoteRule).toBe("rgb(80, 39, 203)");
+    expect(r.quoteRule).toBe("rgb(68, 91, 209)");
     expect(r.layers).toEqual(["Logo", "Eyebrow", "Hero", "Headline", "Text", "Card", "Quote", "Divider", "Button", "Footer"]);
   }, 60000);
 
