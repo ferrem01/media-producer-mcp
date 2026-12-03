@@ -6,6 +6,19 @@ session can pick up mid-thread.
 
 ---
 
+## 2026-12-03 — `add` answers with what it added, not the whole project
+
+Building the brand-launch S1 film by hand (37 scenes on a three-camera master)
+stalled after five adds: every `add` echoed the entire project, brand kit and
+all (dozens of assets, ~20k tokens), and the echo grew with each scene. A
+helper agent ran out of room four adds in.
+
+`add` now answers with `{status, project_id, scene_id | component_id, scenes:
+[{id, duration_seconds}], total_seconds, studio_url}` (plus `stickers` when it
+drew one). The scene list is what a builder checks after an add (order and the
+film's length); `get` still returns the whole project. Test:
+`speaker-pip-guardrail.test.ts`, "add answers with what it added".
+
 ## 2026-11-17 — Studio plays the scene's motion physics
 
 Marc rendered the rebranded Flows film and it did not match Studio: the

@@ -373,6 +373,22 @@ function withStudio<T extends { tenant_id: string; project_id: string }>(project
   };
 }
 
+/** What `add` hands back: what was added and the film's scene list, not the
+ *  whole project. The project echo carried the full brand kit (dozens of
+ *  assets) on every call, so a hand-built 37-scene film overflowed the
+ *  caller's context; `get` is there for the whole thing. */
+function addedSummary(project: { tenant_id: string; project_id: string; scenes?: Array<{ id: string; duration_seconds: number }> }, added: Record<string, unknown>) {
+  const scenes = (project.scenes || []).map((sc) => ({ id: sc.id, duration_seconds: sc.duration_seconds }));
+  return {
+    status: "added",
+    project_id: project.project_id,
+    ...added,
+    scenes,
+    total_seconds: Math.round(scenes.reduce((a, sc) => a + (sc.duration_seconds || 0), 0) * 1000) / 1000,
+    studio_url: previewUrl(project.tenant_id, project.project_id),
+  };
+}
+
 /** Public HTTP URL for a file in a project's output dir (the /output route
  *  serves these unauthenticated -- it's how Studio's Download button works). */
 function outputUrl(tenantId: string, projectId: string, filename: string): string {
@@ -1271,7 +1287,7 @@ export function createMcpServer(): McpServer {
 
   tool(
     "add",
-    "Add a scene to a project, or a component to a scene. If scene_id is provided, adds a component to that scene. Otherwise adds a new scene.",
+    "Add a scene to a project, or a component to a scene. If scene_id is provided, adds a component to that scene. Otherwise adds a new scene. Answers with what was added and the film's scene list (ids, durations, total); use get for the whole project.",
     {
       tenant_id: z.string().optional(),
       project_id: z.string(),
@@ -1331,8 +1347,9 @@ export function createMcpServer(): McpServer {
         // A sticker named from the house library: a name it lacks is drawn
         // now, in the house style, so the preview finds it.
         const stk = await ensureStickerFiles(config.dataDir, [params.component as any], await loadBrandKit(params.tenant_id).catch(() => null)).catch((e: any) => ({ minted: [], failed: [{ name: "?", error: String(e?.message || e) }] }));
-        if (stk.minted.length || stk.failed.length) return ok({ ...withStudio(project), stickers: stk });
-        return ok(withStudio(project));
+        const addedComp = { scene_id: params.scene_id, component_id: (params.component as SceneComponent).id };
+        if (stk.minted.length || stk.failed.length) return ok({ ...addedSummary(project, addedComp), stickers: stk });
+        return ok(addedSummary(project, addedComp));
       }
 
       if (params.scene) {
@@ -1370,7 +1387,7 @@ export function createMcpServer(): McpServer {
             }
           }
         }
-        return ok(withStudio(project));
+        return ok(addedSummary(project, { scene_id: (params.scene as Scene).id }));
       }
 
       return err("Provide either 'scene' (to add a scene), 'scene_id' + 'component' (to add a component)");
