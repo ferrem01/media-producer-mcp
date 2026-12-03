@@ -245,6 +245,26 @@ describe("focus + zoom", () => {
     // Rows read on a phone: the title renders well above its 14px native size.
     expect(r.fontPx).toBeGreaterThan(22);
   }, 60000);
+
+  it("shows nothing of the page above the feed: no sliced header cards along the box's top edge", async () => {
+    const html = await assemble("audience-person-detail", { focus: "feed", zoom: 2.4, today: "2027-01-14", history: false,
+      activity: [{ at: 0.1, type: "page_view", detail: "/pricing" }] }, 1920, 1080, { x: "12%", y: "16%", width: "76%", height: "68%" });
+    const r = await withPage(html, 1920, 1080, async (page) => {
+      await page.evaluate(() => { (window as any).__MP_TIMELINE.time(1.2); });
+      return page.evaluate(() => {
+        const comp = document.querySelector(".mp-component")!.getBoundingClientRect();
+        const frame = document.querySelector(".cap-frame")!;
+        const tab = [...document.querySelectorAll(".cap-body *")].filter((d) => d.textContent!.trim() === "Recent Activity").pop()!.getBoundingClientRect();
+        // Sample along the top strip of the box, above the tabs.
+        const hits = [0.2, 0.5, 0.8].map((f) => document.elementFromPoint(comp.left + comp.width * f, comp.top + 6));
+        return { inFrame: hits.filter((h) => h && frame.contains(h)).length, tabBelowTop: tab.top - comp.top };
+      });
+    });
+    expect(r.inFrame).toBe(0);
+    // The tabs still sit near the top, with a small ground above them.
+    expect(r.tabBelowTop).toBeGreaterThan(0);
+    expect(r.tabBelowTop).toBeLessThan(140);
+  }, 60000);
 });
 
 // The person page is a 2307px capture made for full frame; squeezed into a
