@@ -369,6 +369,7 @@ function capFitFocusOnce(el, frame, nativeW, nativeH, focus, zoom, regions) {
   frame.style.top = '0px';
   frame.style.transformOrigin = '0 0';
   var pick = focus && regions && regions[focus] ? regions[focus]() : null;
+  frame.style.clipPath = '';
   if (!pick) {
     var s = Math.min(pw / nativeW, ph / nativeH) || 1;
     frame.style.transform = 'translate(' + ((pw - nativeW * s) / 2) + 'px,' + ((ph - nativeH * s) / 2) + 'px) scale(' + s + ')';
@@ -402,4 +403,11 @@ function capFitFocusOnce(el, frame, nativeW, nativeH, focus, zoom, regions) {
   if (nativeW * s2 >= pw) tx = Math.min(0, Math.max(pw - nativeW * s2, tx));
   if (nativeH * s2 >= ph) ty = Math.min(0, Math.max(ph - nativeH * s2, ty));
   frame.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + s2 + ')';
+  // The pad above the region shows the bottom of whatever sits over it (the
+  // person page's header cards, sliced by the box edge -- Marc: "we are
+  // clipping the activity screen"). Hide the page above the region; the box
+  // shows the page's own ground there, so nothing behind the page leaks in.
+  var topCut = Math.max(0, (r.top - fr.top) / k - 12);
+  frame.style.clipPath = 'inset(' + topCut + 'px 0 0 0)';
+  if (!el.style.background) el.style.background = getComputedStyle(frame).backgroundColor !== 'rgba(0, 0, 0, 0)' ? getComputedStyle(frame).backgroundColor : '#ffffff';
 }

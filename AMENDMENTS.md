@@ -6,6 +6,17 @@ session can pick up mid-thread.
 
 ---
 
+## 2026-12-03 — A focused activity feed hides the page above it
+
+Marc, on the S2 launch film's activity beat: "we are clipping the activity screen."
+A `focus: "feed"` fit keeps 56 px of padding around the feed so it is not flush to
+the box edge, and above the feed that padding showed the bottom of the person page's
+header cards, sliced along the box's top edge. `capFitFocusOnce`
+(`shared/activity-feed.js`) now clips the page from 12 px above the focused region
+(`clip-path` on the captured frame), and the box shows the page's own ground there,
+so nothing behind the page shows through. The whole-page fit clears the clip. Test:
+`audience-components.test.ts` "shows nothing of the page above the feed".
+
 ## 2026-12-03 — `add` answers with what it added, not the whole project
 
 Building the brand-launch S1 film by hand (37 scenes on a three-camera master)
