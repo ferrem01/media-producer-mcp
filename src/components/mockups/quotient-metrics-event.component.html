@@ -49,11 +49,11 @@
      size. */
   .qmv, .qmv * { box-sizing: border-box; max-width: none; }
   .qmv { position: absolute; inset: 0; font-family: Inter, 'Inter Fallback', system-ui, -apple-system, sans-serif;
-         color: #17171c; -webkit-font-smoothing: antialiased; padding: 6px 4px; font-size: 14px; }
+         color: #31231D; -webkit-font-smoothing: antialiased; padding: 6px 4px; font-size: 14px; }
   .qmv svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; display: block; flex: none; }
   .qmv-card { position: relative; width: 100%; height: 100%; background: #fff; overflow: hidden;
               /* >= 1.5px border + >= 0.12-alpha shadow: the ghost-panel gate's visible edge. */
-              border: 2px solid #dedcd6; border-radius: 14px; box-shadow: 0 10px 32px rgba(23,23,28,0.16); }
+              border: 2px solid #DEDBD9; border-radius: 14px; box-shadow: 0 10px 32px rgba(46, 42, 40, 0.16); }
   .qmv.is-docked { padding: 0; }
   .qmv.is-docked .qmv-card { border: 0; box-shadow: none; }
   .qmv-page { position: absolute; left: 0; right: 0; top: 0; padding: 3.2em 3.2em 3.2em; will-change: transform; }
@@ -65,42 +65,42 @@
                white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
   .qmv-actions { display: flex; align-items: center; gap: 0.8em; flex: none; }
   .qmv-btn { position: relative; display: inline-flex; align-items: center; gap: 0.8em; height: 3.6em; padding: 0 1.2em;
-             border: 1px solid #eff0f6; border-radius: 1.2em; background: #fff; font-size: 1em; white-space: nowrap;
-             box-shadow: 0 0.15em 0.15em rgba(44,51,69,0.04), 0 0.05em 0.05em rgba(154,157,166,0.03); }
+             border: 1px solid #F2F0ED; border-radius: 1.2em; background: #fff; font-size: 1em; white-space: nowrap;
+             box-shadow: 0 0.15em 0.15em rgba(46, 42, 40, 0.04), 0 0.05em 0.05em rgba(46, 42, 40, 0.03); }
   .qmv-btn > * { font-size: 1.4em; line-height: 1.4286; font-weight: 500; }
   .qmv-btn svg { width: 1.6em; height: 1.6em; font-size: 1em; }
   .qmv-kebab { width: 3.6em; padding: 0; justify-content: center; }
   .qmv-chip { padding: 0 1.2em; }
-  .qmv-chip .qmv-chip-ico { width: 1.4em; height: 1.4em; color: #1c82ff; }
+  .qmv-chip .qmv-chip-ico { width: 1.4em; height: 1.4em; color: #445BD1; }
   .qmv-chip-name { display: block; max-width: 9.2em; overflow: hidden; text-overflow: ellipsis; }
   .qmv-chip-prog { display: flex; align-items: center; gap: 0.3333em; font-size: 1.2em !important; line-height: 1.3333 !important;
-                   color: #54545f; font-weight: 400 !important; }
+                   color: #5E534D; font-weight: 400 !important; }
   .qmv-chip-prog .qmv-ring { width: 1.1667em; height: 1.1667em; transform: rotate(-90deg); overflow: visible; }
   .qmv-ring circle { stroke-width: 3; fill: none; }
-  .qmv-ring-track { stroke: #e3e3ea; }
-  .qmv-ring-fill { stroke: #00a63e; stroke-linecap: round; }
+  .qmv-ring-track { stroke: #E6E3E1; }
+  .qmv-ring-fill { stroke: #10762D; stroke-linecap: round; }
   .qmv-threads { gap: 0.8em; }
 
   .qmv-meta { display: flex; flex-direction: column; }
   .qmv-mrow { display: flex; align-items: center; height: 3.6em; }
-  .qmv-mlab { display: flex; align-items: center; gap: 0.8em; width: 12.53em; padding-left: 0.8em; color: #54545f; flex: none; }
+  .qmv-mlab { display: flex; align-items: center; gap: 0.8em; width: 12.53em; padding-left: 0.8em; color: #5E534D; flex: none; }
   .qmv-mlab svg { width: 1.6em; height: 1.6em; }
   .qmv-mlab span, .qmv-mval { font-size: 1.4em; line-height: 1.4286; font-weight: 500; }
   .qmv-mval { padding-left: 0.5714em; white-space: nowrap; }
 
   /* Tabs (the product's "line" tabs; the active one boxed as captured) */
   .qmv-tabs { position: relative; display: inline-flex; align-items: center; margin-top: 4em; height: 3.5em;
-              border-bottom: 1px solid #eff0f6; }
+              border-bottom: 1px solid #F2F0ED; }
   .qmv-tab { position: relative; display: flex; align-items: center; gap: 0.8em; height: 3.4em; padding: 0.6em 1.2em;
-             color: #54545f; border-bottom: 2px solid transparent; white-space: nowrap; }
+             color: #5E534D; border-bottom: 2px solid transparent; white-space: nowrap; }
   .qmv-tab svg { width: 1.6em; height: 1.6em; }
   .qmv-tab span { font-size: 1.4em; line-height: 1.4286; font-weight: 500; }
-  .qmv-tab.is-active { color: #17171c; border-bottom-color: #17171c; }
-  .qmv.tabs-box .qmv-tab.is-active { outline: 0.2em solid #1f5fd1; outline-offset: -0.1em; border-radius: 0.35em; }
+  .qmv-tab.is-active { color: #31231D; border-bottom-color: #31231D; }
+  .qmv.tabs-box .qmv-tab.is-active { outline: 0.2em solid #445BD1; outline-offset: -0.1em; border-radius: 0.35em; }
 
   .qmv-panel { margin-top: 0.8em; }
-  .qmv-card2 { position: relative; background: #fff; border: 1px solid #eff0f6; border-radius: 1.2em;
-               box-shadow: 0 0.8em 0.8em rgba(25,44,128,0.02), 0 0.2em 0.4em rgba(196,196,215,0.17), 0 0.1em 0.2em rgba(196,196,215,0.25); }
+  .qmv-card2 { position: relative; background: #fff; border: 1px solid #F2F0ED; border-radius: 1.2em;
+               box-shadow: 0 0.8em 0.8em rgba(40, 48, 102, 0.02), 0 0.2em 0.4em rgba(46, 42, 40, 0.17), 0 0.1em 0.2em rgba(46, 42, 40, 0.25); }
 
   /* KPI tiles */
   .qmv-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.6em; margin-bottom: 2.4em; }
@@ -109,7 +109,7 @@
   .qmv-kpi-label { font-size: 1.4em; line-height: 1.4286; font-weight: 500; letter-spacing: -0.025em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .qmv-kpi-head svg { width: 1.6em; height: 1.6em; margin-top: 0.2em; }
   .qmv-kpi-value { font-size: 2.4em; line-height: 1.3333; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .qmv-kpi-cap { margin: 0; font-size: 1.2em; line-height: 1.3333; color: #54545f; }
+  .qmv-kpi-cap { margin: 0; font-size: 1.2em; line-height: 1.3333; color: #5E534D; }
 
   /* Rate cards */
   .qmv-rates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.4em; margin-bottom: 2.4em; }
@@ -118,7 +118,7 @@
   .qmv-rate-title svg { width: 2em; height: 2em; }
   .qmv-rate-title span { font-size: 1.8em; line-height: 1; font-weight: 500; letter-spacing: -0.025em; }
   .qmv-rate-big { font-size: 3em; line-height: 1.2; font-weight: 700; font-variant-numeric: tabular-nums; }
-  .qmv-rate-cap { margin: 0.5714em 0 0; font-size: 1.4em; line-height: 1.4286; color: #54545f; }
+  .qmv-rate-cap { margin: 0.5714em 0 0; font-size: 1.4em; line-height: 1.4286; color: #5E534D; }
   .qmv-rows { margin-top: 1.6em; }
   .qmv-row { position: relative; display: flex; justify-content: space-between; align-items: center; height: 2em; margin-bottom: 0.8em; }
   .qmv-row:last-child { margin-bottom: 0; }
@@ -135,12 +135,12 @@
   .qmv-brow-top span { font-size: 1.4em; line-height: 1.4286; }
   .qmv-brow-lab { font-weight: 500; }
   .qmv-brow-val { font-variant-numeric: tabular-nums; }
-  .qmv-track { height: 0.8em; border-radius: 99em; background: #ededf2; overflow: hidden; }
+  .qmv-track { height: 0.8em; border-radius: 99em; background: #EFEDEA; overflow: hidden; }
   .qmv-fill { height: 100%; width: 0%; border-radius: 99em; }
 
   /* Highlight ring (script verb): drawn over the target, never moves layout. */
   .qmv-hl { position: absolute; inset: -0.35em -0.6em; border-radius: 0.8em; pointer-events: none; opacity: 0; visibility: hidden;
-            border: 0.2em solid var(--qmv-accent, #393bf5); background: var(--qmv-wash, rgba(57,59,245,0.07)); z-index: 3; }
+            border: 0.2em solid var(--qmv-accent, #445BD1); background: var(--qmv-wash, rgba(68, 91, 209, 0.07)); z-index: 3; }
   .qmv-card2 > .qmv-hl { inset: -0.3em; border-radius: 1.5em; }
   .qmv-tab > .qmv-hl { inset: 0.1em -0.1em; border-radius: 0.6em; }
 </style>
@@ -158,7 +158,7 @@
     if (data.docked) root.classList.add('is-docked');
     if (data.tab_style !== 'line') root.classList.add('tabs-box');
 
-    var accent = data.accent || '#393bf5';
+    var accent = data.accent || '#445BD1';
     var rgba = function (hex, a) {
       var h = String(hex).replace('#', '');
       if (h.length === 3) h = h.split('').map(function (c) { return c + c; }).join('');
@@ -197,8 +197,8 @@
       var p = ICONS[name] || ICONS[norm(name)] || ICONS.metrics;
       return '<svg viewBox="0 0 24 24"' + (color ? ' style="color:' + esc(color) + '"' : '') + '>' + p + '</svg>';
     };
-    var COLORS = { blue: '#155dfc', green: '#00a63e', emerald: '#009966', orange: '#f54900', red: '#e7000b',
-                   violet: '#7f22fe', purple: '#9810fa', amber: '#e17100', indigo: '#4f39f6', teal: '#009689', gray: '#54545f' };
+    var COLORS = { blue: '#445BD1', green: '#10762D', emerald: '#009966', orange: '#f54900', red: '#BE372A',
+                   violet: '#445BD1', purple: '#445BD1', amber: '#e17100', indigo: '#445BD1', teal: '#009689', gray: '#5E534D' };
     var color = function (c, d) { return c ? (COLORS[norm(c)] || c) : d; };
 
     // ── Number formatting (the roll-ups write through this) ──
@@ -258,11 +258,11 @@
     var breakdown = data.breakdown === false ? null : Object.assign({
       title: 'Participant Status Breakdown',
       rows: [
-        { label: 'Invited', value: 1240, color: '#bedbff' },
-        { label: 'Registered', value: 1180, color: '#b9f8cf' },
-        { label: 'Attended', value: 742, color: '#5ee9b5' },
+        { label: 'Invited', value: 1240, color: '#D4D8EF' },
+        { label: 'Registered', value: 1180, color: '#E3EDE2' },
+        { label: 'Attended', value: 742, color: '#BED8C2' },
         { label: 'No Show', value: 438, color: '#fee685' },
-        { label: 'Cancelled', value: 18, color: '#ffc9c9' }
+        { label: 'Cancelled', value: 18, color: '#EFD0CA' }
       ]
     }, (data.breakdown && typeof data.breakdown === 'object') ? data.breakdown : {});
 
@@ -327,7 +327,7 @@
     var tiles = kpis.map(function (k) {
       var t = document.createElement('div');
       t.className = 'qmv-card2 qmv-kpi';
-      t.innerHTML = '<div class="qmv-kpi-head"><div class="qmv-kpi-label">' + esc(k.label) + '</div>' + icon(k.icon || 'users', color(k.color, '#155dfc')) + '</div>' +
+      t.innerHTML = '<div class="qmv-kpi-head"><div class="qmv-kpi-label">' + esc(k.label) + '</div>' + icon(k.icon || 'users', color(k.color, '#445BD1')) + '</div>' +
         '<div class="qmv-kpi-value"></div><p class="qmv-kpi-cap">' + esc(k.caption || '') + '</p>';
       kWrap.appendChild(t);
       var n = { el: t.querySelector('.qmv-kpi-value'), to: num(k.value, 0), spec: k, display: k.display, host: t };
@@ -379,7 +379,7 @@
           '<div class="qmv-track"><div class="qmv-fill"></div></div>';
         rowsHost.appendChild(d);
         var fill = d.querySelector('.qmv-fill');
-        fill.style.background = color(r.color, '#bedbff');
+        fill.style.background = color(r.color, '#D4D8EF');
         var pctOf = function (v) { return r.pct != null && v === num(r.value, 0) ? num(r.pct, 0) : (v / base) * 100; };
         var valEl = d.querySelector('.qmv-brow-val');
         var n = {

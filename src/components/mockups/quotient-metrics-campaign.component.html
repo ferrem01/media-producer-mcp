@@ -65,10 +65,10 @@
      size, and the charts take whatever height the box has left. */
   .qmc, .qmc * { box-sizing: border-box; max-width: none; }
   .qmc {
-    --u: 1px; --qmc-accent: #393bf5;
+    --u: 1px; --qmc-accent: #445BD1;
     position: absolute; inset: 0; padding: 6px 4px;
     font-family: Inter, 'Inter Fallback', system-ui, -apple-system, sans-serif;
-    color: #17171c; -webkit-font-smoothing: antialiased;
+    color: #31231D; -webkit-font-smoothing: antialiased;
     font-size: calc(16 * var(--u)); line-height: 1.5;
   }
   .qmc svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -78,8 +78,8 @@
     position: relative; width: 100%; height: 100%; overflow: hidden;
     background: #fff;
     /* >= 1.5px border + a real shadow: the ghost-panel gate's visible edge. */
-    border: 2px solid #dedcd6; border-radius: 14px;
-    box-shadow: 0 10px 32px rgba(23, 23, 28, 0.16);
+    border: 2px solid #DEDBD9; border-radius: 14px;
+    box-shadow: 0 10px 32px rgba(46, 42, 40, 0.16);
     display: flex; flex-direction: column;
   }
   .qmc.is-docked { padding: 0; }
@@ -88,27 +88,27 @@
   /* ── campaign tab bar ── */
   .qmc-bar {
     flex: none; height: calc(56 * var(--u)); display: flex; align-items: flex-end; justify-content: space-between;
-    gap: calc(8 * var(--u)); padding: 0 calc(8 * var(--u)); border-bottom: 1px solid #eff0f6; font-weight: 500;
+    gap: calc(8 * var(--u)); padding: 0 calc(8 * var(--u)); border-bottom: 1px solid #F2F0ED; font-weight: 500;
   }
   .qmc-tabs-wrap { display: flex; align-items: flex-end; padding-left: calc(16 * var(--u)); min-width: 0; }
-  .qmc-tabs { display: flex; align-items: center; height: calc(35 * var(--u)); border-bottom: 1px solid #eff0f6;
+  .qmc-tabs { display: flex; align-items: center; height: calc(35 * var(--u)); border-bottom: 1px solid #F2F0ED;
               transform: translateY(calc(1.5 * var(--u))); }
   .qmc-tab {
     position: relative; display: flex; align-items: center; height: calc(34 * var(--u));
-    padding: calc(6 * var(--u)) calc(12 * var(--u)); color: #54545f;
+    padding: calc(6 * var(--u)) calc(12 * var(--u)); color: #5E534D;
     font-size: calc(14 * var(--u)); line-height: calc(20 * var(--u)); white-space: nowrap;
   }
   .qmc-tab svg { width: calc(16 * var(--u)); height: calc(16 * var(--u)); margin-right: calc(8 * var(--u)); flex: none; }
-  .qmc-tab.is-active { color: #17171c; }
+  .qmc-tab.is-active { color: #31231D; }
   .qmc-tab-ul { position: absolute; left: 0; right: 0; bottom: calc(-1.5 * var(--u)); height: calc(2 * var(--u));
-                background: #17171c; transform-origin: 50% 50%; }
+                background: #31231D; transform-origin: 50% 50%; }
   .qmc-bar-actions { display: flex; align-items: center; gap: calc(8 * var(--u)); margin-bottom: calc(9 * var(--u)); flex: none; }
   .qmc-btn {
     display: flex; align-items: center; justify-content: center; gap: calc(8 * var(--u));
     height: calc(36 * var(--u)); padding: 0 calc(12 * var(--u));
-    background: #fff; color: #17171c; border: 1px solid #eff0f6; border-radius: calc(12 * var(--u));
+    background: #fff; color: #31231D; border: 1px solid #F2F0ED; border-radius: calc(12 * var(--u));
     font-size: calc(14 * var(--u)); line-height: calc(20 * var(--u)); font-weight: 500; white-space: nowrap;
-    box-shadow: 0 calc(1.5 * var(--u)) calc(1.5 * var(--u)) rgba(44, 51, 69, 0.04), 0 calc(1 * var(--u)) calc(2 * var(--u)) rgba(196, 196, 215, 0.25);
+    box-shadow: 0 calc(1.5 * var(--u)) calc(1.5 * var(--u)) rgba(46, 42, 40, 0.04), 0 calc(1 * var(--u)) calc(2 * var(--u)) rgba(46, 42, 40, 0.25);
   }
   .qmc-btn svg { width: calc(16 * var(--u)); height: calc(16 * var(--u)); flex: none; }
   .qmc-kebab { width: calc(36 * var(--u)); padding: 0; }
@@ -117,9 +117,9 @@
   .qmc-panel { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: calc(24 * var(--u)); padding: calc(24 * var(--u)); }
   .qmc-kpis { flex: none; display: grid; grid-template-columns: repeat(var(--qmc-cols, 6), minmax(0, 1fr)); gap: calc(16 * var(--u)); }
   .qmc-surface {
-    position: relative; background: #fff; border: 1px solid #eff0f6; border-radius: calc(12 * var(--u));
-    box-shadow: 0 calc(8 * var(--u)) calc(8 * var(--u)) rgba(25, 44, 128, 0.02), 0 calc(2 * var(--u)) calc(4 * var(--u)) rgba(196, 196, 215, 0.17),
-                0 calc(1 * var(--u)) calc(2 * var(--u)) rgba(196, 196, 215, 0.25);
+    position: relative; background: #fff; border: 1px solid #F2F0ED; border-radius: calc(12 * var(--u));
+    box-shadow: 0 calc(8 * var(--u)) calc(8 * var(--u)) rgba(40, 48, 102, 0.02), 0 calc(2 * var(--u)) calc(4 * var(--u)) rgba(46, 42, 40, 0.17),
+                0 calc(1 * var(--u)) calc(2 * var(--u)) rgba(46, 42, 40, 0.25);
   }
   .qmc-kpi { height: calc(160 * var(--u)); padding: calc(24 * var(--u)); display: flex; flex-direction: column; gap: calc(8 * var(--u)); min-width: 0; }
   .qmc-kpi-label { display: flex; align-items: flex-start; gap: calc(8 * var(--u)); font-size: calc(14 * var(--u)); line-height: calc(20 * var(--u)); font-weight: 500; }
@@ -137,11 +137,11 @@
   .qmc-plot { position: relative; flex: 1; min-height: 0; margin-top: calc(5 * var(--u)); }
   .qmc-svgbox { position: absolute; top: 0; bottom: 0; right: calc(10 * var(--u)); left: var(--qmc-yw, calc(36 * var(--u))); }
   .qmc-svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; }
-  .qmc-svg line { stroke: #e7e8ef; stroke-width: 1; stroke-dasharray: 3 3; stroke-linecap: butt; }
+  .qmc-svg line { stroke: #EAE8E5; stroke-width: 1; stroke-dasharray: 3 3; stroke-linecap: butt; }
   .qmc-svg path.qmc-series { stroke-width: 2; fill: none; }
-  .qmc-ylabels { position: absolute; top: 0; bottom: 0; left: 0; width: var(--qmc-yw, calc(36 * var(--u))); color: #54545f; }
+  .qmc-ylabels { position: absolute; top: 0; bottom: 0; left: 0; width: var(--qmc-yw, calc(36 * var(--u))); color: #5E534D; }
   .qmc-ylabels span { position: absolute; right: calc(10 * var(--u)); transform: translateY(-50%); white-space: nowrap; }
-  .qmc-xlabels { position: relative; flex: none; height: calc(30 * var(--u)); margin: 0 calc(10 * var(--u)) 0 var(--qmc-yw, calc(36 * var(--u))); color: #54545f; }
+  .qmc-xlabels { position: relative; flex: none; height: calc(30 * var(--u)); margin: 0 calc(10 * var(--u)) 0 var(--qmc-yw, calc(36 * var(--u))); color: #5E534D; }
   .qmc-xlabels span { position: absolute; top: calc(6 * var(--u)); transform: translateX(-50%); white-space: nowrap; }
   .qmc-bar-x span { overflow: hidden; text-overflow: ellipsis; text-align: center; }
   .qmc-legend { flex: none; height: calc(28 * var(--u)); padding-top: calc(12 * var(--u)); display: flex; justify-content: center; gap: calc(16 * var(--u)); }
@@ -149,16 +149,16 @@
   .qmc-legend-item i { width: calc(8 * var(--u)); height: calc(8 * var(--u)); border-radius: calc(2 * var(--u)); display: block; }
   .qmc-bars { position: absolute; top: 0; bottom: 0; right: calc(10 * var(--u)); left: var(--qmc-yw, calc(36 * var(--u))); display: flex; }
   .qmc-slot { position: relative; flex: 1; height: 100%; }
-  .qmc-barfill { position: absolute; bottom: 0; left: 10%; width: 80%; background: #3b82f6;
+  .qmc-barfill { position: absolute; bottom: 0; left: 10%; width: 80%; background: #445BD1;
                  border-radius: calc(2 * var(--u)) calc(2 * var(--u)) 0 0; transform-origin: 50% 100%; }
   .qmc-bartag { position: absolute; left: 50%; transform: translate(-50%, -100%); margin-top: calc(-6 * var(--u));
-                background: #17171c; color: #fff; font-weight: 600; font-size: calc(12 * var(--u)); line-height: calc(16 * var(--u));
+                background: #31231D; color: #fff; font-weight: 600; font-size: calc(12 * var(--u)); line-height: calc(16 * var(--u));
                 padding: calc(3 * var(--u)) calc(7 * var(--u)); border-radius: calc(6 * var(--u)); white-space: nowrap; visibility: hidden; }
-  .qmc-note { flex: none; height: calc(16 * var(--u)); color: #54545f; margin-top: calc(-4 * var(--u)); }
+  .qmc-note { flex: none; height: calc(16 * var(--u)); color: #5E534D; margin-top: calc(-4 * var(--u)); }
   .qmc-ghost {
     flex: none; align-self: flex-start; display: flex; align-items: center; gap: calc(6 * var(--u));
     height: calc(36 * var(--u)); padding: 0 calc(12 * var(--u)); background: transparent; border: 1px solid transparent;
-    border-radius: calc(12 * var(--u)); color: #54545f; font-size: calc(14 * var(--u)); line-height: calc(20 * var(--u)); font-weight: 500;
+    border-radius: calc(12 * var(--u)); color: #5E534D; font-size: calc(14 * var(--u)); line-height: calc(20 * var(--u)); font-weight: 500;
   }
   .qmc-ghost svg { width: calc(16 * var(--u)); height: calc(16 * var(--u)); }
 
@@ -166,10 +166,10 @@
   .qmc-footer { flex: none; display: flex; align-items: center; gap: calc(16 * var(--u)); padding: calc(24 * var(--u)); min-height: calc(94 * var(--u)); }
   .qmc-footer-copy { flex: 1; min-width: 0; }
   .qmc-footer-title { font-size: calc(16 * var(--u)); line-height: calc(24 * var(--u)); font-weight: 500; }
-  .qmc-footer-text { color: #54545f; font-size: calc(14 * var(--u)); line-height: calc(20 * var(--u)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .qmc-footer-text { color: #5E534D; font-size: calc(14 * var(--u)); line-height: calc(20 * var(--u)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .qmc-footer-actions { display: flex; align-items: center; gap: calc(8 * var(--u)); flex: none; }
   .qmc-footer .qmc-btn { gap: calc(6 * var(--u)); }
-  .qmc-ask { background: #17171c; color: #fff; border-color: transparent; }
+  .qmc-ask { background: #31231D; color: #fff; border-color: transparent; }
 
   /* a highlight: accent ring + faint wash laid over the thing */
   .qmc-ring { position: absolute; inset: calc(-3 * var(--u)); border: calc(2.5 * var(--u)) solid var(--qmc-accent);
@@ -248,8 +248,8 @@
     var DEFAULT_TRAFFIC = {
       title: 'Traffic over time',
       series: [
-        { name: 'Page Views', color: '#3b82f6', points: Z21.concat([110, 240, 430, 2590, 3730, 3120, 4260, 5480, 4040, 4490, 5790, 4870, 4420, 4640]) },
-        { name: 'Sessions', color: '#22c55e', points: Z21.concat([66, 144, 258, 1661, 2467, 2188, 2689, 3788, 2510, 2968, 4061, 2977, 2966, 3161]) }
+        { name: 'Page Views', color: '#445BD1', points: Z21.concat([110, 240, 430, 2590, 3730, 3120, 4260, 5480, 4040, 4490, 5790, 4870, 4420, 4640]) },
+        { name: 'Sessions', color: '#10762D', points: Z21.concat([66, 144, 258, 1661, 2467, 2188, 2689, 3788, 2510, 2968, 4061, 2977, 2966, 3161]) }
       ],
       labels: weekLabels(35)
     };
@@ -257,7 +257,7 @@
     var series = (Array.isArray(traffic.series) ? traffic.series : []).filter(function (s) { return isObj(s) && Array.isArray(s.points) && s.points.length > 1; });
     var defaultSeries = !series.length;
     if (defaultSeries) series = DEFAULT_TRAFFIC.series;
-    var SERIES_COLORS = ['#3b82f6', '#22c55e', '#f59e0b', '#a855f7'];
+    var SERIES_COLORS = ['#445BD1', '#10762D', '#f59e0b', '#445BD1'];
     series = series.map(function (s, i) { return { name: str(s.name, 'Series ' + (i + 1)), color: s.color || SERIES_COLORS[i % 4], points: s.points.map(function (p) { return Math.max(0, num(p, 0)); }) }; });
     var nPts = series.reduce(function (m, s) { return Math.max(m, s.points.length); }, 0);
     var xLabels = Array.isArray(traffic.labels) ? traffic.labels.map(function (l) { return str(l, ''); })
@@ -555,7 +555,7 @@
     var current = tiles.map(function (o) { return { v: o.to, k: o.k, disp: o.display }; });
     var curTab = activeIdx;
     var textNow = new Map();
-    var accentOf = function () { return getComputedStyle(root).getPropertyValue('--qmc-accent').trim() || '#393bf5'; };
+    var accentOf = function () { return getComputedStyle(root).getPropertyValue('--qmc-accent').trim() || '#445BD1'; };
 
     ordered.forEach(function (x) {
       var a = x.a, at = num(a.at, 0), hit;
@@ -584,8 +584,8 @@
           });
           tl.fromTo(hit.bar.tag, { autoAlpha: 0, y: 6 }, { autoAlpha: 1, y: 0, duration: 0.3, ease: 'power2.out', immediateRender: false }, at);
           tl.to(hit.bar.tag, { autoAlpha: 0, duration: 0.3 }, at + dur);
-          tl.fromTo(hit.bar.label, { color: '#54545f' }, { color: '#17171c', duration: 0.3, immediateRender: false }, at);
-          tl.to(hit.bar.label, { color: '#54545f', duration: 0.3 }, at + dur);
+          tl.fromTo(hit.bar.label, { color: '#5E534D' }, { color: '#31231D', duration: 0.3, immediateRender: false }, at);
+          tl.to(hit.bar.label, { color: '#5E534D', duration: 0.3 }, at + dur);
           return;
         }
         var host = hit.el;
@@ -597,8 +597,8 @@
         tl.fromTo(ring, { autoAlpha: 0, scale: 1.04 }, { autoAlpha: 1, scale: 1, duration: 0.3, ease: 'power2.out', immediateRender: false }, at);
         tl.to(ring, { autoAlpha: 0, duration: 0.4, ease: 'power1.in' }, at + dur);
         if (hit.kind === 'kpi') {
-          tl.fromTo(hit.kpi.valueEl, { color: '#17171c' }, { color: a.color || accentOf(), duration: 0.3, immediateRender: false }, at);
-          tl.to(hit.kpi.valueEl, { color: '#17171c', duration: 0.4 }, at + dur);
+          tl.fromTo(hit.kpi.valueEl, { color: '#31231D' }, { color: a.color || accentOf(), duration: 0.3, immediateRender: false }, at);
+          tl.to(hit.kpi.valueEl, { color: '#31231D', duration: 0.4 }, at + dur);
         }
       } else if (a.action === 'switch-tab') {
         var to2 = tabIndex(a.tab || a.target);
@@ -606,11 +606,11 @@
         var d2 = num(a.duration, 0.3);
         if (curTab >= 0) {
           tl.to(tabEls[curTab].querySelector('.qmc-tab-ul'), { scaleX: 0, autoAlpha: 0, duration: d2, ease: 'power2.in' }, at);
-          tl.to(tabEls[curTab], { color: '#54545f', duration: d2 }, at);
+          tl.to(tabEls[curTab], { color: '#5E534D', duration: d2 }, at);
           tl.set(tabEls[curTab], { attr: { 'aria-selected': 'false' } }, at);
         }
         tl.fromTo(tabEls[to2].querySelector('.qmc-tab-ul'), { scaleX: 0, autoAlpha: 1 }, { scaleX: 1, autoAlpha: 1, duration: d2 + 0.1, ease: 'power3.out', immediateRender: false }, at + 0.05);
-        tl.to(tabEls[to2], { color: '#17171c', duration: d2 }, at);
+        tl.to(tabEls[to2], { color: '#31231D', duration: d2 }, at);
         tl.set(tabEls[to2], { attr: { 'aria-selected': 'true' } }, at);
         curTab = to2;
       } else if (a.action === 'set-text') {

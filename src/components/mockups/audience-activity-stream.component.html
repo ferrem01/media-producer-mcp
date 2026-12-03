@@ -31,43 +31,43 @@
      width (the root font size), so it reads the same in a 1/3 column, a
      split's half or a full frame. */
   .aas, .aas * { box-sizing: border-box; max-width: none; }
-  .aas { position: absolute; inset: 0; font-family: Inter, 'Helvetica Neue', Arial, sans-serif; color: #17171c;
+  .aas { position: absolute; inset: 0; font-family: Inter, 'Helvetica Neue', Arial, sans-serif; color: #31231D;
          -webkit-font-smoothing: antialiased; }
   .aas-card { position: absolute; overflow: hidden; background: #fff; border-radius: 1.1em;
-              box-shadow: 0 0.2em 0.6em rgba(10, 10, 30, 0.06), 0 1.6em 3.2em rgba(10, 10, 30, 0.16);
+              box-shadow: 0 0.2em 0.6em rgba(49, 35, 29, 0.06), 0 1.6em 3.2em rgba(49, 35, 29, 0.16);
               display: flex; flex-direction: column; }
-  .aas-head { display: flex; align-items: center; gap: 0.8em; padding: 1.25em 1.3em 1em; border-bottom: 1px solid #ececf2; }
-  .aas-ava { width: 2.9em; height: 2.9em; border-radius: 50%; background: #eeeeff; color: var(--aas-accent, #393bf5);
+  .aas-head { display: flex; align-items: center; gap: 0.8em; padding: 1.25em 1.3em 1em; border-bottom: 1px solid #EFECEA; }
+  .aas-ava { width: 2.9em; height: 2.9em; border-radius: 50%; background: #EFEEF5; color: var(--aas-accent, #445BD1);
              display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 1em; flex: none; overflow: hidden; position: relative; }
   .aas-ava img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .aas-who { flex: 1; min-width: 0; }
   .aas-name { font-weight: 600; font-size: 1.25em; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .aas-role { color: #6e6e7e; font-size: 0.92em; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .aas-role { color: #776E69; font-size: 0.92em; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .aas-score { flex: none; display: flex; flex-direction: column; align-items: flex-end; }
-  .aas-score-lbl { color: #8f8f9f; font-size: 0.72em; font-weight: 500; letter-spacing: 0.02em; text-transform: uppercase; }
+  .aas-score-lbl { color: #978E8A; font-size: 0.72em; font-weight: 500; letter-spacing: 0.02em; text-transform: uppercase; }
   .aas-score-val { font-weight: 700; font-size: 1.45em; line-height: 1.15; font-variant-numeric: tabular-nums; }
-  .aas-bar { display: flex; align-items: center; justify-content: space-between; padding: 0 1.3em; border-bottom: 1px solid #ececf2; }
+  .aas-bar { display: flex; align-items: center; justify-content: space-between; padding: 0 1.3em; border-bottom: 1px solid #EFECEA; }
   .aas-tab { display: flex; align-items: center; gap: 0.45em; font-weight: 600; font-size: 0.98em; padding: 0.85em 0 0.75em;
-             border-bottom: 0.14em solid #17171c; margin-bottom: -1px; }
+             border-bottom: 0.14em solid #31231D; margin-bottom: -1px; }
   .aas-tab svg { width: 1.05em; height: 1.05em; }
-  .aas-live { display: flex; align-items: center; gap: 0.4em; font-size: 0.8em; font-weight: 600; color: #1a7f4b;
-              background: #e8f6ee; border-radius: 99em; padding: 0.22em 0.7em; }
-  .aas-live i { width: 0.5em; height: 0.5em; border-radius: 50%; background: #22a35a; display: block; }
-  .aas-day { color: #6e6e7e; font-size: 0.86em; font-weight: 500; padding: 0.95em 1.3em 0.35em; }
+  .aas-live { display: flex; align-items: center; gap: 0.4em; font-size: 0.8em; font-weight: 600; color: #10762D;
+              background: #F5F3F0; border-radius: 99em; padding: 0.22em 0.7em; }
+  .aas-live i { width: 0.5em; height: 0.5em; border-radius: 50%; background: #10762D; display: block; }
+  .aas-day { color: #776E69; font-size: 0.86em; font-weight: 500; padding: 0.95em 1.3em 0.35em; }
   .aas-list { position: relative; flex: 1; overflow: hidden; }
   .aas-row { display: flex; gap: 0.75em; padding: 0.7em 1.3em; overflow: hidden; }
-  .aas-ico { flex: none; width: 1.9em; height: 1.9em; border-radius: 0.55em; background: #f4f4f7; color: #54545f;
+  .aas-ico { flex: none; width: 1.9em; height: 1.9em; border-radius: 0.55em; background: #F7F4F1; color: #5E534D;
              display: flex; align-items: center; justify-content: center; margin-top: 0.05em; }
   .aas-ico svg { width: 1.05em; height: 1.05em; }
   .aas-ico img { width: 1.15em; height: 1.15em; object-fit: contain; }
   .aas-body { flex: 1; min-width: 0; }
   .aas-l1 { display: flex; align-items: center; gap: 0.5em; height: 1.35em; }
   .aas-title { font-weight: 500; font-size: 1em; line-height: 1.35em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-  .aas-pill { flex: none; font-size: 0.72em; font-weight: 500; color: #54545f; border: 1px solid #e4e4ec; border-radius: 0.45em;
+  .aas-pill { flex: none; font-size: 0.72em; font-weight: 500; color: #5E534D; border: 1px solid #E7E5E2; border-radius: 0.45em;
               padding: 0 0.5em; line-height: 1.6em; }
-  .aas-time { flex: none; margin-left: auto; color: #8f8f9f; font-size: 0.78em; white-space: nowrap; }
-  .aas-l2 { color: #54545f; font-size: 0.88em; line-height: 1.45em; height: 1.45em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-            text-decoration: underline; text-decoration-color: #c9c9d6; text-underline-offset: 0.18em; }
+  .aas-time { flex: none; margin-left: auto; color: #978E8A; font-size: 0.78em; white-space: nowrap; }
+  .aas-l2 { color: #5E534D; font-size: 0.88em; line-height: 1.45em; height: 1.45em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+            text-decoration: underline; text-decoration-color: #CCC9C7; text-underline-offset: 0.18em; }
 </style>
 
 <script>
@@ -77,7 +77,7 @@
     var card = el.querySelector('.aas-card');
     var list = el.querySelector('.aas-list');
     var num = function (v, d) { var n = Number(v); return isFinite(n) ? n : d; };
-    var accent = data.accent || '#393bf5';
+    var accent = data.accent || '#445BD1';
     root.style.setProperty('--aas-accent', accent);
 
     // Size everything from the box: 1em = box width / 38 (about 20px in a

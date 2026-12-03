@@ -55,53 +55,53 @@
      flow is fully scripted and scrub-safe: modal visibility and the
      Connected pill flip live ON the timeline. */
   .qcn { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
-  .qcn-window { width: 97%; height: 96%; background: #fdfdfd; border-radius: 12px;
-    box-shadow: 0 20px 60px rgba(23,23,28,0.18); overflow: hidden; display: flex; position: relative;
+  .qcn-window { width: 97%; height: 96%; background: #FDFBF8; border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(46, 42, 40, 0.18); overflow: hidden; display: flex; position: relative;
     font-family: 'Inter', -apple-system, sans-serif; }
-  .qcn-side { width: 218px; flex-shrink: 0; background: #fbfafd; border-right: 2px solid #e3e1ea;
+  .qcn-side { width: 218px; flex-shrink: 0; background: #FDFAF8; border-right: 2px solid #E4E2DF;
     padding: 16px 12px; overflow: hidden; }
   .qcn-back { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600;
-    color: #35333c; padding: 6px 8px; margin-bottom: 14px; }
-  .qcn-navsec { font-size: 11px; font-weight: 600; color: #a09db0; padding: 10px 8px 4px;
+    color: #3F322C; padding: 6px 8px; margin-bottom: 14px; }
+  .qcn-navsec { font-size: 11px; font-weight: 600; color: #A19F9C; padding: 10px 8px 4px;
     letter-spacing: 0.02em; }
   .qcn-nav { display: flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 500;
-    color: #4b4954; padding: 6.5px 8px; border-radius: 8px; white-space: nowrap; }
+    color: #544842; padding: 6.5px 8px; border-radius: 8px; white-space: nowrap; }
   .qcn-nav svg { flex-shrink: 0; opacity: 0.75; }
-  .qcn-nav.is-active { background: #ecebf8; color: #17171c; font-weight: 600; }
+  .qcn-nav.is-active { background: #EEEBE9; color: #31231D; font-weight: 600; }
   .qcn-main { flex: 1; min-width: 0; display: flex; justify-content: center; overflow: hidden; }
   .qcn-scroll { width: min(720px, 88%); padding: 34px 0 30px; overflow: hidden; }
-  .qcn-h1 { font-size: 25px; font-weight: 700; color: #17171c; margin: 0 0 6px; }
-  .qcn-sub { font-size: 14.5px; color: #6f6c7a; margin: 0 0 22px; }
-  .qcn-seclbl { font-size: 14.5px; font-weight: 500; color: #6b6875; margin: 14px 0 4px; }
+  .qcn-h1 { font-size: 25px; font-weight: 700; color: #31231D; margin: 0 0 6px; }
+  .qcn-sub { font-size: 14.5px; color: #756C67; margin: 0 0 22px; }
+  .qcn-seclbl { font-size: 14.5px; font-weight: 500; color: #726862; margin: 14px 0 4px; }
   .qcn-row { display: flex; align-items: center; gap: 14px; padding: 14px 6px;
-    border-bottom: 1px solid #f0eff3; position: relative; border-radius: 8px; }
+    border-bottom: 1px solid #F2EFED; position: relative; border-radius: 8px; }
   .qcn-logo { width: 38px; height: 38px; border-radius: 9px; object-fit: contain; background: #fff;
-    border: 1px solid #f0eff3; flex-shrink: 0; }
+    border: 1px solid #F2EFED; flex-shrink: 0; }
   .qcn-info { flex: 1; min-width: 0; }
-  .qcn-name { font-size: 15.5px; font-weight: 600; color: #17171c; line-height: 1.35; }
-  .qcn-desc { font-size: 13.5px; color: #77747f; line-height: 1.4; white-space: nowrap;
+  .qcn-name { font-size: 15.5px; font-weight: 600; color: #31231D; line-height: 1.35; }
+  .qcn-desc { font-size: 13.5px; color: #7D736F; line-height: 1.4; white-space: nowrap;
     overflow: hidden; text-overflow: ellipsis; }
-  .qcn-chev { color: #b4b1bd; font-size: 18px; flex-shrink: 0; }
+  .qcn-chev { color: #B5B3B0; font-size: 18px; flex-shrink: 0; }
   .qcn-pill { display: flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600;
-    border: 1px solid #e6e4ea; border-radius: 999px; padding: 5px 12px; flex-shrink: 0; }
+    border: 1px solid #E7E5E2; border-radius: 999px; padding: 5px 12px; flex-shrink: 0; }
   .qcn-pill-dot { width: 7px; height: 7px; border-radius: 50%; }
-  .qcn-pill.is-ok { color: #2f3b31; } .qcn-pill.is-ok .qcn-pill-dot { background: #34a853; }
-  .qcn-pill.is-fail { color: #4a3230; } .qcn-pill.is-fail .qcn-pill-dot { background: #dd4b39; }
+  .qcn-pill.is-ok { color: #423630; } .qcn-pill.is-ok .qcn-pill-dot { background: #10762D; }
+  .qcn-pill.is-fail { color: #4a3230; } .qcn-pill.is-fail .qcn-pill-dot { background: #BE372A; }
   .qcn-pill.is-pend { color: #4a4030; } .qcn-pill.is-pend .qcn-pill-dot { background: #e8a03c; }
-  .qcn-kebab { color: #9a97a4; font-weight: 700; padding: 0 4px; flex-shrink: 0; }
+  .qcn-kebab { color: #9B9896; font-weight: 700; padding: 0 4px; flex-shrink: 0; }
   /* OAuth modal (prebuilt, revealed on the timeline) */
-  .qcn-shade { position: absolute; inset: 0; background: rgba(20,19,27,0.35); visibility: hidden; opacity: 0; }
+  .qcn-shade { position: absolute; inset: 0; background: rgba(46, 42, 40, 0.35); visibility: hidden; opacity: 0; }
   .qcn-modal { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -52%);
-    width: 380px; background: #fff; border-radius: 14px; box-shadow: 0 30px 80px rgba(23,23,28,0.3);
+    width: 380px; background: #fff; border-radius: 14px; box-shadow: 0 30px 80px rgba(46, 42, 40, 0.3);
     padding: 26px 26px 22px; text-align: center; visibility: hidden; opacity: 0; }
   .qcn-modal-logo { width: 52px; height: 52px; border-radius: 12px; object-fit: contain;
-    border: 1px solid #f0eff3; margin: 0 auto 12px; display: block; }
-  .qcn-modal-title { font-size: 17px; font-weight: 700; color: #17171c; margin-bottom: 7px; }
-  .qcn-modal-text { font-size: 13.5px; color: #6f6c7a; line-height: 1.5; margin-bottom: 18px; }
+    border: 1px solid #F2EFED; margin: 0 auto 12px; display: block; }
+  .qcn-modal-title { font-size: 17px; font-weight: 700; color: #31231D; margin-bottom: 7px; }
+  .qcn-modal-text { font-size: 13.5px; color: #756C67; line-height: 1.5; margin-bottom: 18px; }
   .qcn-modal-btns { display: flex; gap: 10px; justify-content: center; }
   .qcn-btn { font-size: 13.5px; font-weight: 600; border-radius: 9px; padding: 9px 20px; }
-  .qcn-btn-ghost { color: #4b4954; border: 1px solid #e6e4ea; }
-  .qcn-btn-dark { color: #fff; background: #17171c; }
+  .qcn-btn-ghost { color: #544842; border: 1px solid #E7E5E2; }
+  .qcn-btn-dark { color: #fff; background: #31231D; }
 </style>
 
 <script>
@@ -252,8 +252,8 @@
           q('.qcn-modal-text').textContent = 'Quotient will be able to ' +
             ((svc.desc || 'use this service').charAt(0).toLowerCase() + (svc.desc || 'use this service').slice(1)) + '.';
           // row press flash
-          tl2.fromTo(entry.row, { backgroundColor: 'rgba(236,235,248,0)' },
-            { backgroundColor: '#ecebf8', duration: 0.14, yoyo: true, repeat: 1, immediateRender: false }, at);
+          tl2.fromTo(entry.row, { backgroundColor: 'rgba(238, 235, 233, 0)' },
+            { backgroundColor: '#EEEBE9', duration: 0.14, yoyo: true, repeat: 1, immediateRender: false }, at);
           // OAuth modal in
           tl2.to(shade, { autoAlpha: 1, duration: 0.2 }, at + 0.3);
           tl2.fromTo(modal, { autoAlpha: 0, y: 8, scale: 0.98 },
@@ -267,8 +267,8 @@
           tl2.to(entry.row._chev, { autoAlpha: 0, duration: 0.15 }, t2 + 0.45);
           tl2.fromTo(entry.row._pill, { autoAlpha: 0, scale: 0.85 },
             { autoAlpha: 1, scale: 1, duration: 0.3, ease: 'back.out(2)', immediateRender: false }, t2 + 0.5);
-          tl2.fromTo(entry.row, { backgroundColor: 'rgba(52,168,83,0)' },
-            { backgroundColor: 'rgba(52,168,83,0.07)', duration: 0.3, yoyo: true, repeat: 1, immediateRender: false }, t2 + 0.5);
+          tl2.fromTo(entry.row, { backgroundColor: 'rgba(16, 118, 45, 0)' },
+            { backgroundColor: 'rgba(16, 118, 45, 0.07)', duration: 0.3, yoyo: true, repeat: 1, immediateRender: false }, t2 + 0.5);
         },
       });
     }

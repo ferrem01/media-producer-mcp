@@ -61,31 +61,31 @@
      publish-blog flips the pill Draft -> Published as a reversible timeline
      crossfade (scrub-safe). */
   .qbl { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
-  .qbl-window { width: 97%; height: 96%; background: #fbfafc; border-radius: 12px;
-    box-shadow: 0 20px 60px rgba(23,23,28,0.18); overflow: hidden; display: flex;
+  .qbl-window { width: 97%; height: 96%; background: #FDFAF7; border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(46, 42, 40, 0.18); overflow: hidden; display: flex;
     font-family: 'Inter', -apple-system, sans-serif; }
   /* Docked: inside the shell's content card the doc IS the card. */
   .qbl.is-docked .qbl-window { width: 100%; height: 100%; box-shadow: none; border-radius: 0; }
-  .qbl-main { flex: 1; min-width: 0; display: flex; flex-direction: column; background: #fdfdfe; }
+  .qbl-main { flex: 1; min-width: 0; display: flex; flex-direction: column; background: #FDFBF8; }
   /* Real docbar: right-aligned row of big bordered pills; the status is a
      BLACK '🚀 Publish' CTA that becomes the white green-rocket
      'Published {when} | ⌄' pill on publish. */
   .qbl-docbar { height: 62px; flex-shrink: 0; display: flex; align-items: center; gap: 10px;
-    padding: 0 20px; border-bottom: 1px solid #f0eff3; }
+    padding: 0 20px; border-bottom: 1px solid #F2EFED; }
   .qbl-docbar svg { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
   .qbl-docbar-sp { flex: 1 1 0; min-width: 8px; }
   .qbl-pill { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600;
-    color: #17171c; border: 2px solid #e9e7f0; border-radius: 13px; padding: 0 15px; height: 40px;
+    color: #31231D; border: 2px solid #EAE7E5; border-radius: 13px; padding: 0 15px; height: 40px;
     background: #fff; white-space: nowrap; box-sizing: border-box; }
   .qbl-pill svg { width: 16px; height: 16px; }
-  .qbl-pill-ico { width: 40px; padding: 0; justify-content: center; color: #3c3a44; border-radius: 999px; }
-  .qbl-camp-ico { color: #4b7bf5; }
-  .qbl-camp-prog { display: inline-flex; align-items: center; gap: 5px; color: #6b6875;
+  .qbl-pill-ico { width: 40px; padding: 0; justify-content: center; color: #453933; border-radius: 999px; }
+  .qbl-camp-ico { color: #445BD1; }
+  .qbl-camp-prog { display: inline-flex; align-items: center; gap: 5px; color: #726862;
     font-weight: 600; }
-  .qbl-camp-prog svg { width: 15px; height: 15px; color: #8a8794; }
-  .qbl-arr { color: #17171c; }
+  .qbl-camp-prog svg { width: 15px; height: 15px; color: #908782; }
+  .qbl-arr { color: #31231D; }
   .qbl-status { position: relative; display: inline-flex; align-items: center;
-    border: 2px solid #17171c; border-radius: 13px; height: 40px; background: #17171c;
+    border: 2px solid #31231D; border-radius: 13px; height: 40px; background: #31231D;
     font-size: 13.5px; font-weight: 600; white-space: nowrap; box-sizing: border-box;
     overflow: hidden; }
   .qbl-status-face { display: inline-flex; align-items: center; gap: 7px; padding: 0 16px; }
@@ -94,35 +94,35 @@
   /* Both faces are measured at build; the container starts at the ACTIVE
      face's width and the publish tween animates width + colors, so the
      crossfade is layout-stable and scrub-safe. */
-  .qbl-status-pub { color: #17171c; visibility: hidden; opacity: 0; }
-  .qbl-status-pub > svg:first-child { color: #3f9e58; }
+  .qbl-status-pub { color: #31231D; visibility: hidden; opacity: 0; }
+  .qbl-status-pub > svg:first-child { color: #10762D; }
   .qbl-status.is-sized .qbl-status-face { position: absolute; left: 0; top: 50%;
     transform: translateY(-50%); white-space: nowrap; }
-  .qbl-status-div { width: 1.5px; height: 20px; background: #e5e3ec; margin: 0 2px 0 5px; }
-  .qbl-status-chev { color: #6b6875; }
+  .qbl-status-div { width: 1.5px; height: 20px; background: #E6E3E1; margin: 0 2px 0 5px; }
+  .qbl-status-chev { color: #726862; }
   .qbl-scroll { flex: 1; min-height: 0; overflow: hidden; display: flex; justify-content: center; }
   .qbl-doc { width: min(660px, 88%); padding: 26px 0 40px; }
   .qbl-hero { width: 100%; aspect-ratio: 1.78 / 1; object-fit: cover; border-radius: 10px;
-    background: linear-gradient(135deg, #23222b, #3a3947); display: block; }
-  .qbl-title { font-size: 27px; font-weight: 700; color: #17171c; line-height: 1.25;
+    background: linear-gradient(135deg, #31231D, #443832); display: block; }
+  .qbl-title { font-size: 27px; font-weight: 700; color: #31231D; line-height: 1.25;
     margin: 22px 0 12px; }
-  .qbl-dek { font-size: 15.5px; color: #45434e; line-height: 1.6; margin: 0 0 20px; }
+  .qbl-dek { font-size: 15.5px; color: #4E423C; line-height: 1.6; margin: 0 0 20px; }
   .qbl-meta { display: flex; flex-direction: column; gap: 10px; margin-bottom: 8px; }
   .qbl-mrow { display: flex; align-items: center; gap: 14px; font-size: 13.5px; }
-  .qbl-mlbl { color: #9a97a4; width: 118px; flex-shrink: 0; }
+  .qbl-mlbl { color: #9B9896; width: 118px; flex-shrink: 0; }
   .qbl-authors, .qbl-tags { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-  .qbl-avachip { display: inline-flex; align-items: center; gap: 7px; border: 1px solid #e9e7ef;
-    border-radius: 999px; padding: 3.5px 10px 3.5px 4px; font-weight: 600; color: #17171c; background: #fff; }
+  .qbl-avachip { display: inline-flex; align-items: center; gap: 7px; border: 1px solid #EAE7E5;
+    border-radius: 999px; padding: 3.5px 10px 3.5px 4px; font-weight: 600; color: #31231D; background: #fff; }
   .qbl-avachip img { width: 21px; height: 21px; border-radius: 50%; object-fit: cover; }
-  .qbl-avachip .qbl-x, .qbl-tagchip .qbl-x { color: #b4b1bd; font-weight: 500; }
-  .qbl-tagchip { display: inline-flex; align-items: center; gap: 7px; border: 1px solid #e9e7ef;
-    border-radius: 999px; padding: 4px 11px; font-weight: 600; color: #17171c; background: #fff; }
-  .qbl-slug, .qbl-pubdate { color: #8a8794; }
-  .qbl-wc { text-align: right; font-size: 12.5px; color: #9a97a4; padding: 8px 0 12px;
-    border-bottom: 1px solid #eeecf2; margin-bottom: 18px; }
-  .qbl-body { font-size: 15px; color: #35333c; line-height: 1.7; }
+  .qbl-avachip .qbl-x, .qbl-tagchip .qbl-x { color: #B5B3B0; font-weight: 500; }
+  .qbl-tagchip { display: inline-flex; align-items: center; gap: 7px; border: 1px solid #EAE7E5;
+    border-radius: 999px; padding: 4px 11px; font-weight: 600; color: #31231D; background: #fff; }
+  .qbl-slug, .qbl-pubdate { color: #908782; }
+  .qbl-wc { text-align: right; font-size: 12.5px; color: #9B9896; padding: 8px 0 12px;
+    border-bottom: 1px solid #EFEDEA; margin-bottom: 18px; }
+  .qbl-body { font-size: 15px; color: #3F322C; line-height: 1.7; }
   .qbl-body p { margin: 0 0 15px; }
-  .qbl-body h2 { font-size: 19px; font-weight: 700; color: #17171c; margin: 24px 0 10px; }
+  .qbl-body h2 { font-size: 19px; font-weight: 700; color: #31231D; margin: 24px 0 10px; }
 </style>
 
 <script>
@@ -159,7 +159,7 @@
     if (status === 'published') {
       statusPillEl.style.width = wPubC + 'px';
       statusPillEl.style.background = '#fff';
-      statusPillEl.style.borderColor = '#e9e7f0';
+      statusPillEl.style.borderColor = '#EAE7E5';
       gsap.set(draftFace, { autoAlpha: 0 });
       gsap.set(pubFace, { autoAlpha: 1 });
     } else {
@@ -239,8 +239,8 @@
           tl2.to(statusPill, { scale: 0.94, duration: 0.1, ease: 'power2.in' }, at);
           tl2.to(statusPill, { scale: 1, duration: 0.18, ease: 'power2.out' }, at + 0.1);
           tl2.to(draftFace, { autoAlpha: 0, duration: 0.15 }, at + 0.2);
-          tl2.fromTo(statusPill, { width: wDraftC, backgroundColor: '#17171c', borderColor: '#17171c' },
-            { width: wPubC, backgroundColor: '#ffffff', borderColor: '#e9e7f0',
+          tl2.fromTo(statusPill, { width: wDraftC, backgroundColor: '#31231D', borderColor: '#31231D' },
+            { width: wPubC, backgroundColor: '#ffffff', borderColor: '#EAE7E5',
               duration: 0.35, ease: 'power2.inOut', immediateRender: false }, at + 0.2);
           tl2.fromTo(pubFace, { autoAlpha: 0 },
             { autoAlpha: 1, duration: 0.28, immediateRender: false }, at + 0.38);
