@@ -166,6 +166,20 @@ describe("update tool — speaker_track persistence + PiP guardrail", () => {
     expect(persisted?.speaker_track?.clips?.[0]?.source).toBe(altCam);
   });
 
+  it("add answers with what it added and the scene list, not the whole project", async () => {
+    // The project echo carried the full brand kit on every call; a hand-built
+    // 37-scene film overflowed the caller's context after a few adds.
+    const r = await callAdd({ project_id: projectId, scene: { id: "s_two", label: "Two", duration_seconds: 4.5, components: [] } });
+    expect(r.isError).toBe(false);
+    expect(r.json).toMatchObject({ status: "added", project_id: projectId, scene_id: "s_two" });
+    expect(r.json.scenes.map((sc: any) => sc.id)).toEqual(["s_main", "s_two"]);
+    expect(r.json.total_seconds).toBe(24.5);
+    expect(r.json.brand_kit).toBeUndefined();
+    const c = await callAdd({ project_id: projectId, scene_id: "s_two", component: { id: "t", type: "kinetic-text", data: { text: "Hi" } } });
+    expect(c.json).toMatchObject({ status: "added", scene_id: "s_two", component_id: "t" });
+    expect(c.json.components).toBeUndefined();
+  });
+
   it("persists speaker_track on a PROJECT-level update (no scene_id) — the regression", async () => {
     const r = await callUpdate({
       project_id: projectId,
