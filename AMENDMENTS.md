@@ -14,7 +14,11 @@ lines in #d97757, a lookalike of the spark and not Anthropic's own mark. It now
 loads Claude's spark from logo.dev by domain (`claude.ai`, the same source the
 Claude and Quotient mockups use), with the 'Claude' label beside it as before.
 The drawn version and its `color` option are gone. Test: `webinar-cover.test.ts`
-checks the mark is logo.dev's claude.ai image.
+checks the mark is logo.dev's claude.ai image. First cut read the key from
+`window.__MP_LOGODEV_TOKEN`, which only the single-scene assembler sets; Studio
+plays the whole film through `composite-assembler`, which does not, so Studio
+showed a broken image (Marc's screenshot). The key now sits in the URL, as in
+the logo.dev mockups.
 
 ## 2026-12-03 — A film longer than its recording renders its end card
 
