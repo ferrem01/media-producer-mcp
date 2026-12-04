@@ -52,7 +52,7 @@ describe("webinar cover, waves, co-brand lockup", () => {
         return {
           title: box(".wc-title"), block: box(".wc-block"), slot: box("[data-cid='cover']") ,
           titleOpacity: getComputedStyle(title).opacity, em: getComputedStyle(document.querySelector(".wc-title em")!).color,
-          waves: document.querySelectorAll(".crg-waves path").length, spark: document.querySelectorAll(".cbl-mark svg line").length,
+          waves: document.querySelectorAll(".crg-waves path").length, spark: (document.querySelector(".cbl-claude") as HTMLImageElement | null)?.getAttribute("src") || "",
           brand: box(".cbl-row"),
         };
       });
@@ -62,7 +62,7 @@ describe("webinar cover, waves, co-brand lockup", () => {
       const [r, , b] = m.em.match(/\d+/g)!.map(Number);
       expect(r).toBeGreaterThan(b + 80);
       expect(m.waves).toBeGreaterThan(20);
-      expect(m.spark).toBe(12);
+      expect(m.spark).toMatch(/^https:\/\/img\.logo\.dev\/claude\.ai\?token=pk_/);
       expect(m.brand.b).toBeLessThan(m.block.t);
     } finally { await done(); }
   }, 60000);

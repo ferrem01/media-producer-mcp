@@ -6,6 +6,16 @@ session can pick up mid-thread.
 
 ---
 
+## 2026-12-04 — The co-brand lockup shows Claude's real spark
+
+Marc, on the Claude for Lead Nurture film: "where are we getting that logo from?"
+The `cobrand-lockup` built-in `claude` mark was drawn in code: twelve rounded
+lines in #d97757, a lookalike of the spark and not Anthropic's own mark. It now
+loads Claude's spark from logo.dev by domain (`claude.ai`, the same source the
+Claude and Quotient mockups use), with the 'Claude' label beside it as before.
+The drawn version and its `color` option are gone. Test: `webinar-cover.test.ts`
+checks the mark is logo.dev's claude.ai image.
+
 ## 2026-12-03 — A film longer than its recording renders its end card
 
 Marc, on the S2 render: "the final scene does not render... it just has the 2 of us
