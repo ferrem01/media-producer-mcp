@@ -25,8 +25,10 @@
     if (data.align === 'right') root.classList.add('right');
     if (data.ink) root.style.setProperty('--cbl-ink', String(data.ink));
     // The Claude mark: Claude's own spark, by domain from logo.dev (the
-    // same source the Claude and Quotient mockups use for logos).
-    var CLAUDE_MARK = 'https://img.logo.dev/claude.ai?token=' + (window.__MP_LOGODEV_TOKEN || '') + '&format=png&size=256';
+    // same source the Claude and Quotient mockups use for logos). The
+    // publishable key is in the URL, as in those mockups: the film-wide page
+    // Studio plays (composite-assembler) sets no window.__MP_LOGODEV_TOKEN.
+    var CLAUDE_MARK = 'https://img.logo.dev/claude.ai?token=pk_B_cdrQLyTkSFPzSMm52goQ&format=png&size=256';
     var marks = Array.isArray(data.marks) && data.marks.length ? data.marks : [{ builtin: 'claude', label: 'Claude' }];
     var gap = Math.round(H * 0.42);
     marks.forEach(function (m, i) {
