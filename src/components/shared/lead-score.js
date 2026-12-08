@@ -145,6 +145,63 @@ var LeadScore = (function () {
     '.lsx-pair .lsx-amt { width: auto; }',
     '.lsx.is-tall .lsx-rule-body { flex-direction: column; }',
     '.lsx.is-tall .lsx-pts { width: auto; border-left: 0; border-top: 1px solid ' + C.line + '; }',
+    /* tiers: the Distribution tab */
+    '.lsx-dist { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: calc(24 * var(--u)); padding: calc(20 * var(--u)) calc(24 * var(--u)); overflow: hidden; }',
+    '.lsx-sec-head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: calc(16 * var(--u)); min-height: calc(24 * var(--u)); margin-bottom: calc(12 * var(--u)); }',
+    '.lsx-h2 { display: flex; align-items: center; gap: calc(8 * var(--u)); font-size: calc(16 * var(--u)); line-height: calc(24 * var(--u)); font-weight: 500; white-space: nowrap; }',
+    '.lsx-h2 svg { width: calc(16 * var(--u)); height: calc(16 * var(--u)); color: ' + C.muted + '; }',
+    '.lsx-h2 .lsx-h2-sub { font-size: calc(14 * var(--u)); font-weight: 400; color: ' + C.muted + '; }',
+    '.lsx-aside { color: ' + C.muted + '; font-size: calc(14 * var(--u)); line-height: calc(20 * var(--u)); white-space: nowrap; display: flex; align-items: center; gap: calc(4 * var(--u)); }',
+    '.lsx-aside svg { width: calc(14 * var(--u)); height: calc(14 * var(--u)); }',
+    '.lsx-tiers { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; background: #fff; border: 1px solid ' + C.line + '; border-radius: calc(12 * var(--u)); overflow: hidden; }',
+    '.lsx-tall-grid .lsx-tiers { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }',
+    '.lsx-tier { position: relative; display: flex; flex-direction: column; gap: calc(4 * var(--u)); padding: calc(14 * var(--u)) calc(16 * var(--u)); min-width: 0; border-left: 1px solid ' + C.line + '; }',
+    '.lsx-tier:first-child { border-left: 0; }',
+    '.lsx-tall-grid .lsx-tier:nth-child(odd) { border-left: 0; }',
+    '.lsx-tall-grid .lsx-tier:nth-child(n+3) { border-top: 1px solid ' + C.line + '; }',
+    '.lsx-tier.is-sel { background: rgba(245, 243, 240, 0.75); }',
+    '.lsx-tier-name { display: flex; align-items: center; gap: calc(6 * var(--u)); color: ' + C.muted + '; font-size: calc(12 * var(--u)); line-height: calc(16 * var(--u)); font-weight: 500; white-space: nowrap; }',
+    '.lsx-tier-dot { flex: none; width: calc(10 * var(--u)); height: calc(10 * var(--u)); border-radius: 50%; }',
+    '.lsx-tier-count { font-size: calc(18 * var(--u)); line-height: calc(28 * var(--u)); font-weight: 600; font-variant-numeric: tabular-nums; }',
+    '.lsx-tier-range { color: ' + C.muted + '; font-size: calc(12 * var(--u)); line-height: calc(16 * var(--u)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }',
+    '.lsx-chart { position: relative; background: #fff; border: 1px solid ' + C.line + '; border-radius: calc(12 * var(--u)); padding: calc(16 * var(--u)) calc(16 * var(--u)) calc(10 * var(--u)) calc(56 * var(--u)); }',
+    '.lsx-plot { position: relative; flex: 1; min-height: calc(var(--lsx-plot-h, 218) * var(--u)); }',
+    '.lsx-chart-wrap { flex: 1; min-height: 0; display: flex; flex-direction: column; }',
+    '.lsx-chart-wrap .lsx-chart { flex: 1; min-height: 0; display: flex; flex-direction: column; }',
+    '.lsx-grid-line { position: absolute; left: 0; right: 0; height: 0; border-top: 1px solid rgba(236, 233, 230, 0.7); }',
+    '.lsx-ylab { position: absolute; right: calc(100% + 10 * var(--u)); transform: translateY(-50%); color: ' + C.muted + '; font-size: calc(12 * var(--u)); font-variant-numeric: tabular-nums; white-space: nowrap; }',
+    '.lsx-bars { position: absolute; inset: 0; display: flex; align-items: flex-end; gap: calc(6 * var(--u)); }',
+    '.lsx-bar { position: relative; flex: 1; min-width: 0; border-radius: calc(4 * var(--u)) calc(4 * var(--u)) 0 0; transform-origin: 50% 100%; }',
+    '.lsx-xlabs { display: flex; gap: calc(6 * var(--u)); padding-top: calc(8 * var(--u)); }',
+    '.lsx-xlab { flex: 1; min-width: 0; text-align: center; color: ' + C.muted + '; font-size: calc(12 * var(--u)); font-variant-numeric: tabular-nums; white-space: nowrap; }',
+    '.lsx-tlist { background: #fff; border: 1px solid ' + C.line + '; border-radius: calc(12 * var(--u)); overflow: hidden; }',
+    '.lsx-trow { display: flex; align-items: center; gap: calc(12 * var(--u)); height: calc(62 * var(--u)); padding: 0 calc(16 * var(--u)); border-top: 1px solid ' + C.line + '; }',
+    '.lsx-trow:first-child { border-top: 0; }',
+    '.lsx-trow .lsx-av { width: calc(32 * var(--u)); height: calc(32 * var(--u)); font-size: calc(12.8 * var(--u)); }',
+    '.lsx-trow-score { flex: none; font-size: calc(14 * var(--u)); font-weight: 600; font-variant-numeric: tabular-nums; }',
+    '.lsx-tlist-empty { padding: calc(20 * var(--u)) calc(16 * var(--u)); color: ' + C.muted + '; font-size: calc(14 * var(--u)); }',
+    /* the Edit tiers dialog */
+    '.lsx-dialog { position: relative; display: flex; flex-direction: column; padding: calc(24 * var(--u)) calc(24 * var(--u)) calc(24 * var(--u)) calc(25 * var(--u)); background: #fff; }',
+    '.lsx-dlg-title { font-size: calc(18 * var(--u)); line-height: calc(28 * var(--u)); font-weight: 600; }',
+    '.lsx-dlg-x { position: absolute; top: calc(20 * var(--u)); right: calc(20 * var(--u)); color: ' + C.muted + '; }',
+    '.lsx-dlg-x svg { width: calc(16 * var(--u)); height: calc(16 * var(--u)); }',
+    '.lsx-dlg-help { margin-top: calc(4 * var(--u)); color: ' + C.muted + '; font-size: calc(14 * var(--u)); line-height: calc(20 * var(--u)); }',
+    '.lsx-ed-head, .lsx-ed-row { display: grid; grid-template-columns: calc(24 * var(--u)) calc(16 * var(--u)) 1fr calc(88 * var(--u)) calc(60 * var(--u)) calc(24 * var(--u)); align-items: center; gap: calc(10 * var(--u)); }',
+    '.lsx-ed-head { margin-top: calc(20 * var(--u)); color: ' + C.muted + '; font-size: calc(12 * var(--u)); font-weight: 500; }',
+    '.lsx-ed-head .lsx-r, .lsx-ed-row .lsx-r { text-align: right; }',
+    '.lsx-ed-rows { display: flex; flex-direction: column; gap: calc(8 * var(--u)); margin-top: calc(8 * var(--u)); }',
+    '.lsx-ed-row { height: calc(36 * var(--u)); font-size: calc(14 * var(--u)); }',
+    '.lsx-ed-row .lsx-grip svg { width: calc(16 * var(--u)); height: calc(16 * var(--u)); color: ' + C.muted + '; }',
+    '.lsx-ed-row .lsx-tier-dot { width: calc(14 * var(--u)); height: calc(14 * var(--u)); box-shadow: 0 0 0 calc(2 * var(--u)) #fff, 0 0 0 calc(3 * var(--u)) ' + C.line + '; }',
+    '.lsx-input { display: flex; align-items: center; height: calc(36 * var(--u)); padding: 0 calc(12 * var(--u)); border: 1px solid ' + C.line + '; border-radius: calc(10 * var(--u)); background: #fff; white-space: nowrap; overflow: hidden; }',
+    '.lsx-input.lsx-r { justify-content: flex-end; font-variant-numeric: tabular-nums; }',
+    '.lsx-ed-any { color: ' + C.muted + '; padding-right: calc(12 * var(--u)); }',
+    '.lsx-ed-to { font-variant-numeric: tabular-nums; }',
+    '.lsx-ed-row .lsx-trash svg { width: calc(16 * var(--u)); height: calc(16 * var(--u)); color: ' + C.muted + '; }',
+    '.lsx-ed-add { align-self: flex-start; margin-top: calc(14 * var(--u)); }',
+    '.lsx-ed-foot { display: flex; justify-content: flex-end; gap: calc(8 * var(--u)); margin-top: calc(20 * var(--u)); }',
+    '.lsx-btn.lsx-dark { background: ' + C.ink + '; color: #fff; border-color: transparent; }',
+    '.lsx-caret { display: inline-block; width: calc(1.5 * var(--u)); height: 1.1em; margin-left: 1px; background: ' + C.ink + '; vertical-align: middle; }',
     /* highlight ring (script verb) */
     '.lsx-hl { position: absolute; inset: calc(-3 * var(--u)); border-radius: calc(10 * var(--u)); pointer-events: none; z-index: 3; border: calc(2.5 * var(--u)) solid var(--lsx-accent); opacity: 0; visibility: hidden; }'
   ].join('\n');
@@ -168,6 +225,10 @@ var LeadScore = (function () {
   function svg(paths, cls) { return '<svg viewBox="0 0 24 24"' + (cls ? ' class="' + cls + '"' : '') + '>' + paths + '</svg>'; }
 
   var I = {
+    chart: '<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>',
+    layers: '<path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/>',
+    grip: '<circle cx="9" cy="12" r="1"/><circle cx="9" cy="5" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="15" cy="19" r="1"/>',
+    close: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
     rules: '<path d="M13 5h8"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/>',
     people: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/>',
     kebab: '<circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/>',
@@ -211,7 +272,11 @@ var LeadScore = (function () {
     { name: 'Hannah Brooks', email: 'hannah@atlasrow.com', score: 79 },
     { name: 'Tom Okafor', email: 'tom@bonsaihq.com', score: 72 },
     { name: 'Lena Fischer', email: 'lena@marestudio.de', score: 65 },
-    { name: 'Owen Park', email: 'owen@voltgrid.io', score: 58 }
+    { name: 'Owen Park', email: 'owen@voltgrid.io', score: 58 },
+    { name: 'Maya Lopez', email: 'maya@pennyworks.co', score: 41 },
+    { name: 'Jonas Weber', email: 'jonas@marehaus.de', score: 33 },
+    { name: 'Ava Kim', email: 'ava@bloomlane.co', score: 22 },
+    { name: 'Ravi Shah', email: 'ravi@nimbusops.io', score: 12 }
   ];
   var BREAKDOWN = [
     { label: 'Free trial start (90 days)', points: 40, matched: true },
@@ -294,6 +359,7 @@ var LeadScore = (function () {
       '<div class="lsx-tabs" data-anchor="tabs">' +
         '<div class="lsx-tab" data-tab="rules" data-cursor-target="tab-rules">' + svg(I.rules) + '<span>Rules</span></div>' +
         '<div class="lsx-tab" data-tab="people" data-cursor-target="tab-people">' + svg(I.people) + '<span>People</span></div>' +
+        '<div class="lsx-tab" data-tab="distribution" data-cursor-target="tab-distribution">' + svg(I.chart) + '<span>Distribution</span></div>' +
       '</div>' +
       '<div class="lsx-actions">' +
         '<span class="lsx-status" data-anchor="status" data-cursor-target="status"><span class="lsx-dot"></span><span class="lsx-status-label"></span></span>' +
@@ -638,8 +704,396 @@ var LeadScore = (function () {
     h.show(tab);
     return h;
   }
+  function whichTab(t) { var n = norm(t); return n === 'rules' || n === 'distribution' ? n : 'people'; }
   function timing(data) { var AT = num(data.at, 0); return function (t) { return Math.max(0, t + AT); }; }
   function climbing(data) { return { on: !!data.climb, at: num(data.climb_at, 1.4), step: num(data.climb_interval, 0.55) }; }
+
+  // ════════════ TIERS: the Distribution tab ════════════
+  // A tier is a score band, highest first: [{name, from, color}]; the last
+  // catches everyone else (its from is ignored). The chart's buckets carry the
+  // counts; a bucket belongs to the tier its lower edge falls in, so the cards,
+  // the bars and the list always agree. A "state" is the bands plus the
+  // selected tier; set-tier / select-tier move between states on the timeline.
+  var TIER_COLORS = ['#A24734', '#F27040', '#425AD1', '#10762D', '#995674', '#B98A1E'];
+  var TIERS = [{ name: 'Hot', from: 90 }, { name: 'Warm', from: 50 }, { name: 'Cold' }];
+  var BUCKETS = [1850, 1420, 1080, 860, 720, 640, 560, 470, 390, 320, 260, 180, 120];
+  var TINTS = [['#986101', 'rgba(214, 160, 40, 0.2)'], ['#425AD1', 'rgba(66, 90, 209, 0.14)'], ['#10762D', 'rgba(16, 118, 45, 0.14)'],
+    ['#A24734', 'rgba(162, 71, 52, 0.14)'], ['#995674', 'rgba(153, 86, 116, 0.16)']];
+  function fmt(n) { return Math.round(n).toLocaleString('en-US'); }
+  function rgba(hex, a) {
+    var m = /^#?([0-9a-f]{6})$/i.exec(hex || '');
+    if (!m) return hex;
+    var n = parseInt(m[1], 16);
+    return 'rgba(' + (n >> 16 & 255) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + a + ')';
+  }
+
+  function tierModel(data) {
+    var defs = Array.isArray(data.tiers) && data.tiers.length ? data.tiers : TIERS;
+    var tiers = defs.map(function (t, i) { return { name: String(t.name || 'Tier ' + (i + 1)), color: t.color || TIER_COLORS[i % TIER_COLORS.length], count: t.count }; });
+    var froms = defs.map(function (t, i) { return i === defs.length - 1 ? null : num(t.from, 0); });
+    var size = Math.max(1, num(data.bucket_size, 10));
+    var raw = Array.isArray(data.buckets) && data.buckets.length ? data.buckets : BUCKETS;
+    var buckets = raw.map(function (b, i) {
+      var o = typeof b === 'object' && b ? b : { count: b };
+      var from = num(o.from, i * size);
+      return { from: from, count: num(o.count, 0), label: o.label != null ? String(o.label) : (i === raw.length - 1 ? from + '+' : String(from)) };
+    });
+    var people = (Array.isArray(data.people) && data.people.length ? data.people : PEOPLE).map(function (p, i) {
+      var t = TINTS[i % TINTS.length];
+      return { def: p, name: norm(p.name), score: num(p.score, 0), ink: t[0], tint: t[1] };
+    });
+    var unscored = Math.max(0, num(data.unscored, 0));
+    var scored = buckets.reduce(function (s, b) { return s + b.count; }, 0);
+    var M = {
+      tiers: tiers, buckets: buckets, people: people, unscored: unscored, scored: scored, size: size,
+      tierOf: function (score, fr) { for (var i = 0; i < fr.length; i++) if (fr[i] != null && score >= fr[i]) return i; return fr.length - 1; },
+      find: function (t) { var n = norm(t); for (var i = 0; i < tiers.length; i++) if (norm(tiers[i].name) === n) return i; return n === 'unscored' ? -2 : -1; },
+      // Everything a state shows, worked out once.
+      state: function (fr, sel, initial) {
+        var counts = tiers.map(function () { return 0; });
+        buckets.forEach(function (b) { counts[M.tierOf(b.from, fr)] += b.count; });
+        if (initial) tiers.forEach(function (t, i) { if (t.count != null) counts[i] = num(t.count, counts[i]); });
+        var all = scored + unscored || 1;
+        var ranges = fr.map(function (f, i) {
+          if (fr.length === 1) return 'Everyone';
+          if (i === 0) return f + ' and up';
+          if (i === fr.length - 1) return 'Below ' + fr[i - 1];
+          return f + ' to ' + (fr[i - 1] - 1);
+        });
+        return { froms: fr.slice(), sel: sel, counts: counts, ranges: ranges,
+          pcts: counts.map(function (c) { return Math.round(c / all * 100) + '%'; }), unPct: Math.round(unscored / all * 100) + '%' };
+      }
+    };
+    var sel0 = data.selected_tier != null ? M.find(data.selected_tier) : 0;
+    M.start = M.state(froms, sel0 < 0 && sel0 !== -2 ? 0 : sel0, true);
+    return M;
+  }
+
+  // The controller: every widget registers apply(state) (the look at a state)
+  // and change(tl, from, to, at) (what animates between two states).
+  function tierCtl(tl, M) {
+    var ws = [];
+    var C2 = {
+      cur: M.start,
+      add: function (w) { ws.push(w); if (w.apply) w.apply(C2.cur); return w; },
+      go: function (next, at) {
+        var prev = C2.cur;
+        flipAt(tl, at, function (on) { ws.forEach(function (w) { if (w.apply) w.apply(on ? next : prev); }); });
+        ws.forEach(function (w) { if (w.change) w.change(tl, prev, next, at); });
+        C2.cur = next;
+      },
+      select: function (name, at) { var i = M.find(name); if (i === -1 || i === C2.cur.sel) return; C2.go(M.state(C2.cur.froms, i), at); },
+      setFrom: function (name, from, at) {
+        var i = M.find(name); if (i < 0 || i === M.tiers.length - 1) return;
+        var fr = C2.cur.froms.slice(); fr[i] = num(from, fr[i]);
+        for (var k = 1; k < fr.length - 1; k++) if (fr[k] != null && fr[k] >= fr[k - 1]) return;   // bands must stay in order
+        C2.go(M.state(fr, C2.cur.sel), at);
+      }
+    };
+    return C2;
+  }
+
+  // ── the tier cards: Hot / Warm / Cold / Unscored ──
+  function tierCards(M, data) {
+    var wrap = div('');
+    var head = div('lsx-sec-head', '<span class="lsx-h2">' + svg(I.layers) + '<span>Tiers</span></span>' +
+      '<span class="lsx-btn" data-anchor="edit-tiers" data-cursor-target="edit-tiers"><span>Edit tiers</span></span>');
+    if (data.tiers_title === false) head.style.display = 'none';
+    wrap.appendChild(head);
+    var grid = div('lsx-tiers');
+    grid.setAttribute('data-anchor', 'tiers');
+    wrap.appendChild(grid);
+    var card = function (name, color, i) {
+      var c = div('lsx-tier', '<div class="lsx-tier-name"><span class="lsx-tier-dot" style="background:' + color + '"></span><span>' + esc(name) + '</span></div>' +
+        '<div class="lsx-tier-count">0</div><div class="lsx-tier-range"></div>');
+      c.setAttribute('data-anchor', 'tier-' + i);
+      c.setAttribute('data-cursor-target', 'tier-' + slug(name));
+      grid.appendChild(c);
+      return { el: c, count: c.querySelector('.lsx-tier-count'), range: c.querySelector('.lsx-tier-range') };
+    };
+    var cards = M.tiers.map(function (t, i) { return card(t.name, t.color, i); });
+    var un = data.show_unscored === false ? null : card('Unscored', C.ink, 'unscored');
+    var W = {
+      el: wrap, cards: cards,
+      apply: function (s) {
+        cards.forEach(function (c, i) { c.el.classList.toggle('is-sel', s.sel === i); c.range.textContent = s.pcts[i] + ' · ' + s.ranges[i]; });
+        if (un) { un.el.classList.toggle('is-sel', s.sel === -2); un.range.textContent = s.unPct + ' · Not scored yet'; }
+      },
+      change: function (tl, a, b, at) { cards.forEach(function (c, i) { if (a.counts[i] !== b.counts[i]) countTo(tl, c.count, a.counts[i], b.counts[i], at, 0.7, fmt); }); },
+      enter: function (tl, P, u, s) {
+        gsap.set(head, { autoAlpha: 0, y: 6 * u });
+        tl.to(head, { autoAlpha: 1, y: 0, duration: 0.35, ease: 'power3.out' }, P(0.15));
+        gsap.set(grid, { autoAlpha: 0, y: 10 * u });
+        tl.to(grid, { autoAlpha: 1, y: 0, duration: 0.4, ease: 'power3.out' }, P(0.2));
+        cards.forEach(function (c, i) { countTo(tl, c.count, 0, s.counts[i], P(0.3 + i * 0.08), 1.1, fmt); });
+        if (un) countTo(tl, un.count, 0, M.unscored, P(0.3 + cards.length * 0.08), 1.1, fmt);
+      },
+      settle: function (s) { cards.forEach(function (c, i) { c.count.textContent = fmt(s.counts[i]); }); if (un) un.count.textContent = fmt(M.unscored); }
+    };
+    return W;
+  }
+
+  // ── the score distribution: one bar per bucket, coloured by its tier ──
+  function tierChart(M, data, plotH) {
+    var wrap = div('lsx-chart-wrap');
+    var head = div('lsx-sec-head', '<span class="lsx-h2">Score distribution</span><span class="lsx-aside"></span>');
+    head.querySelector('.lsx-aside').textContent = fmt(M.scored) + ' scored · ' + fmt(M.unscored) + ' unscored';
+    wrap.appendChild(head);
+    var box = div('lsx-chart');
+    box.setAttribute('data-anchor', 'chart');
+    box.style.setProperty('--lsx-plot-h', String(plotH));
+    var plot = div('lsx-plot');
+    box.appendChild(plot);
+    var max = M.buckets.reduce(function (m, b) { return Math.max(m, b.count); }, 1);
+    var raw = max / 4, mag = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10));
+    var step = [1, 2, 2.5, 3, 5, 10].map(function (k) { return k * mag; }).filter(function (v) { return v >= raw; })[0] || raw;
+    var top = step * 4;
+    for (var g = 0; g <= 4; g++) {
+      var y = (1 - g / 4) * 100;
+      var line = div('lsx-grid-line'); line.style.top = y + '%'; plot.appendChild(line);
+      var lab = div('lsx-ylab'); lab.style.top = y + '%'; lab.textContent = String(Math.round(step * g)); plot.appendChild(lab);
+    }
+    var barsEl = div('lsx-bars');
+    plot.appendChild(barsEl);
+    var xl = div('lsx-xlabs');
+    box.appendChild(xl);
+    var bars = M.buckets.map(function (b, i) {
+      var e = div('lsx-bar');
+      e.style.height = (b.count / top * 100) + '%';
+      e.setAttribute('data-anchor', 'bar-' + i);
+      e.setAttribute('data-cursor-target', 'bar-' + i);
+      barsEl.appendChild(e);
+      var l = div('lsx-xlab'); l.textContent = b.label; xl.appendChild(l);
+      return { el: e, b: b };
+    });
+    wrap.appendChild(box);
+    var emph = data.emphasis !== false;
+    var W = {
+      el: wrap, bars: bars,
+      // A bar takes its tier's colour; the selected tier's bars stand forward.
+      apply: function (s) {
+        bars.forEach(function (o) {
+          var t = M.tierOf(o.b.from, s.froms);
+          var a = !emph || s.sel < 0 ? 0.42 : (t === s.sel ? 0.85 : 0.22);
+          o.el.style.background = rgba(M.tiers[t].color, a);
+          o.el.setAttribute('data-tier', M.tiers[t].name);
+        });
+      },
+      enter: function (tl, P) {
+        bars.forEach(function (o, i) {
+          gsap.set(o.el, { scaleY: 0 });
+          tl.to(o.el, { scaleY: 1, duration: 0.6, ease: 'power3.out' }, P(0.45 + i * 0.05));
+        });
+      }
+    };
+    return W;
+  }
+
+  // ── the people in the selected tier ──
+  function tierList(M, data, rows) {
+    var wrap = div('');
+    var head = div('lsx-sec-head', '<span class="lsx-h2"><span class="lsx-tl-name"></span><span class="lsx-h2-sub"></span></span>' +
+      '<span class="lsx-aside" data-cursor-target="open-people">Open in People tab' + svg(I.ext) + '</span>');
+    wrap.appendChild(head);
+    var box = div('lsx-tlist');
+    box.setAttribute('data-anchor', 'tier-list');
+    wrap.appendChild(box);
+    var nameEl = head.querySelector('.lsx-tl-name'), subEl = head.querySelector('.lsx-h2-sub');
+    var els = M.people.map(function (p) {
+      var r = div('lsx-trow', '<span class="lsx-av" style="background:' + p.tint + ';color:' + p.ink + '">' + esc(p.def.initials || initials(p.def.name)) + '</span>' +
+        '<div class="lsx-who"><div class="lsx-name">' + esc(p.def.name) + '</div><div class="lsx-email">' + esc(p.def.email || '') + '</div></div>' +
+        '<span class="lsx-trow-score">' + p.score + '</span>');
+      r.setAttribute('data-cursor-target', 'person-' + slug(p.def.name));
+      box.appendChild(r);
+      return { el: r, p: p };
+    });
+    var empty = div('lsx-tlist-empty', 'No one in this tier yet.');
+    box.appendChild(empty);
+    var W = {
+      el: wrap,
+      apply: function (s) {
+        var name = s.sel === -2 ? 'Unscored' : (M.tiers[s.sel] || M.tiers[0]).name;
+        var count = s.sel === -2 ? M.unscored : s.counts[Math.max(0, s.sel)];
+        nameEl.textContent = name;
+        subEl.textContent = fmt(count) + (count === 1 ? ' person' : ' people');
+        var mine = s.sel === -2 ? [] : els.filter(function (o) { return M.tierOf(o.p.score, s.froms) === Math.max(0, s.sel); })
+          .sort(function (a, b) { return b.p.score - a.p.score; }).slice(0, rows);
+        els.forEach(function (o) { o.el.style.display = 'none'; });
+        mine.forEach(function (o, k) { o.el.style.display = ''; o.el.style.order = String(k); box.appendChild(o.el); });
+        empty.style.display = mine.length ? 'none' : '';
+      },
+      // A new tier: the list re-fills -- old rows out, new rows in.
+      change: function (tl, a, b, at) {
+        if (a.sel === b.sel && a.froms.join() === b.froms.join()) return;
+        tl.fromTo(box, { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.35, ease: 'power3.out', immediateRender: false }, at);
+        tl.fromTo(head, { autoAlpha: 0.3 }, { autoAlpha: 1, duration: 0.3, immediateRender: false }, at);
+      },
+      enter: function (tl, P, u) {
+        gsap.set(wrap, { autoAlpha: 0, y: 10 * u });
+        tl.to(wrap, { autoAlpha: 1, y: 0, duration: 0.4, ease: 'power3.out' }, P(0.9));
+      }
+    };
+    return W;
+  }
+
+  // ── the Edit tiers dialog ──
+  function tierEditor(M, data) {
+    var d = div('lsx-dialog');
+    d.setAttribute('data-anchor', 'dialog');
+    d.innerHTML = '<div class="lsx-dlg-title">Tiers</div><span class="lsx-dlg-x">' + svg(I.close) + '</span>' +
+      '<div class="lsx-dlg-help">Set where each tier starts, highest first. Each tier ends where the one above it begins, and the last tier catches everyone else. Drag a tier to change its place.</div>' +
+      '<div class="lsx-ed-head"><span></span><span></span><span>Tier</span><span class="lsx-r">From</span><span class="lsx-r">To</span><span></span></div>' +
+      '<div class="lsx-ed-rows"></div>' +
+      '<span class="lsx-btn lsx-ed-add" data-anchor="add-tier" data-cursor-target="add-tier">' + svg(I.plus) + '<span>Add tier</span></span>' +
+      '<div class="lsx-ed-foot"><span class="lsx-btn" data-cursor-target="cancel">Cancel</span><span class="lsx-btn lsx-dark" data-anchor="save-tiers" data-cursor-target="save-tiers">Save tiers</span></div>';
+    var list = d.querySelector('.lsx-ed-rows');
+    var mk = function (t) {
+      var r = div('lsx-ed-row', '<span class="lsx-grip">' + svg(I.grip) + '</span><span class="lsx-tier-dot" style="background:' + t.color + '"></span>' +
+        '<span class="lsx-input lsx-ed-name"></span><span class="lsx-ed-from"></span><span class="lsx-r lsx-ed-to"></span><span class="lsx-trash">' + svg(I.trash) + '</span>');
+      r.querySelector('.lsx-ed-name').textContent = t.name;
+      r.setAttribute('data-cursor-target', 'edit-' + slug(t.name));
+      return { el: r, name: r.querySelector('.lsx-ed-name'), from: r.querySelector('.lsx-ed-from'), to: r.querySelector('.lsx-ed-to') };
+    };
+    var rows = M.tiers.map(function (t) { var o = mk(t); list.appendChild(o.el); return o; });
+    var paint = function (fr) {
+      rows.forEach(function (o, i) {
+        var last = i === fr.length - 1;
+        o.from.className = last ? 'lsx-ed-from lsx-r lsx-ed-any' : 'lsx-ed-from lsx-input lsx-r';
+        o.from.textContent = last ? 'Any' : String(fr[i]);
+        o.to.textContent = i === 0 ? 'Any' : String(fr[i - 1] - 1);
+        o.to.classList.toggle('lsx-ed-any', i === 0);
+      });
+    };
+    var W = {
+      el: d, rows: rows,
+      apply: function (s) { if (s.froms.length === rows.length) paint(s.froms); },
+      // The From number rolls; the To of the tier below follows.
+      change: function (tl, a, b, at) {
+        rows.forEach(function (o, i) {
+          if (i < b.froms.length - 1 && a.froms[i] !== b.froms[i]) countTo(tl, o.from, a.froms[i], b.froms[i], at, 0.5);
+        });
+      },
+      // add-tier: a row slides in above the catch-all and its name types itself.
+      add: function (tl, def, at, u, fr) {
+        var t = { name: String(def.name || 'New tier'), color: def.color || TIER_COLORS[rows.length % TIER_COLORS.length] };
+        var o = mk(t);
+        list.insertBefore(o.el, rows[rows.length - 1].el);
+        o.from.className = 'lsx-ed-from lsx-input lsx-r'; o.from.textContent = def.from != null ? String(def.from) : '';
+        var below = rows[rows.length - 1];
+        var prevTo = below.to.textContent;
+        o.to.textContent = rows.length > 1 ? String(num(fr[rows.length - 2], 0) - 1) : 'Any';
+        flipAt(tl, at, function (on) {
+          o.el.style.display = on ? '' : 'none';
+          below.to.textContent = on && def.from != null ? String(num(def.from, 0) - 1) : prevTo;
+        });
+        o.el.style.display = 'none';
+        tl.fromTo(o.el, { autoAlpha: 0, y: -8 * u }, { autoAlpha: 1, y: 0, duration: 0.35, ease: 'power3.out', immediateRender: false }, at);
+        typeInto(tl, o.name, t.name, at + 0.35, num(def.speed, 0.07));
+      },
+      enter: function (tl, P, u) {
+        rows.forEach(function (o, i) {
+          gsap.set(o.el, { autoAlpha: 0, y: 6 * u });
+          tl.to(o.el, { autoAlpha: 1, y: 0, duration: 0.3, ease: 'power3.out' }, P(0.3 + i * 0.08));
+        });
+      }
+    };
+    return W;
+  }
+  // Text typed one character at a time, with a caret while it types.
+  function typeInto(tl, el, text, at, per) {
+    var o = { n: 0 };
+    el.textContent = '';
+    tl.fromTo(o, { n: 0 }, { n: text.length, duration: Math.max(0.05, text.length * per), ease: 'none', immediateRender: false,
+      onUpdate: function () { var k = Math.round(o.n); el.innerHTML = esc(text.slice(0, k)) + (k < text.length ? '<span class="lsx-caret"></span>' : ''); } }, at);
+  }
+
+  // The Distribution view's script verbs, shared by every piece that shows it.
+  function tierVerbs(ctl, extra) {
+    var v = {
+      'select-tier': function (a, at, tgt) { ctl.select(tgt, at); return true; },
+      'set-tier': function (a, at, tgt) { ctl.setFrom(tgt, a.from != null ? a.from : a.to, at); return true; }
+    };
+    for (var k in extra || {}) v[k] = extra[k];
+    return v;
+  }
+  function tierFind(M, W) {
+    return function (t) {
+      var i = M.find(t);
+      if (W.cards && i >= 0 && W.cards.cards[i]) return W.cards.cards[i].el;
+      var m = /^bar[- ]?(\d+)$/.exec(norm(t).replace(/ /g, '-'));
+      if (m && W.chart && W.chart.bars[+m[1]]) return W.chart.bars[+m[1]].el;
+      return null;
+    };
+  }
+  // Builds the Distribution view's parts into `host`, wires them, runs the entrance.
+  function distributionView(host, M, data, opts) {
+    var v = div('lsx-dist');
+    v.setAttribute('data-anchor', 'distribution');
+    if (opts.tall) v.classList.add('lsx-tall-grid');
+    var W = {};
+    if (opts.cards) { W.cards = tierCards(M, data); v.appendChild(W.cards.el); }
+    if (opts.chart) { W.chart = tierChart(M, data, opts.plotH || 218); v.appendChild(W.chart.el); }
+    if (opts.list) { W.list = tierList(M, data, opts.rows || 4); v.appendChild(W.list.el); }
+    host.appendChild(v);
+    W.el = v;
+    W.wire = function (ctl) { ['cards', 'chart', 'list'].forEach(function (k) { if (W[k]) ctl.add(W[k]); }); };
+    W.enter = function (tl, P, u) { ['cards', 'chart', 'list'].forEach(function (k) { if (W[k] && W[k].enter) W[k].enter(tl, P, u, M.start); }); };
+    W.settle = function () { if (W.cards) W.cards.settle(M.start); };
+    return W;
+  }
+  var DIST_REGIONS = { tiers: '.lsx-tiers', chart: '.lsx-chart', 'tier list': '.lsx-tlist', 'edit tiers': '[data-anchor="edit-tiers"]', distribution: '.lsx-dist',
+    header: '.lsx-top', tabs: '.lsx-tabs', dialog: '.lsx-dialog', 'add tier': '.lsx-ed-add', 'save tiers': '[data-anchor="save-tiers"]' };
+
+  // One mount for the four Distribution pieces: which parts it shows.
+  function mountDist(el, data, ctx, parts) {
+    var tl = gsap.timeline();
+    var M = tierModel(data);
+    var rows = Math.max(1, num(data.rows, 4));
+    var base = function () {
+      var h = 40, w = f.tall ? 600 : 1300;
+      if (parts.cards) h += 48 + (f.tall ? 186 : 93) + 24;
+      if (parts.chart) h += 36 + (f.tall ? 200 : 244) + 34 + 24;
+      if (parts.list) h += 36 + 62 * rows + 24;
+      if (parts.cards && !parts.chart && !parts.list) w = f.tall ? 600 : 1100;
+      if (parts.list && !parts.chart && !parts.cards) w = f.tall ? 600 : 900;
+      return [w, h - 24];
+    };
+    var f = frame(el, data, base, parts.cards && !parts.chart && !parts.list ? 0.6 : 1.1);
+    var h = data.header ? addHeader(f, data, 'distribution') : null;
+    if (!parts.chart) f.card.style.height = 'auto';
+    var V = distributionView(f.card, M, data, { cards: parts.cards, chart: parts.chart, list: parts.list, rows: rows, tall: f.tall, plotH: f.tall ? 200 : 218 });
+    observe(el, f);
+    var ctl = tierCtl(tl, M);
+    V.wire(ctl);
+    var P = timing(data);
+    if ((data.entrance || 'rise') !== 'none') { cardIn(tl, f, P); if (h) h.enter(tl, P, f.u()); V.enter(tl, P, f.u()); } else V.settle();
+    script(tl, el, f.root, data, ctx, tierVerbs(ctl), tierFind(M, V), DIST_REGIONS);
+    return tl;
+  }
+  function mountTiers(el, data, ctx) { return mountDist(el, data, ctx, { cards: true }); }
+  function mountDistribution(el, data, ctx) { return mountDist(el, data, ctx, { chart: true }); }
+  function mountTierList(el, data, ctx) { return mountDist(el, data, ctx, { list: true }); }
+  function mountDistributionView(el, data, ctx) { return mountDist(el, data, ctx, { cards: true, chart: true, list: true }); }
+
+  // lead-score-tier-editor: the Edit tiers dialog.
+  function mountTierEditor(el, data, ctx) {
+    var tl = gsap.timeline();
+    var M = tierModel(data);
+    var f = frame(el, data, function () { return [512, 330 + 44 * (M.tiers.length + 1)]; }, 9);
+    var E = tierEditor(M, data);
+    f.card.appendChild(E.el);
+    f.card.style.height = 'auto';
+    observe(el, f);
+    var ctl = tierCtl(tl, M);
+    ctl.add(E);
+    var P = timing(data);
+    if ((data.entrance || 'rise') !== 'none') { cardIn(tl, f, P); E.enter(tl, P, f.u()); }
+    script(tl, el, f.root, data, ctx, tierVerbs(ctl, {
+      'add-tier': function (a, at) { E.add(tl, a.tier && typeof a.tier === 'object' ? a.tier : a, at, f.u(), ctl.cur.froms); return true; },
+      'select-tier': function () { return true; }
+    }), function (t) { var i = M.find(t); return i >= 0 && E.rows[i] ? E.rows[i].el : null; }, DIST_REGIONS);
+    return tl;
+  }
 
   // ════════════ the pieces ════════════
 
@@ -647,13 +1101,13 @@ var LeadScore = (function () {
   function mountTabs(el, data, ctx) {
     var tl = gsap.timeline();
     var f = frame(el, data, [800, 0]);
-    var h = addHeader(f, data, norm(data.tab) === 'rules' ? 'rules' : 'people');
+    var cur = whichTab(data.tab);
+    var h = addHeader(f, data, cur);
     f.card.style.height = 'auto';
     h.el.style.borderBottom = '0';
     observe(el, f);
     var P = timing(data);
     if ((data.entrance || 'rise') !== 'none') { cardIn(tl, f, P); h.enter(tl, P, f.u()); }
-    var cur = norm(data.tab) === 'rules' ? 'rules' : 'people';
     script(tl, el, f.root, data, ctx, {
       'switch-tab': function (a, at, tgt) {
         var t = h.find(a.to != null ? a.to : tgt); if (!t) return true;
@@ -775,9 +1229,10 @@ var LeadScore = (function () {
   // lead-score-screen: everything, wired.
   function mountScreen(el, data, ctx) {
     var tl = gsap.timeline();
-    var tab = norm(data.tab) === 'rules' ? 'rules' : 'people';
+    var tab = whichTab(data.tab);
     var f = frame(el, data, function () {
       if (tab === 'rules') return f.tall ? [640, 900] : [1300, 760];
+      if (tab === 'distribution') return f.tall ? [600, 1060] : [1300, 820];
       return layout === 'stack' ? [560, 1000] : [1040, 640];
     });
     var layout = data.layout === 'stack' || data.layout === 'split' ? data.layout : (f.tall ? 'stack' : 'split');
@@ -818,10 +1273,16 @@ var LeadScore = (function () {
     if (cl.on) L.setNow(sel, cur.now);
     // Rules view
     var rv = rulesView(data);
-    var views = { people: pv, rules: rv.el };
+    // Distribution view: tier cards, the chart, the people in the selected tier
+    var TM = tierModel(data);
+    var dv = distributionView(f.card, TM, data, { cards: true, chart: true, list: true, rows: Math.max(1, num(data.tier_rows, 4)), tall: f.tall, plotH: f.tall ? 200 : 218 });
+    var tctl = tierCtl(tl, TM);
+    dv.wire(tctl);
+    var views = { people: pv, rules: rv.el, distribution: dv.el };
     f.card.appendChild(pv);
     f.card.appendChild(rv.el);
-    var showView = function (name) { pv.style.display = name === 'people' ? '' : 'none'; rv.el.style.display = name === 'rules' ? '' : 'none'; if (h) h.show(name); };
+    f.card.appendChild(dv.el);
+    var showView = function (name) { for (var k in views) views[k].style.display = k === name ? '' : 'none'; if (h) h.show(name); };
     showView(tab);
     observe(el, f);
     var P = timing(data);
@@ -834,8 +1295,11 @@ var LeadScore = (function () {
         tl.to(sb, { autoAlpha: 1, y: 0, duration: 0.35, ease: 'power3.out' }, P(0.2));
         L.enter(tl, P, u, cl.on ? sel : null);
         cur.enter(tl, P, u);
-      } else rv.enter(tl, P, u);
+      } else if (tab === 'rules') rv.enter(tl, P, u);
+      else dv.enter(tl, P, u);
     }
+    // A view that does not open the film is settled when it is switched to.
+    if ((data.entrance || 'rise') === 'none' || tab !== 'distribution') dv.settle();
     // A score change in the open pane moves that person's row too.
     var link = function (B) { return function (from, to, at, dur) { L.count(tl, B.row, to, at, dur); }; };
     var events = [];
@@ -871,15 +1335,19 @@ var LeadScore = (function () {
         tl.fromTo(views[t.name], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.25, immediateRender: false }, at);
         return true;
       },
-      'add-rule': function (a, at) { if (a.rule && typeof a.rule === 'object') rv.add(tl, a.rule, at, u); return true; }
+      'add-rule': function (a, at) { if (a.rule && typeof a.rule === 'object') rv.add(tl, a.rule, at, u); return true; },
+      'select-tier': function (a, at, tgt) { tctl.select(tgt, at); return true; },
+      'set-tier': function (a, at, tgt) { tctl.setFrom(tgt, a.from != null ? a.from : a.to, at); return true; }
     }, function (t) {
+      if (tab === 'distribution' || TM.find(t) >= 0 || /^bar/.test(norm(t))) { var d0 = tierFind(TM, dv)(t); if (d0) return d0; }
       var o = open.find(t); if (o) return o.el;
       var p = L.find(t); if (p) return p.el;
       var c = rv.find(t); if (c) return c.el;
       if (h) { var x = h.find(t); if (x) return x.el; }
       return null;
     }, { header: '.lsx-top', tabs: '.lsx-tabs', list: '.lsx-list', detail: '.lsx-detail', breakdown: '.lsx-breakdown', score: '.lsx-d-score',
-         search: '.lsx-search', status: '.lsx-status', save: '.lsx-save', 'add rule': '.lsx-btn', rules: '.lsx-rules' });
+         search: '.lsx-search', status: '.lsx-status', save: '.lsx-save', 'add rule': '.lsx-rules .lsx-btn', rules: '.lsx-rules',
+         tiers: '.lsx-tiers', chart: '.lsx-chart', 'tier list': '.lsx-tlist', 'edit tiers': '[data-anchor="edit-tiers"]', distribution: '.lsx-dist' });
     events.sort(function (a, b) { return a.at - b.at; }).forEach(function (e) {
       if (e.kind === 'match') e.B.match(tl, e.o, e.at, link(e.B));
       else if (e.kind === 'score') e.B.count(tl, e.to, e.at, e.dur, link(e.B));
@@ -891,6 +1359,8 @@ var LeadScore = (function () {
   return {
     mountTabs: mountTabs, mountRule: mountRule, mountRules: mountRules,
     mountPeople: mountPeople, mountBreakdown: mountBreakdown, mountScreen: mountScreen,
+    mountTiers: mountTiers, mountDistribution: mountDistribution, mountTierList: mountTierList,
+    mountDistributionView: mountDistributionView, mountTierEditor: mountTierEditor,
     defaults: { people: PEOPLE, breakdown: BREAKDOWN, rules: RULES }
   };
 })();

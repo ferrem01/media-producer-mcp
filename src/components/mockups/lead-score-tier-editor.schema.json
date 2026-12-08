@@ -1,0 +1,70 @@
+{
+  "type": "lead-score-tier-editor",
+  "label": "Lead score: Edit tiers dialog",
+  "category": "mockups",
+  "description": "The Quotient lead-scoring EDIT TIERS dialog: 'Tiers', the help line, then one row per tier -- drag handle, colour dot, name, From, To (each tier ends where the one above begins; the top runs to Any, the last starts at Any), trash -- then Add tier, Cancel and Save tiers. Entrance: the rows land in turn. SCRIPT verbs: set-tier {target: tier name, from} rolls its From and the To of the tier below follows; add-tier {name, from?, color?, speed?} slides a new row in above the last tier and types its name; highlight {target: a tier, 'bar-N', 'chart', 'tiers', 'tier list', or any visible text, duration?, color?}; set-text {target, to}; plus the shared cursor verbs move-cursor / click / hover / wait (a tier card's cursor target is its name, a bar is bar-N) (Save tiers, Add tier and Cancel are cursor targets by their text). CAMERA ANCHORS: dialog, add-tier, save-tiers. Part of the lead-score family, hand-built from the real Quotient lead-scoring page; one shared file draws every piece, so a piece looks and moves the same alone or inside lead-score-distribution-view / lead-score-screen. Every name, number and tier is data; the defaults are made up.",
+  "data": {
+    "tiers": {
+      "type": "array",
+      "label": "The tiers, highest first: [{name, from (the lowest score in the tier; the last tier catches everyone else), color?, count? (override the card)}]. Default Hot from 90 (#A24734), Warm from 50 (#F27040), Cold (#425AD1) -- the product's colours",
+      "optional": true
+    },
+    "accent": {
+      "type": "string",
+      "label": "Highlight ring color (default brand blue #445BD1)",
+      "optional": true
+    },
+    "entrance": {
+      "type": "string",
+      "label": "rise (default) | none (settled from frame 0, for stills)",
+      "optional": true
+    },
+    "at": {
+      "type": "number",
+      "label": "Shift the whole entrance by this many seconds",
+      "optional": true
+    },
+    "docked": {
+      "type": "boolean",
+      "label": "true = flush in quotient-app-shell's content well (no border/shadow)",
+      "optional": true
+    },
+    "scale": {
+      "type": "number",
+      "label": "Type/layout scale multiplier (default 1)",
+      "optional": true
+    },
+    "card_background": {
+      "type": "string",
+      "label": "Card background override",
+      "optional": true
+    },
+    "cursor_targets": {
+      "type": "object",
+      "label": "Explicit named cursor positions (optional)",
+      "optional": true
+    },
+    "script": {
+      "type": "array",
+      "label": "Performance: the verbs in the description, each with at (seconds)",
+      "optional": true
+    }
+  },
+  "example": {
+    "script": [
+      {
+        "action": "set-tier",
+        "target": "Warm",
+        "from": 40,
+        "at": 1.6
+      },
+      {
+        "action": "add-tier",
+        "name": "Lukewarm",
+        "from": 25,
+        "at": 3
+      }
+    ]
+  },
+  "tier": "performable-surface"
+}

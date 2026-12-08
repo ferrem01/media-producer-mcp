@@ -1,0 +1,18 @@
+<template>
+  <div class="lsx-host"></div>
+</template>
+
+<style scoped>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+  /* Drawn and animated by shared/lead-score.js (LeadScore.mountDistributionView): one file for
+     every lead-score piece, so this looks and moves the same alone or inside
+     lead-score-screen. */
+  .lsx-host { position: absolute; inset: 0; }
+</style>
+
+<script>
+  function createTimeline(el, data, ctx) {
+    return LeadScore.mountDistributionView(el, data, ctx);
+  }
+</script>

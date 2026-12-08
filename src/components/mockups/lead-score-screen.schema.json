@@ -2,11 +2,11 @@
   "type": "lead-score-screen",
   "label": "Lead score: whole screen",
   "category": "mockups",
-  "description": "The whole Quotient LEAD SCORING screen, its pieces wired together: the tab bar over the PEOPLE view (search, the ranked list beside the open person's score and how it was calculated) or the RULES view (Scoring rules + the rule cards). The links are live: a rule that matches climbs the published score AND the person's row in the list (which re-ranks); select opens another person (their own breakdown when given); switch-tab swaps the view. A tall box (9x16) stacks three rows over the breakdown. SCRIPT verbs: match {target: rule label}; count {target: 'score' | person name | rule card name, to, duration?}; select {target: person name}; switch-tab {to: 'Rules'|'People'}; add-rule {rule}; highlight {target: any piece or visible text, duration?, color?}; set-text {target, to}; plus the shared cursor verbs move-cursor / click / hover / wait (targets by visible text). CAMERA ANCHORS: header, tabs, people, search, list, row-N, detail, score, breakdown, rule-N, rules, add-rule, card-N. For one part alone use the piece itself (lead-score-people, -breakdown, -rules, -rule, -tabs). Part of the lead-score family (lead-score-tabs, -rule, -rules, -people, -breakdown, and lead-score-screen which is all of them wired together), hand-built from the real Quotient lead-scoring page; all drawn by one shared file so a piece looks and moves the same alone or inside the screen. Every name, email, rule and number is data; the defaults are made up.",
+  "description": "The whole Quotient LEAD SCORING screen, its pieces wired together: the tab bar over the PEOPLE view (search, the ranked list beside the open person's score and how it was calculated), the RULES view (Scoring rules + the rule cards) or the DISTRIBUTION view (tier cards, the score chart coloured by tier, the people in the selected tier). The links are live: a rule that matches climbs the published score AND the person's row in the list (which re-ranks); select opens another person (their own breakdown when given); switch-tab swaps the view. A tall box (9x16) stacks three rows over the breakdown. SCRIPT verbs: match {target: rule label}; count {target: 'score' | person name | rule card name, to, duration?}; select {target: person name}; switch-tab {to: 'Rules'|'People'|'Distribution'}; add-rule {rule}; select-tier {target: tier name}; set-tier {target: tier name, from}; highlight {target: any piece or visible text, duration?, color?}; set-text {target, to}; plus the shared cursor verbs move-cursor / click / hover / wait (targets by visible text). CAMERA ANCHORS: header, tabs, people, search, list, row-N, detail, score, breakdown, rule-N, rules, add-rule, card-N, distribution, tiers, tier-N, chart, bar-N, tier-list. For one part alone use the piece itself (lead-score-people, -breakdown, -rules, -rule, -tabs, -distribution-view, -tiers, -distribution, -tier-list, -tier-editor). Part of the lead-score family, hand-built from the real Quotient lead-scoring page; all drawn by one shared file so a piece looks and moves the same alone or inside the screen. Every name, email, rule and number is data; the defaults are made up.",
   "data": {
     "tab": {
       "type": "string",
-      "label": "people (default) | rules",
+      "label": "people (default) | rules | distribution",
       "optional": true
     },
     "layout": {
@@ -77,6 +77,36 @@
     "rules_title": {
       "type": "string",
       "label": "Rules heading (default 'Scoring rules')",
+      "optional": true
+    },
+    "tiers": {
+      "type": "array",
+      "label": "The tiers, highest first: [{name, from (the lowest score in the tier; the last tier catches everyone else), color?, count? (override the card)}]. Default Hot from 90 (#A24734), Warm from 50 (#F27040), Cold (#425AD1) -- the product's colours",
+      "optional": true
+    },
+    "buckets": {
+      "type": "array",
+      "label": "The chart: score buckets low to high, as counts [3120, 2480, ...] or [{from, count, label?}]; a bucket belongs to the tier its lower edge falls in, and the tier cards are the sums. Default 13 buckets of 10 (0 .. 120+), 11,361 people",
+      "optional": true
+    },
+    "bucket_size": {
+      "type": "number",
+      "label": "Bucket width when buckets are plain counts (default 10)",
+      "optional": true
+    },
+    "unscored": {
+      "type": "number",
+      "label": "The Unscored card's count (default 0)",
+      "optional": true
+    },
+    "selected_tier": {
+      "type": "string",
+      "label": "The tier selected at the start (default the first, e.g. Hot)",
+      "optional": true
+    },
+    "tier_rows": {
+      "type": "number",
+      "label": "Distribution view: how many people the tier list shows (default 4)",
       "optional": true
     },
     "search_placeholder": {
