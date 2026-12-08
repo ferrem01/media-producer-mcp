@@ -2,11 +2,11 @@
   "type": "lead-score-tabs",
   "label": "Lead score: tab bar",
   "category": "mockups",
-  "description": "The Quotient lead-scoring TAB BAR alone: Rules / People tabs (the active one underlined), the green 'Scores ready' pill, the kebab and Save. A thin strip -- use it over another piece, or as the opening beat before switch-tab. Entrance: the tabs and buttons land in turn. SCRIPT verbs (data.script, [{action, at, ...}]): switch-tab {to: 'Rules'|'People'} moves the underline; highlight {target: any piece or visible text, duration?, color?}; set-text {target, to}; plus the shared cursor verbs move-cursor / click / hover / wait (targets by visible text). CAMERA ANCHORS: header, tabs, status, save. Part of the lead-score family (lead-score-tabs, -rule, -rules, -people, -breakdown, and lead-score-screen which is all of them wired together), hand-built from the real Quotient lead-scoring page; all drawn by one shared file so a piece looks and moves the same alone or inside the screen. Every name, email, rule and number is data; the defaults are made up.",
+  "description": "The Quotient lead-scoring TAB BAR alone: Rules / People / Distribution tabs (the active one underlined), the green 'Scores ready' pill, the kebab and Save. A thin strip -- use it over another piece, or as the opening beat before switch-tab. Entrance: the tabs and buttons land in turn. SCRIPT verbs (data.script, [{action, at, ...}]): switch-tab {to: 'Rules'|'People'|'Distribution'} moves the underline; highlight {target: any piece or visible text, duration?, color?}; set-text {target, to}; plus the shared cursor verbs move-cursor / click / hover / wait (targets by visible text). CAMERA ANCHORS: header, tabs, status, save. Part of the lead-score family, hand-built from the real Quotient lead-scoring page; all drawn by one shared file so a piece looks and moves the same alone or inside the screen. Every name, email, rule and number is data; the defaults are made up.",
   "data": {
     "tab": {
       "type": "string",
-      "label": "The active tab: people (default) | rules",
+      "label": "The active tab: people (default) | rules | distribution",
       "optional": true
     },
     "status": {

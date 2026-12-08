@@ -6,6 +6,31 @@ session can pick up mid-thread.
 
 ---
 
+## 2026-12-08 — Lead scoring's Distribution tab: tiers, the score chart, the people in a tier
+
+Lead scoring gained a third tab on staging, Distribution: tier cards (Hot /
+Warm / Cold / Unscored -- count, share and range), a score distribution chart
+whose bars take their tier's colour, and the people in the selected tier, plus
+an Edit tiers dialog (name, From, To; each tier ends where the one above
+begins, the last catches everyone else). Marc captured all three; selecting a
+tier re-fills the list with its people. Five new lead-score pieces, drawn by
+the same shared file:
+
+- `lead-score-tiers`, `lead-score-distribution`, `lead-score-tier-list` --
+  each part alone; `lead-score-distribution-view` -- all three wired.
+- `lead-score-tier-editor` -- the dialog; `set-tier` rolls a From and the To
+  below follows, `add-tier` slides a row in and types its name.
+- `lead-score-tabs` and `lead-score-screen` gain the Distribution tab.
+
+One model drives them (`tierModel` in `shared/lead-score.js`): buckets carry
+the counts, a bucket belongs to the tier its lower edge falls in, a person to
+the tier their score falls in -- so cards, bars and list cannot disagree. A
+"state" is the bands plus the selected tier; `select-tier` and `set-tier` flip
+between states on the timeline (scrub-safe) and the counts roll between them.
+The default curve is made up and shaped so Hot reads on screen (the staging
+capture has nearly everyone at 0); four made-up Cold leads join the default
+people. The captures hold a real lead's name and email and stay reference only.
+
 ## 2026-12-08 — Lead scoring as pieces: the lead-score family replaces quotient-lead-score
 
 Marc captured the lead-scoring page again (Dec 8) and wants it as pieces he

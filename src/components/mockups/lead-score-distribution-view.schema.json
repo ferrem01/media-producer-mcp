@@ -1,0 +1,114 @@
+{
+  "type": "lead-score-distribution-view",
+  "label": "Lead score: Distribution tab",
+  "category": "mockups",
+  "description": "The whole Quotient lead-scoring DISTRIBUTION tab, wired: the tier cards, the score distribution chart coloured by tier, and the people in the selected tier. Selecting a tier (select-tier, or a click on its card or one of its bars followed by select-tier) shades its card, brings its bars forward and re-fills the list with its people; set-tier moves a boundary and the bars recolour, the counts roll and people change tiers. Entrance: cards, then bars growing, then the list. A tall box puts the cards two by two. SCRIPT verbs: select-tier {target: tier name} selects a tier (the card shades, its bars stand forward and the others fade, the list re-fills with its people); set-tier {target: tier name, from} moves where the tier starts -- bars change colour, the card counts roll and people move between tiers; highlight {target: a tier, 'bar-N', 'chart', 'tiers', 'tier list', or any visible text, duration?, color?}; set-text {target, to}; plus the shared cursor verbs move-cursor / click / hover / wait (a tier card's cursor target is its name, a bar is bar-N). CAMERA ANCHORS: header (with header:true), tabs, distribution, tiers, tier-N, edit-tiers, chart, bar-N, tier-list. For one part alone use lead-score-tiers, -distribution or -tier-list. Part of the lead-score family, hand-built from the real Quotient lead-scoring page; one shared file draws every piece, so a piece looks and moves the same alone or inside lead-score-distribution-view / lead-score-screen. Every name, number and tier is data; the defaults are made up.",
+  "data": {
+    "tiers": {
+      "type": "array",
+      "label": "The tiers, highest first: [{name, from (the lowest score in the tier; the last tier catches everyone else), color?, count? (override the card)}]. Default Hot from 90 (#A24734), Warm from 50 (#F27040), Cold (#425AD1) -- the product's colours",
+      "optional": true
+    },
+    "buckets": {
+      "type": "array",
+      "label": "The chart: score buckets low to high, as counts [3120, 2480, ...] or [{from, count, label?}]; a bucket belongs to the tier its lower edge falls in, and the tier cards are the sums. Default 13 buckets of 10 (0 .. 120+), 11,361 people",
+      "optional": true
+    },
+    "bucket_size": {
+      "type": "number",
+      "label": "Bucket width when buckets are plain counts (default 10)",
+      "optional": true
+    },
+    "unscored": {
+      "type": "number",
+      "label": "The Unscored card's count (default 0)",
+      "optional": true
+    },
+    "selected_tier": {
+      "type": "string",
+      "label": "The tier selected at the start (default the first, e.g. Hot)",
+      "optional": true
+    },
+    "people": {
+      "type": "array",
+      "label": "The people a tier lists: [{name, email, score, initials?}]; each falls in the tier its score is in. Default made-up leads across Hot, Warm and Cold",
+      "optional": true
+    },
+    "rows": {
+      "type": "number",
+      "label": "How many people the list shows (default 4)",
+      "optional": true
+    },
+    "header": {
+      "type": "boolean",
+      "label": "true = the lead-score tab bar (Rules / People / Distribution) sits on top",
+      "optional": true
+    },
+    "status": {
+      "type": "string",
+      "label": "With header: the pill beside Save (default 'Scores ready'); false hides it",
+      "optional": true
+    },
+    "accent": {
+      "type": "string",
+      "label": "Highlight ring color (default brand blue #445BD1)",
+      "optional": true
+    },
+    "entrance": {
+      "type": "string",
+      "label": "rise (default) | none (settled from frame 0, for stills)",
+      "optional": true
+    },
+    "at": {
+      "type": "number",
+      "label": "Shift the whole entrance by this many seconds",
+      "optional": true
+    },
+    "docked": {
+      "type": "boolean",
+      "label": "true = flush in quotient-app-shell's content well (no border/shadow)",
+      "optional": true
+    },
+    "scale": {
+      "type": "number",
+      "label": "Type/layout scale multiplier (default 1)",
+      "optional": true
+    },
+    "card_background": {
+      "type": "string",
+      "label": "Card background override",
+      "optional": true
+    },
+    "cursor_targets": {
+      "type": "object",
+      "label": "Explicit named cursor positions (optional)",
+      "optional": true
+    },
+    "script": {
+      "type": "array",
+      "label": "Performance: the verbs in the description, each with at (seconds)",
+      "optional": true
+    }
+  },
+  "example": {
+    "header": true,
+    "script": [
+      {
+        "action": "click",
+        "target": "Warm",
+        "at": 2.6
+      },
+      {
+        "action": "select-tier",
+        "target": "Warm",
+        "at": 2.8
+      },
+      {
+        "action": "select-tier",
+        "target": "Hot",
+        "at": 5
+      }
+    ]
+  },
+  "tier": "performable-surface"
+}

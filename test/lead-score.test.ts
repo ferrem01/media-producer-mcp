@@ -204,7 +204,7 @@ describe("the lead-score pieces", () => {
     ] }), false, async (page) => {
       const a = await state(page, 0.5);
       expect(a.order[0]).toBe("Sarah Chen");
-      expect(a.order[a.order.length - 1]).toBe("Owen Park");
+      expect(a.order.indexOf("Owen Park")).toBe(7);
       expect(a.detail).toBe(false);
       const b = await state(page, 2.5);
       expect(b.order[0]).toBe("Owen Park");
@@ -232,6 +232,120 @@ describe("the lead-score pieces", () => {
       expect(s.nameSize).toBeGreaterThan(22);
     });
   }, 90000);
+});
+
+const tiers = (page: import("playwright").Page, t: number) =>
+  page.evaluate((tt) => {
+    (window as any).__MP_TIMELINE.time(tt);
+    const q = (s: string) => [...document.querySelectorAll(s)] as HTMLElement[];
+    const shown = (e: HTMLElement) => getComputedStyle(e).display !== "none";
+    return {
+      cards: q(".lsx-tier").map((c) => ({ name: c.querySelector(".lsx-tier-name")!.textContent, count: c.querySelector(".lsx-tier-count")!.textContent,
+        range: c.querySelector(".lsx-tier-range")!.textContent, sel: c.classList.contains("is-sel") })),
+      bars: q(".lsx-bar").map((b) => b.getAttribute("data-tier")),
+      barAlpha: q(".lsx-bar").map((b) => Number((/rgba\([^)]*,\s*([\d.]+)\)/.exec(b.style.background) || [])[1])),
+      listHead: document.querySelector(".lsx-tl-name")?.parentElement?.textContent || "",
+      listed: q(".lsx-trow").filter(shown).map((r) => r.querySelector(".lsx-name")!.textContent),
+      edFrom: q(".lsx-ed-row").filter(shown).map((r) => r.querySelector(".lsx-ed-from")!.textContent),
+      edTo: q(".lsx-ed-row").filter(shown).map((r) => r.querySelector(".lsx-ed-to")!.textContent),
+      edNames: q(".lsx-ed-row").filter(shown).map((r) => r.querySelector(".lsx-ed-name")!.textContent),
+      text: (document.querySelector(".lsx") as HTMLElement).innerText,
+      anchors: q("[data-anchor]").map((e) => e.getAttribute("data-anchor")),
+      views: q(".lsx-dist, .lsx-people, .lsx-rules").map((v) => v.className.split(" ")[0] + ":" + shown(v)),
+    };
+  }, t);
+
+describe("the Distribution tab: tiers", () => {
+  it("lead-score-distribution-view: cards, chart and list agree; select-tier re-fills the list and brings its bars forward", async () => {
+    await withPage(await assemble("lead-score-distribution-view", { header: true, script: [{ action: "select-tier", target: "Warm", at: 3 }] }), false, async (page) => {
+      const a = await tiers(page, 2.5);
+      expect(a.cards.map((c) => [c.name, c.count, c.range])).toEqual([
+        ["Hot", "880", "10% · 90 and up"], ["Warm", "2,060", "23% · 50 to 89"], ["Cold", "5,930", "67% · Below 50"], ["Unscored", "0", "0% · Not scored yet"]]);
+      expect(a.cards.map((c) => c.sel)).toEqual([true, false, false, false]);
+      expect(a.bars).toEqual(["Cold", "Cold", "Cold", "Cold", "Cold", "Warm", "Warm", "Warm", "Warm", "Hot", "Hot", "Hot", "Hot"]);
+      expect(a.barAlpha[12]).toBeGreaterThan(a.barAlpha[0]);
+      expect(a.listHead).toContain("Hot");
+      expect(a.listed).toEqual(["Sarah Chen", "Marcus Reed", "Priya Nair"]);
+      for (const s of ["Rules", "People", "Distribution", "Tiers", "Edit tiers", "Score distribution", "8,870 scored · 0 unscored", "880 people", "Open in People tab"]) expect(a.text).toContain(s);
+      for (const x of ["tiers", "chart", "bar-0", "tier-list", "edit-tiers", "tier-0"]) expect(a.anchors).toContain(x);
+      const b = await tiers(page, 4.5);
+      expect(b.cards.map((c) => c.sel)).toEqual([false, true, false, false]);
+      expect(b.listHead).toContain("Warm");
+      expect(b.listHead).toContain("2,060 people");
+      expect(b.listed).toEqual(["Diego Alvarez", "Hannah Brooks", "Tom Okafor", "Lena Fischer"]);
+      expect(b.barAlpha[5]).toBeGreaterThan(b.barAlpha[12]);
+      expect((await tiers(page, 2.9)).listed[0]).toBe("Sarah Chen");   // scrubbing back undoes it
+    });
+  }, 60000);
+
+  it("set-tier moves a boundary: bars recolour, counts roll, people change tiers", async () => {
+    await withPage(await assemble("lead-score-distribution-view", { entrance: "none", selected_tier: "Warm", script: [{ action: "set-tier", target: "Warm", from: 30, at: 1 }] }), false, async (page) => {
+      const a = await tiers(page, 0.5);
+      expect(a.listed).not.toContain("Maya Lopez");
+      const b = await tiers(page, 3);
+      expect(b.bars.slice(3, 9)).toEqual(["Warm", "Warm", "Warm", "Warm", "Warm", "Warm"]);
+      expect(b.cards[1].count).toBe("3,640");
+      expect(b.cards[1].range).toBe("41% · 30 to 89");
+      expect(b.cards[2].range).toBe("49% · Below 30");
+      expect(b.cards[2].count).toBe("4,350");
+    });
+  }, 60000);
+
+  it("the pieces: tier cards, the chart, the tier list, each alone", async () => {
+    await withPage(await assemble("lead-score-tiers", {}, { position: { x: "5%", y: "30%", width: "90%", height: "25%" } }), false, async (page) => {
+      const s = await tiers(page, 3);
+      expect(s.cards.length).toBe(4);
+      expect(s.bars.length).toBe(0);
+      expect(s.listed.length).toBe(0);
+    });
+    await withPage(await assemble("lead-score-distribution", { tiers: [{ name: "A", from: 60, color: "#10762D" }, { name: "B" }], buckets: [5, 10, 20, 10, 5] , bucket_size: 20 }), false, async (page) => {
+      const s = await tiers(page, 3);
+      expect(s.bars).toEqual(["B", "B", "B", "A", "A"]);
+      expect(s.text).toContain("50 scored");
+      expect(s.cards.length).toBe(0);
+    });
+    await withPage(await assemble("lead-score-tier-list", { selected_tier: "Cold", rows: 3 }), false, async (page) => {
+      const s = await tiers(page, 3);
+      expect(s.listed).toEqual(["Maya Lopez", "Jonas Weber", "Ava Kim"]);
+      expect(s.text).toContain("5,930 people");
+    });
+  }, 90000);
+
+  it("lead-score-tier-editor: From rolls and the To below follows; add-tier slides a row in and types its name", async () => {
+    await withPage(await assemble("lead-score-tier-editor", { script: [{ action: "set-tier", target: "Warm", from: 40, at: 1 }, { action: "add-tier", name: "Lukewarm", from: 25, at: 2 }] }), false, async (page) => {
+      const a = await tiers(page, 0.8);
+      expect(a.edNames).toEqual(["Hot", "Warm", "Cold"]);
+      expect(a.edFrom).toEqual(["90", "50", "Any"]);
+      expect(a.edTo).toEqual(["Any", "89", "49"]);
+      for (const t of ["Tiers", "Set where each tier starts, highest first.", "Tier", "From", "To", "Add tier", "Cancel", "Save tiers"]) expect(a.text).toContain(t);
+      const b = await tiers(page, 1.8);
+      expect(b.edFrom[1]).toBe("40");
+      expect(b.edTo[2]).toBe("39");
+      const c = await tiers(page, 2.5);
+      expect(c.edNames[2].length).toBeLessThan("Lukewarm".length);
+      const d = await tiers(page, 4);
+      expect(d.edNames).toEqual(["Hot", "Warm", "Lukewarm", "Cold"]);
+      expect(d.edFrom).toEqual(["90", "40", "25", "Any"]);
+      expect(d.edTo).toEqual(["Any", "89", "39", "24"]);
+    });
+  }, 60000);
+
+  it("the tab bar has Distribution, and the whole screen switches to it", async () => {
+    await withPage(await assemble("lead-score-screen", { entrance: "none", script: [{ action: "switch-tab", to: "Distribution", at: 1 }, { action: "select-tier", target: "Cold", at: 2 }] }), false, async (page) => {
+      const a = await tiers(page, 0.5);
+      expect(a.views).toContain("lsx-people:true");
+      expect(a.views).toContain("lsx-dist:false");
+      const b = await tiers(page, 1.5);
+      expect(b.views).toContain("lsx-dist:true");
+      expect(b.views).toContain("lsx-people:false");
+      expect(b.cards[0].count).toBe("880");
+      const c = await tiers(page, 3);
+      expect(c.listed[0]).toBe("Maya Lopez");
+    });
+    await withPage(await assemble("lead-score-tabs", { tab: "distribution" }, { position: { x: "10%", y: "10%", width: "80%", height: "8%" } }), false, async (page) => {
+      expect((await state(page, 2)).active).toEqual(["Distribution"]);
+    });
+  }, 60000);
 });
 
 describe("saved films that used quotient-lead-score", () => {
