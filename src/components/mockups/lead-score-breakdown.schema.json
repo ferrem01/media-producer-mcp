@@ -1,0 +1,124 @@
+{
+  "type": "lead-score-breakdown",
+  "label": "Lead score: one person's score",
+  "category": "mockups",
+  "description": "One person's Quotient lead score, the strongest proof crop: avatar, name, email and role on the left, the 'Published score' on the right, then 'How this score was calculated' -- every scoring rule as a row, matched (magenta check, 'Matched · 4 events', +points) or not (a dash, \"Didn't match\", 0). THE SCORE CLIMBS: climb:true starts the matched rules unmatched and ticks them on one by one, the score counting up with each. Entrance: the head lands, the score counts up, the rule rows land in turn. SCRIPT verbs: match {target: rule label} -- the rule turns Matched and the score climbs by its points (land it on a spoken word); count {to, duration?} rolls the score; highlight {target: any piece or visible text, duration?, color?}; set-text {target, to}; plus the shared cursor verbs move-cursor / click / hover / wait (targets by visible text). CAMERA ANCHORS: header (with header:true), tabs, detail, score, breakdown, rule-N. Part of the lead-score family (lead-score-tabs, -rule, -rules, -people, -breakdown, and lead-score-screen which is all of them wired together), hand-built from the real Quotient lead-scoring page; all drawn by one shared file so a piece looks and moves the same alone or inside the screen. Every name, email, rule and number is data; the defaults are made up.",
+  "data": {
+    "person": {
+      "type": "object",
+      "label": "Whose score: {name, email, title?: 'role · company', initials?, color?, score?}. Default Sarah Chen, Head of Marketing at Northwind",
+      "optional": true
+    },
+    "breakdown": {
+      "type": "array",
+      "label": "The person's rules: [{label, points (negative subtracts), matched: true|false, note?: 'Matched · <note>' e.g. '4 events', off_note?}]. The published score is the sum of the matched points unless score is set. Default: today's product rules (free trial +40, billing page +15, onboarding +15 ... unsubscribed -50)",
+      "optional": true
+    },
+    "score": {
+      "type": "number",
+      "label": "Published score override (else the matched points)",
+      "optional": true
+    },
+    "climb": {
+      "type": "boolean",
+      "label": "true = the matched rules start unmatched and tick on one by one, the score climbing with each",
+      "optional": true
+    },
+    "climb_at": {
+      "type": "number",
+      "label": "When the first rule matches (default 1.4 s)",
+      "optional": true
+    },
+    "climb_interval": {
+      "type": "number",
+      "label": "Seconds between matches (default 0.55)",
+      "optional": true
+    },
+    "evaluated": {
+      "type": "string",
+      "label": "Under the score (default 'Evaluated today, 9:41 AM')",
+      "optional": true
+    },
+    "score_label": {
+      "type": "string",
+      "label": "Above the score (default 'Published score')",
+      "optional": true
+    },
+    "breakdown_title": {
+      "type": "string",
+      "label": "Default 'How this score was calculated'",
+      "optional": true
+    },
+    "breakdown_subtitle": {
+      "type": "string",
+      "label": "Default 'Rules from the last completed evaluation.'",
+      "optional": true
+    },
+    "header": {
+      "type": "boolean",
+      "label": "true = the lead-score tab bar (Rules / People, Scores ready, Save) sits on top",
+      "optional": true
+    },
+    "status": {
+      "type": "string",
+      "label": "With header: the pill beside Save (default 'Scores ready'); false hides it",
+      "optional": true
+    },
+    "accent": {
+      "type": "string",
+      "label": "Highlight ring color (default brand blue #445BD1)",
+      "optional": true
+    },
+    "score_color": {
+      "type": "string",
+      "label": "Score / matched color (default the product's magenta #b4357b)",
+      "optional": true
+    },
+    "entrance": {
+      "type": "string",
+      "label": "rise (default) | none (settled from frame 0, for stills)",
+      "optional": true
+    },
+    "at": {
+      "type": "number",
+      "label": "Shift the whole entrance by this many seconds",
+      "optional": true
+    },
+    "docked": {
+      "type": "boolean",
+      "label": "true = flush in quotient-app-shell's content well (no border/shadow)",
+      "optional": true
+    },
+    "scale": {
+      "type": "number",
+      "label": "Type/layout scale multiplier (default 1)",
+      "optional": true
+    },
+    "card_background": {
+      "type": "string",
+      "label": "Card background override",
+      "optional": true
+    },
+    "cursor_targets": {
+      "type": "object",
+      "label": "Explicit named cursor positions (optional)",
+      "optional": true
+    },
+    "script": {
+      "type": "array",
+      "label": "Performance: the verbs in the description, each with at (seconds)",
+      "optional": true
+    }
+  },
+  "example": {
+    "climb": true,
+    "script": [
+      {
+        "action": "highlight",
+        "target": "score",
+        "at": 5.6
+      }
+    ]
+  },
+  "tier": "performable-surface"
+}

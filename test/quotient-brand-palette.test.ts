@@ -9,7 +9,8 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const MOCKS = path.resolve(__dirname, "../src/components/mockups");
 const FILES = [
-  ...fs.readdirSync(MOCKS).filter((f) => /^(quotient|audience)-.*\.component\.html$/.test(f)).map((f) => path.join(MOCKS, f)),
+  ...fs.readdirSync(MOCKS).filter((f) => /^(quotient|audience|lead-score)-.*\.component\.html$/.test(f)).map((f) => path.join(MOCKS, f)),
+  path.resolve(__dirname, "../src/components/shared/lead-score.js"),
   path.resolve(__dirname, "../src/components/shared/activity-feed.js"),
   path.resolve(__dirname, "../src/components/shared/capture-performance.js"),
 ];

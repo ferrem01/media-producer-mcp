@@ -1,0 +1,79 @@
+{
+  "type": "lead-score-tabs",
+  "label": "Lead score: tab bar",
+  "category": "mockups",
+  "description": "The Quotient lead-scoring TAB BAR alone: Rules / People tabs (the active one underlined), the green 'Scores ready' pill, the kebab and Save. A thin strip -- use it over another piece, or as the opening beat before switch-tab. Entrance: the tabs and buttons land in turn. SCRIPT verbs (data.script, [{action, at, ...}]): switch-tab {to: 'Rules'|'People'} moves the underline; highlight {target: any piece or visible text, duration?, color?}; set-text {target, to}; plus the shared cursor verbs move-cursor / click / hover / wait (targets by visible text). CAMERA ANCHORS: header, tabs, status, save. Part of the lead-score family (lead-score-tabs, -rule, -rules, -people, -breakdown, and lead-score-screen which is all of them wired together), hand-built from the real Quotient lead-scoring page; all drawn by one shared file so a piece looks and moves the same alone or inside the screen. Every name, email, rule and number is data; the defaults are made up.",
+  "data": {
+    "tab": {
+      "type": "string",
+      "label": "The active tab: people (default) | rules",
+      "optional": true
+    },
+    "status": {
+      "type": "string",
+      "label": "With header: the pill beside Save (default 'Scores ready'); false hides it",
+      "optional": true
+    },
+    "accent": {
+      "type": "string",
+      "label": "Highlight ring color (default brand blue #445BD1)",
+      "optional": true
+    },
+    "score_color": {
+      "type": "string",
+      "label": "Score / matched color (default the product's magenta #b4357b)",
+      "optional": true
+    },
+    "entrance": {
+      "type": "string",
+      "label": "rise (default) | none (settled from frame 0, for stills)",
+      "optional": true
+    },
+    "at": {
+      "type": "number",
+      "label": "Shift the whole entrance by this many seconds",
+      "optional": true
+    },
+    "docked": {
+      "type": "boolean",
+      "label": "true = flush in quotient-app-shell's content well (no border/shadow)",
+      "optional": true
+    },
+    "scale": {
+      "type": "number",
+      "label": "Type/layout scale multiplier (default 1)",
+      "optional": true
+    },
+    "card_background": {
+      "type": "string",
+      "label": "Card background override",
+      "optional": true
+    },
+    "cursor_targets": {
+      "type": "object",
+      "label": "Explicit named cursor positions (optional)",
+      "optional": true
+    },
+    "script": {
+      "type": "array",
+      "label": "Performance: the verbs in the description, each with at (seconds)",
+      "optional": true
+    }
+  },
+  "example": {
+    "tab": "rules",
+    "script": [
+      {
+        "action": "click",
+        "target": "People",
+        "at": 1.2
+      },
+      {
+        "action": "switch-tab",
+        "to": "People",
+        "at": 1.35
+      }
+    ]
+  },
+  "tier": "performable-surface"
+}

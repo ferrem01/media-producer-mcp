@@ -1,0 +1,105 @@
+{
+  "type": "lead-score-people",
+  "label": "Lead score: people list",
+  "category": "mockups",
+  "description": "The Quotient lead-scoring PEOPLE list: the search bar and the ranked list (initials avatar, name over email, score in the product's magenta). Entrance: rows slide in and their scores roll up. A score that climbs past another RE-RANKS the list: the rows slide into their new places. SCRIPT verbs: count {target: person name, to, duration?} rolls their score (and re-ranks); select {target: person name} marks their row (the magenta edge); highlight {target: any piece or visible text, duration?, color?}; set-text {target, to}; plus the shared cursor verbs move-cursor / click / hover / wait (targets by visible text). CAMERA ANCHORS: header (with header:true), tabs, people, search, list, row-N (row-N is the Nth person as given). Part of the lead-score family (lead-score-tabs, -rule, -rules, -people, -breakdown, and lead-score-screen which is all of them wired together), hand-built from the real Quotient lead-scoring page; all drawn by one shared file so a piece looks and moves the same alone or inside the screen. Every name, email, rule and number is data; the defaults are made up.",
+  "data": {
+    "people": {
+      "type": "array",
+      "label": "The ranked list: [{name, email, score, initials?, color?: avatar CSS background, title?: 'role · company' (shown when the person is open), breakdown?: their rules, for select}] -- top first. Default: made-up leads, Sarah Chen at Northwind 114",
+      "optional": true
+    },
+    "rows": {
+      "type": "number",
+      "label": "How many rows show (default 12)",
+      "optional": true
+    },
+    "selected": {
+      "type": "string",
+      "label": "A person whose row starts marked",
+      "optional": true
+    },
+    "search": {
+      "type": "boolean",
+      "label": "false hides the search bar",
+      "optional": true
+    },
+    "search_placeholder": {
+      "type": "string",
+      "label": "Default 'Search people...'",
+      "optional": true
+    },
+    "header": {
+      "type": "boolean",
+      "label": "true = the lead-score tab bar (Rules / People, Scores ready, Save) sits on top",
+      "optional": true
+    },
+    "status": {
+      "type": "string",
+      "label": "With header: the pill beside Save (default 'Scores ready'); false hides it",
+      "optional": true
+    },
+    "accent": {
+      "type": "string",
+      "label": "Highlight ring color (default brand blue #445BD1)",
+      "optional": true
+    },
+    "score_color": {
+      "type": "string",
+      "label": "Score / matched color (default the product's magenta #b4357b)",
+      "optional": true
+    },
+    "entrance": {
+      "type": "string",
+      "label": "rise (default) | none (settled from frame 0, for stills)",
+      "optional": true
+    },
+    "at": {
+      "type": "number",
+      "label": "Shift the whole entrance by this many seconds",
+      "optional": true
+    },
+    "docked": {
+      "type": "boolean",
+      "label": "true = flush in quotient-app-shell's content well (no border/shadow)",
+      "optional": true
+    },
+    "scale": {
+      "type": "number",
+      "label": "Type/layout scale multiplier (default 1)",
+      "optional": true
+    },
+    "card_background": {
+      "type": "string",
+      "label": "Card background override",
+      "optional": true
+    },
+    "cursor_targets": {
+      "type": "object",
+      "label": "Explicit named cursor positions (optional)",
+      "optional": true
+    },
+    "script": {
+      "type": "array",
+      "label": "Performance: the verbs in the description, each with at (seconds)",
+      "optional": true
+    }
+  },
+  "example": {
+    "script": [
+      {
+        "action": "count",
+        "target": "Owen Park",
+        "to": 118,
+        "duration": 1.4,
+        "at": 2
+      },
+      {
+        "action": "select",
+        "target": "Owen Park",
+        "at": 3.6
+      }
+    ]
+  },
+  "tier": "performable-surface"
+}
