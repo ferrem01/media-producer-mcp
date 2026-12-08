@@ -222,7 +222,33 @@ export function migrateProject(p: any): Project {
   // The take is the voice: a film whose takes landed after the build sheds
   // the generated clips under them on load (self-healing for saved films).
   if (p && p.storyboard) dropVoiceUnderTakes(p as Project);
+  migrateLeadScore(p);
   return p as Project;
+}
+
+/** `quotient-lead-score` became the lead-score family (Dec 8): its
+ *  `layout:'detail'` crop is `lead-score-breakdown`, `'list'` is
+ *  `lead-score-people`, anything else the wired `lead-score-screen`. The old
+ *  tab bar showed unless `show_header:false`; the pieces take `header`. The
+ *  rest of the data keeps its names. Saved B1b / B2 ads use the detail crop. */
+function migrateLeadScore(p: any): void {
+  const OLD = "quotient-lead-score";
+  const convert = (c: any) => {
+    if (!c || typeof c !== "object" || c.type !== OLD) return;
+    const d = { ...(c.data || {}) };
+    const layout = d.layout;
+    c.type = layout === "detail" ? "lead-score-breakdown" : layout === "list" ? "lead-score-people" : "lead-score-screen";
+    if (layout === "detail" || layout === "list") delete d.layout;
+    if (d.show_header === false) d.header = false;
+    else if (c.type !== "lead-score-screen") d.header = true;
+    delete d.show_header;
+    c.data = d;
+  };
+  for (const s of Array.isArray(p?.scenes) ? p.scenes : []) for (const c of s?.components || []) convert(c);
+  for (const s of Array.isArray(p?.storyboard?.scenes) ? p.storyboard.scenes : []) {
+    if (!Array.isArray(s?.components)) continue;
+    s.components = s.components.map((c: any) => (c === OLD ? "lead-score-screen" : (convert(c), c)));
+  }
 }
 
 /** Cast shapes retired on Oct 6 (Marc: "no extra garbage"), upgraded in

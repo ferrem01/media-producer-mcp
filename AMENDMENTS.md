@@ -6,6 +6,47 @@ session can pick up mid-thread.
 
 ---
 
+## 2026-12-08 — Lead scoring as pieces: the lead-score family replaces quotient-lead-score
+
+Marc captured the lead-scoring page again (Dec 8) and wants it as pieces he
+can use alone or reassembled: "sometimes I want to show the whole thing ...
+sometimes a rule or a list of rules ... or the people tab with just the list
+of people or with the list of people and the details." `quotient-lead-score`
+was one component with layout crops, so it is deleted and replaced by six:
+
+- `lead-score-tabs` -- the tab bar alone (switch-tab moves the underline).
+- `lead-score-rule` -- one rule card that BUILDS: chips land in turn, then the
+  points fields, the amount counting up. Two card kinds, from the capture: a
+  criteria rule (chips + Add filter, Add / Subtract points + Amount) and a
+  points-per-event rule ("Applies to everyone", Event, points per event,
+  lookback amount + time unit).
+- `lead-score-rules` -- "Scoring rules" + Add rule over the cards; `add-rule`
+  slides a new card in at the top and builds it.
+- `lead-score-people` -- search + the ranked list; a score that climbs past
+  another RE-RANKS the list (rows slide to their places); `select` marks a row.
+- `lead-score-breakdown` -- one person's published score and how it was
+  calculated; `climb` / `match` tick rules on and the score climbs.
+- `lead-score-screen` -- all of it wired: a match climbs the score AND the
+  person's row, `select` opens another person's breakdown, `switch-tab`
+  swaps views.
+
+They are not copies: every piece is drawn by ONE shared file,
+`components/shared/lead-score.js` (inlined like `activity-feed.js`), and each
+component's script is a single call into it, so a rule row or a person row is
+the same code alone or inside the screen. Its CSS is injected once per page
+(prefix `lsx-`), because a component's scoped style only reaches its own
+instance. The tab bar is `header: true` on any piece. Defaults follow the
+product's rules today (free trial +40, billing page +15, onboarding +15 ...),
+with made-up people (Sarah Chen at Northwind, 114): the Dec 8 captures hold
+real leads and stay in the tenant as reference only. Matched points now show
+signed (+40), as the product does.
+
+Saved films convert on load (`migrateLeadScore` in `persistence/project.ts`):
+`layout:'detail'` -> `lead-score-breakdown` with its tab bar, `'list'` ->
+`lead-score-people`, anything else -> `lead-score-screen`; `show_header:false`
+-> `header:false`. B1b (proj_05770c9e) and B2 (proj_0575913b) use the detail
+crop; they now show today's default rules.
+
 ## 2026-12-04 — The co-brand lockup shows Claude's real spark
 
 Marc, on the Claude for Lead Nurture film: "where are we getting that logo from?"
