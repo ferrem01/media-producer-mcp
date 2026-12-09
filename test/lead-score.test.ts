@@ -223,6 +223,8 @@ describe("the lead-score pieces", () => {
     ] }), false, async (page) => {
       const a = await state(page, 0.2);
       expect(a.rows).toBe(72);
+      const names = await page.evaluate(() => [...document.querySelectorAll(".lsx-name")].map((e) => e.textContent));
+      expect(new Set(names).size).toBe(names.length);
       expect(a.rowScores).toEqual([]);
       expect(a.text).toContain("0 people");
       expect(a.text).toContain("Source");

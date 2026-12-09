@@ -492,9 +492,11 @@ var LeadScore = (function () {
   function crowdOf(n, seed, sources) {
     var x = (num(seed, 7) * 9301 + 49297) % 233280 || 1;
     var rnd = function () { x = (x * 9301 + 49297) % 233280; return x / 233280; };
-    var out = [];
+    var out = [], used = {};
     for (var i = 0; i < n; i++) {
-      var f = FIRST[Math.floor(rnd() * FIRST.length)], l = LAST[Math.floor(rnd() * LAST.length)];
+      var f, l, tries = 0;
+      do { f = FIRST[Math.floor(rnd() * FIRST.length)]; l = LAST[Math.floor(rnd() * LAST.length)]; } while (used[f + l] && ++tries < 20);
+      used[f + l] = true;
       out.push({ name: f + ' ' + l, email: f.toLowerCase() + '@' + DOMAINS[Math.floor(rnd() * DOMAINS.length)],
         score: Math.floor(rnd() * 60), source: sources[Math.floor(rnd() * sources.length)] });
     }
