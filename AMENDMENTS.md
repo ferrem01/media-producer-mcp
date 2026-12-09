@@ -6,6 +6,16 @@ session can pick up mid-thread.
 
 ---
 
+## 2026-12-09 — The math-symbol field holds still while the camera pushes in
+
+`symbol-field` is the frame's ornament, so it is now pinned to the frame like
+the caption lane and the lower third: a push on a type card zooms the words
+and leaves the corner clusters where they are (Marc, lead scoring launch
+film). `fixed: false` lets a field ride the camera with the scene. One rule in
+`pinnedToFrame` (core/scene-assembler.ts); test in `test/punch-in-pin.test.ts`.
+
+---
+
 ## 2026-12-09 — The People list before scoring: a crowd that scrolls, by source
 
 For the lead-scoring launch film's "hundreds of leads" beat Marc chose the

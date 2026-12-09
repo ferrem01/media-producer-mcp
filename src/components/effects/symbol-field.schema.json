@@ -16,6 +16,7 @@
     "step": { "type": "number", "label": "handfuls: seconds apart", "optional": true, "default": 0.13 },
     "flips": { "type": "boolean", "label": "Symbols flip into their partners on a cadence", "optional": true, "default": true },
     "flip_every": { "type": "number", "label": "Seconds between flips", "optional": true, "default": 0.8 },
-    "background": { "type": "string", "label": "Fill behind it (omitted: transparent)", "optional": true }
+    "background": { "type": "string", "label": "Fill behind it (omitted: transparent)", "optional": true },
+    "fixed": { "type": "boolean", "label": "Held still by the frame while a camera move pushes in on the rest (default true); false rides the camera with the scene", "optional": true, "default": true }
   }
 }

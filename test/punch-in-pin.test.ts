@@ -31,6 +31,11 @@ describe("pinnedToFrame", () => {
     // The frame's own chrome stays pinned everywhere, as before.
     expect(pinnedToFrame({ id: "cap", type: "reel-caption-lane" }, {}, false)).toBe(true);
   });
+
+  it("holds the math-symbol field still while a push frames the words; fixed: false rides along", () => {
+    expect(pinnedToFrame({ id: "sym", type: "symbol-field", data: {} }, punchIn, false)).toBe(true);
+    expect(pinnedToFrame({ id: "sym", type: "symbol-field", data: { fixed: false } }, punchIn, false)).toBe(false);
+  });
 });
 
 // Measured in the browser: the stat card over the person keeps its box
