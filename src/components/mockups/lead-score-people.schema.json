@@ -2,16 +2,41 @@
   "type": "lead-score-people",
   "label": "Lead score: people list",
   "category": "mockups",
-  "description": "The Quotient lead-scoring PEOPLE list: the search bar and the ranked list (initials avatar, name over email, score in the product's magenta). Entrance: rows slide in and their scores roll up. A score that climbs past another RE-RANKS the list: the rows slide into their new places. SCRIPT verbs: count {target: person name, to, duration?} rolls their score (and re-ranks); select {target: person name} marks their row (the magenta edge); highlight {target: any piece or visible text, duration?, color?}; set-text {target, to}; plus the shared cursor verbs move-cursor / click / hover / wait (targets by visible text). CAMERA ANCHORS: header (with header:true), tabs, people, search, list, row-N (row-N is the Nth person as given). Part of the lead-score family, hand-built from the real Quotient lead-scoring page; all drawn by one shared file so a piece looks and moves the same alone or inside the screen. Every name, email, rule and number is data; the defaults are made up.",
+  "description": "The Quotient lead-scoring PEOPLE list: the search bar and the ranked list (initials avatar, name over email, score in the product's magenta). Entrance: rows slide in and their scores roll up. A score that climbs past another RE-RANKS the list: the rows slide into their new places. BEFORE SCORING (unscored: true): the list keeps the order given and shows where each person came from (a source pill) instead of a score -- with crowd: N made-up people ahead of the given ones it is long enough to SCROLL, and total puts a rolling 'N people' count in the head: the 'hundreds of leads, nobody knows who is ready' beat. SCRIPT verbs: count {target: person name, to, duration?} rolls their score (and re-ranks); select {target: person name} marks their row (the magenta edge); scroll {to?: person name | row index | 'end' (default), duration?, ease?} scrolls the list so that row sits at the top of the window; total {to, duration?} rolls the head's people count; mark {targets: [names] | target, color? (default #F27141)} lights those rows (a coloured edge, a warm wash, the source pill filled); dim {duration?} fades every row not marked back to grey; highlight {target: any piece or visible text, duration?, color?}; set-text {target, to}; plus the shared cursor verbs move-cursor / click / hover / wait (targets by visible text). CAMERA ANCHORS: header (with header:true), tabs, people, search, list, row-N (row-N is the Nth person as given). Part of the lead-score family, hand-built from the real Quotient lead-scoring page; all drawn by one shared file so a piece looks and moves the same alone or inside the screen. Every name, email, rule and number is data; the defaults are made up.",
   "data": {
     "people": {
       "type": "array",
-      "label": "The ranked list: [{name, email, score, initials?, color?: avatar CSS background, title?: 'role · company' (shown when the person is open), breakdown?: their rules, for select}] -- top first. Default: made-up leads, Sarah Chen at Northwind 114",
+      "label": "The ranked list: [{name, email, score, source? (unscored lists), initials?, color?: avatar CSS background, title?: 'role · company' (shown when the person is open), breakdown?: their rules, for select}] -- top first. Default: made-up leads, Sarah Chen at Northwind 114",
       "optional": true
     },
     "rows": {
       "type": "number",
       "label": "How many rows show (default 12)",
+      "optional": true
+    },
+    "unscored": {
+      "type": "boolean",
+      "label": "true = the list before lead scoring: people in the order given, a SOURCE pill where the score would be (each person's `source`, else the sources in turn)",
+      "optional": true
+    },
+    "sources": {
+      "type": "array",
+      "label": "The sources an unscored list cycles through (default Newsletter, Webinar, Free trial, Site visit)",
+      "optional": true
+    },
+    "crowd": {
+      "type": "number",
+      "label": "Add this many made-up people AHEAD of the given ones (up to 400) so the list scrolls; `rows` is then the window. Default 0",
+      "optional": true
+    },
+    "total": {
+      "type": "number",
+      "label": "Show 'N people' in the list head, starting at this number (the total verb rolls it)",
+      "optional": true
+    },
+    "seed": {
+      "type": "number",
+      "label": "Crowd seed (same seed, same made-up people)",
       "optional": true
     },
     "selected": {

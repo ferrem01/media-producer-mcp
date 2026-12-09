@@ -71,6 +71,11 @@ var LeadScore = (function () {
     '.lsx-rows { position: relative; flex: none; overflow: hidden; }',
     '.lsx-row { position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: calc(12 * var(--u)); height: calc(62 * var(--u)); padding: 0 calc(16 * var(--u)); background: #fff; border-bottom: 1px solid ' + C.line + '; border-left: calc(3 * var(--u)) solid transparent; }',
     '.lsx-row.is-sel { background: ' + C.sel + '; border-left-color: var(--lsx-score); }',
+    '.lsx-track { position: absolute; left: 0; right: 0; top: 0; }',
+    '.lsx-total { font-variant-numeric: tabular-nums; color: ' + C.ink + '; font-weight: 600; }',
+    '.lsx-src { flex: none; padding: calc(3 * var(--u)) calc(10 * var(--u)); border-radius: calc(999 * var(--u)); background: ' + C.panel + '; color: ' + C.muted + '; font-size: calc(12 * var(--u)); font-weight: 500; white-space: nowrap; }',
+    '.lsx-row.is-mark { background: color-mix(in srgb, var(--lsx-mark, #F27141) 9%, #fff); border-left-color: var(--lsx-mark, #F27141); }',
+    '.lsx-row.is-mark .lsx-src { background: var(--lsx-mark, #F27141); color: #fff; }',
     '.lsx-av { flex: none; display: flex; align-items: center; justify-content: center; width: calc(28 * var(--u)); height: calc(28 * var(--u)); border-radius: 50%; color: #fff; font-size: calc(11 * var(--u)); font-weight: 500; letter-spacing: 0.02em; }',
     '.lsx-who { flex: 1; min-width: 0; }',
     '.lsx-name { font-size: calc(14 * var(--u)); line-height: calc(20 * var(--u)); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }',
@@ -477,15 +482,46 @@ var LeadScore = (function () {
   }
 
   // ── PEOPLE: the search bar and the ranked list ──
+  // unscored: the list before lead scoring -- people in the order given, each
+  // with the SOURCE they came from where the score would be. crowd: N made-up
+  // people put ahead of the given ones, so the list is long enough to scroll.
+  var SOURCES = ['Newsletter', 'Webinar', 'Free trial', 'Site visit'];
+  var FIRST = ['Alex', 'Jamie', 'Noah', 'Emma', 'Liam', 'Zoe', 'Ethan', 'Mia', 'Lucas', 'Chloe', 'Mateo', 'Isla', 'Sam', 'Nora', 'Leo', 'Ruby', 'Kai', 'Elena', 'Omar', 'Grace', 'Hugo', 'Ivy', 'Felix', 'Julia'];
+  var LAST = ['Martin', 'Patel', 'Novak', 'Rossi', 'Berg', 'Tanaka', 'Moreau', 'Silva', 'Quinn', 'Hale', 'Costa', 'Lind', 'Ward', 'Sato', 'Brandt', 'Reyes', 'Kowal', 'Dunn', 'Ito', 'Vance'];
+  var DOMAINS = ['brightpath.io', 'oakline.co', 'helixhq.com', 'tidewell.io', 'cobaltworks.co', 'pinegrove.com', 'loomly.io', 'redfern.co', 'stackyard.io', 'quillhouse.com'];
+  function crowdOf(n, seed, sources) {
+    var x = (num(seed, 7) * 9301 + 49297) % 233280 || 1;
+    var rnd = function () { x = (x * 9301 + 49297) % 233280; return x / 233280; };
+    var out = [];
+    for (var i = 0; i < n; i++) {
+      var f = FIRST[Math.floor(rnd() * FIRST.length)], l = LAST[Math.floor(rnd() * LAST.length)];
+      out.push({ name: f + ' ' + l, email: f.toLowerCase() + '@' + DOMAINS[Math.floor(rnd() * DOMAINS.length)],
+        score: Math.floor(rnd() * 60), source: sources[Math.floor(rnd() * sources.length)] });
+    }
+    return out;
+  }
   function peopleList(data, opts) {
+    var unscored = data.unscored === true;
+    var sources = Array.isArray(data.sources) && data.sources.length ? data.sources : SOURCES;
     var wrap = div('lsx-list');
     wrap.setAttribute('data-anchor', 'list');
-    wrap.innerHTML = '<div class="lsx-list-head"><span>Person</span><span class="lsx-sort">Score' + svg(I.down) + '</span></div><div class="lsx-rows"></div>';
+    var hasTotal = data.total != null;
+    wrap.innerHTML = '<div class="lsx-list-head"><span>' + (hasTotal ? '<span class="lsx-total"></span> people' : 'Person') + '</span>' +
+      (unscored ? '<span class="lsx-sort">Source</span>' : '<span class="lsx-sort">Score' + svg(I.down) + '</span>') + '</div><div class="lsx-rows"><div class="lsx-track"></div></div>';
+    var totalEl = wrap.querySelector('.lsx-total');
+    if (totalEl) totalEl.textContent = fmt(num(data.total, 0));
     var rowsWrap = wrap.querySelector('.lsx-rows');
-    var defs = Array.isArray(data.people) && data.people.length ? data.people : PEOPLE;
+    var track = wrap.querySelector('.lsx-track');
+    var given = Array.isArray(data.people) && data.people.length ? data.people : PEOPLE;
+    var crowd = Math.max(0, Math.min(400, Math.round(num(data.crowd, 0))));
+    var defs = crowd ? crowdOf(crowd, data.seed, sources).concat(given) : given;
     var max = Math.max(1, num(data.rows, opts.rows || 12));
-    var shown = defs.slice(0, max);
-    rowsWrap.style.height = 'calc(' + shown.length + ' * 62 * var(--u))';
+    // Without a crowd the list shows its first `rows`; with one every row is
+    // built and `rows` is the window the list scrolls through.
+    var shown = crowd ? defs : defs.slice(0, max);
+    var win = Math.min(max, shown.length);
+    rowsWrap.style.height = 'calc(' + win + ' * 62 * var(--u))';
+    track.style.height = 'calc(' + shown.length + ' * 62 * var(--u))';
     var rows = shown.map(function (p, i) {
       var r = div('lsx-row');
       r.setAttribute('data-anchor', 'row-' + i);
@@ -493,21 +529,24 @@ var LeadScore = (function () {
       var color = p.color || AV[i % AV.length];
       r.innerHTML = '<span class="lsx-av" style="background:' + color + '">' + esc(p.initials || initials(p.name)) + '</span>' +
         '<div class="lsx-who"><div class="lsx-name">' + esc(p.name) + '</div><div class="lsx-email">' + esc(p.email || '') + '</div></div>' +
-        '<span class="lsx-row-score"></span>';
-      rowsWrap.appendChild(r);
+        (unscored ? '<span class="lsx-src"></span>' : '<span class="lsx-row-score"></span>');
+      track.appendChild(r);
       var v = num(p.score, 0);
       var o = { el: r, scoreEl: r.querySelector('.lsx-row-score'), name: norm(p.name), def: p, value: v, now: v, color: color, index: i };
-      o.scoreEl.textContent = String(v);
+      if (unscored) r.querySelector('.lsx-src').textContent = p.source || sources[i % sources.length];
+      else o.scoreEl.textContent = String(v);
       return o;
     });
-    // Rank order: the highest score first, ties keep the given order.
+    // Rank order: the highest score first, ties keep the given order. An
+    // unscored list keeps the order it was given.
     var ranks = function () {
-      var order = rows.slice().sort(function (a, b) { return b.now - a.now || a.index - b.index; });
+      var order = unscored ? rows.slice() : rows.slice().sort(function (a, b) { return b.now - a.now || a.index - b.index; });
       var m = {}; order.forEach(function (o, k) { m[o.index] = k; }); return m;
     };
     var rank = ranks();
     rows.forEach(function (o) { gsap.set(o.el, { yPercent: rank[o.index] * 100 }); });
     var selected = null;
+    var top = 0;
     var L = {
       el: wrap, rows: rows,
       find: function (t) { var n = norm(t); return rows.filter(function (o) { return o.name === n; })[0] || null; },
@@ -525,6 +564,7 @@ var LeadScore = (function () {
       },
       // A row's score rolls to `to`; rows it passes slide into their new places.
       count: function (tl, o, to, at, dur) {
+        if (!o.scoreEl) return;
         countTo(tl, o.scoreEl, o.now, to, at, dur);
         o.now = to;
         var next = ranks();
@@ -534,12 +574,35 @@ var LeadScore = (function () {
         });
         rank = next;
       },
+      // The list scrolls so row `to` (a name, an index or 'end') sits at the top
+      // of the window; it never scrolls past the last row.
+      scroll: function (tl, to, at, dur, ease) {
+        var k = to === 'end' ? rows.length - win : (typeof to === 'number' ? to : (L.find(to) ? rank[L.find(to).index] : 0));
+        k = Math.max(0, Math.min(rows.length - win, Math.round(k)));
+        tl.fromTo(track, { yPercent: -top / rows.length * 100 }, { yPercent: -k / rows.length * 100, duration: dur, ease: ease || 'power2.inOut', immediateRender: false }, at);
+        top = k;
+      },
+      total: function (tl, to, at, dur) { if (totalEl) countTo(tl, totalEl, num(data.total, 0), to, at, dur, fmt); },
+      // mark: these rows light up (the brand edge and a warm wash); dim: every
+      // row not marked by then fades back.
+      mark: function (tl, list, at, color) {
+        list.forEach(function (o) {
+          o.marked = true;
+          if (color) o.el.style.setProperty('--lsx-mark', color);
+          flipAt(tl, at, function (on) { o.el.classList.toggle('is-mark', on); });
+        });
+      },
+      dim: function (tl, at, dur) {
+        var rest = rows.filter(function (o) { return !o.marked; }).map(function (o) { return o.el; });
+        if (rest.length) tl.to(rest, { opacity: 0.28, filter: 'grayscale(1)', duration: dur, ease: 'power1.out' }, at);
+      },
       enter: function (tl, P, u, skip) {
         rows.forEach(function (o, i) {
+          if (i >= win + 2) return;
           var at = 0.3 + i * 0.06;
           gsap.set(o.el, { autoAlpha: 0, x: -10 * u });
           tl.to(o.el, { autoAlpha: 1, x: 0, duration: 0.35, ease: 'power3.out' }, P(at));
-          if (o !== skip) countTo(tl, o.scoreEl, 0, o.value, P(at + 0.05), 0.8);
+          if (o !== skip && o.scoreEl) countTo(tl, o.scoreEl, 0, o.value, P(at + 0.05), 0.8);
         });
       }
     };
@@ -1186,7 +1249,14 @@ var LeadScore = (function () {
     }
     script(tl, el, f.root, data, ctx, {
       count: function (a, at, tgt) { var p = L.find(tgt); if (p) L.count(tl, p, num(a.to, 0), at, num(a.duration, 1)); return true; },
-      select: function (a, at, tgt) { var p = L.find(tgt); if (p) L.selectAt(tl, p, at); return true; }
+      select: function (a, at, tgt) { var p = L.find(tgt); if (p) L.selectAt(tl, p, at); return true; },
+      scroll: function (a, at) { L.scroll(tl, a.to != null ? a.to : 'end', at, num(a.duration, 1.5), a.ease); return true; },
+      total: function (a, at) { L.total(tl, num(a.to, 0), at, num(a.duration, 1.2)); return true; },
+      mark: function (a, at, tgt) {
+        var names = Array.isArray(a.targets) ? a.targets : [tgt];
+        L.mark(tl, names.map(L.find).filter(Boolean), at, a.color); return true;
+      },
+      dim: function (a, at) { L.dim(tl, at, num(a.duration, 0.5)); return true; }
     }, function (t) { var p = L.find(t); if (p) return p.el; if (h) { var x = h.find(t); if (x) return x.el; } return null; },
     { header: '.lsx-top', tabs: '.lsx-tabs', list: '.lsx-list', search: '.lsx-search' });
     return tl;

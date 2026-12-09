@@ -64,7 +64,7 @@ const state = (page: import("playwright").Page, t: number) =>
     return {
       score: openPane ? openPane.querySelector(".lsx-d-score-val")!.textContent : null,
       openName: openPane ? openPane.querySelector(".lsx-d-name-text")!.textContent : null,
-      rowScores: rows.map((e) => e.querySelector(".lsx-row-score")!.textContent),
+      rowScores: rows.map((e) => e.querySelector(".lsx-row-score")?.textContent).filter((v) => v != null),
       order,
       sel: q(".lsx-row.is-sel").map((r) => r.querySelector(".lsx-name")!.textContent),
       on: openPane ? [...openPane.querySelectorAll(".lsx-br")].map((e) => e.classList.contains("is-on")) : [],
@@ -210,6 +210,40 @@ describe("the lead-score pieces", () => {
       expect(b.order[0]).toBe("Owen Park");
       expect(b.sel).toEqual([]);
       expect((await state(page, 3.5)).sel).toEqual(["Owen Park"]);
+    });
+  }, 60000);
+
+  it("lead-score-people unscored: a crowd scrolls by source, the total rolls, marked rows light and the rest dim", async () => {
+    const keep = ["Hannah Brooks", "Lena Fischer"];
+    await withPage(await assemble("lead-score-people", { unscored: true, crowd: 60, rows: 8, total: 0, entrance: "none", script: [
+      { action: "total", to: 640, at: 0.5, duration: 1 },
+      { action: "scroll", to: "end", at: 1, duration: 2 },
+      { action: "mark", targets: keep, at: 4 },
+      { action: "dim", at: 5, duration: 0.4 },
+    ] }), false, async (page) => {
+      const a = await state(page, 0.2);
+      expect(a.rows).toBe(72);
+      expect(a.rowScores).toEqual([]);
+      expect(a.text).toContain("0 people");
+      expect(a.text).toContain("Source");
+      const vis = () => page.evaluate(() => {
+        const box = document.querySelector(".lsx-rows")!.getBoundingClientRect();
+        return [...document.querySelectorAll(".lsx-row")].filter((r) => { const b = r.getBoundingClientRect(); return b.top >= box.top - 1 && b.bottom <= box.bottom + 1; })
+          .map((r) => r.querySelector(".lsx-name")!.textContent);
+      });
+      expect(await vis()).not.toContain("Sarah Chen");
+      const b = await state(page, 3.5);
+      expect(b.text).toContain("640 people");
+      const shown = await vis();
+      expect(shown).toHaveLength(8);
+      expect(shown[shown.length - 1]).toBe("Ravi Shah");
+      expect(shown).toContain("Lena Fischer");
+      await state(page, 6);
+      const lit = await page.evaluate(() => [...document.querySelectorAll(".lsx-row")].map((r) => ({
+        n: r.querySelector(".lsx-name")!.textContent, mark: r.classList.contains("is-mark"), o: Number(getComputedStyle(r).opacity) })));
+      expect(lit.filter((r) => r.mark).map((r) => r.n)).toEqual(keep);
+      expect(lit.find((r) => r.n === "Owen Park")!.o).toBeLessThan(0.5);
+      expect(lit.find((r) => r.n === "Hannah Brooks")!.o).toBe(1);
     });
   }, 60000);
 
