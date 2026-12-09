@@ -68,6 +68,10 @@ export function pinnedToFrame(
   personInRig: boolean,
 ): boolean {
   if (isFixedToFrame(comp.type) || isSplitWrapper(comp)) return true;
+  // The math-symbol field is the frame's ornament: a push on the words holds
+  // the corner clusters still (Marc, Dec 9: "keep the symbols steady in the
+  // corner and only be zooming in to the words"). fixed: false rides along.
+  if (comp.type === "symbol-field" && (comp.data as { fixed?: unknown } | undefined)?.fixed !== false) return true;
   if (!personInRig || isSpeakerLayer(comp as any) || WORLD_GROUNDS.has(comp.type)) return false;
   const moves = (scene.camera_moves || []).filter((m) => !m.target);
   if (!moves.length) return false;
