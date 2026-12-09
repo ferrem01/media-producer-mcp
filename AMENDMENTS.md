@@ -6,6 +6,27 @@ session can pick up mid-thread.
 
 ---
 
+## 2026-12-09 — The People list before scoring: a crowd that scrolls, by source
+
+For the lead-scoring launch film's "hundreds of leads" beat Marc chose the
+real People tab, unsorted, over a wall of cards. `lead-score-people` gains:
+
+- `unscored: true` -- the list keeps the order given and shows a SOURCE pill
+  (Newsletter / Webinar / Free trial / Site visit, or each person's `source`)
+  where the score would be.
+- `crowd: N` -- N made-up people (seeded) ahead of the given ones, so the list
+  is long enough to scroll; `rows` becomes the window.
+- `total` -- "N people" in the list head; the `total` verb rolls it.
+- Verbs `scroll {to: name | index | 'end'}`, `mark {targets, color?}` (the
+  rows light: a coloured edge, a warm wash, the pill filled) and `dim` (every
+  unmarked row fades to grey).
+
+Rows sit in a track inside the window; scroll moves the track by yPercent of
+its own height, so it stays right when the frame refits. Without a crowd the
+list builds as before.
+
+---
+
 ## 2026-12-08 — Lead scoring's Distribution tab: tiers, the score chart, the people in a tier
 
 Lead scoring gained a third tab on staging, Distribution: tier cards (Hot /
