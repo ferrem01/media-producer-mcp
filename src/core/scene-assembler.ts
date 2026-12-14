@@ -51,7 +51,10 @@ const FIXED_TO_FRAME = new Set(["reel-caption-lane", "stack-list",
   // A name lower third is broadcast chrome too: inside the rig the 1.2x
   // punch-in on "AEO" grew Marc's nametag into the caption band (seen live,
   // Five Tools proj_85782f74, scene 2 at 4.3 s).
-  "lower-third"]);
+  "lower-third",
+  // The creator app's text box is the frame's caption: a push into the screen
+  // behind it must not crop or grow the words.
+  "tiktok-text"]);
 export function isFixedToFrame(type: string): boolean { return FIXED_TO_FRAME.has(type); }
 /** A PUNCH-IN ON THE PERSON MOVES THE PERSON, NEVER THE GRAPHICS. Over a
  *  person, a whole-scene camera move is an editor punching in on the take;
