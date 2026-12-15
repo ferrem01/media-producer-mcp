@@ -6,6 +6,27 @@ session can pick up mid-thread.
 
 ---
 
+## 2026-12-15 — Export: the finished render, resized for where it ships
+
+X refused the lead-scoring launch film: it takes nothing wider than 1280 px
+or taller than 1024 px, and our renders are 1920x1080. The shape was fine,
+only the pixel count was not, so the fix was a resize of the finished MP4,
+not a render. Marc: make that a feature.
+
+`render(project_id, export: 'x' | '1280x720')`, and a "For X" button beside
+Download MP4 in Studio (POST /api/render-export), resize output.mp4 into
+output.<target>.mp4 in seconds (18 s for the 94 s film). The master is never
+touched. `core/render-export.ts` refuses, with the reason, the three things a
+resize cannot do: another shape (a re-layout: copy the project with the new
+frame), a larger size (render bigger; scaling up blurs) and a stale render
+(the film was edited after the MP4: render first). A platform preset also
+checks what a resize cannot fix (length) and the file-size cap after encode.
+Only X is a preset, because only its limits were hit and checked; add a
+platform with its limits from its own spec. The stale rule (`renderIsStale`)
+is now one function used by render-status, get/list and export.
+
+---
+
 ## 2026-12-14 — tiktok-text: the creator app's text box (UGC ads)
 
 Marc asked for the Claude + Quotient Reels ad to look like UGC. The library
