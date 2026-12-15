@@ -533,7 +533,6 @@ JOBS AND DELIVERY
 - generate and render are async: they return a job_id; poll job{action:'status'} (or wait). Relay progress.
 - A completed render job carries download_url (direct MP4) and preview_url (Studio). GIVE THE HUMAN THOSE LINKS; never SSH or server filesystem access.
 - Later, get(project_id) / list return rendered, download_url and render_stale (the MP4 predates the latest edits; offer a re-render).
-- A platform caps the picture (X: 1280x1024)? render(project_id, export:'x') resizes the finished MP4 in seconds -- no new render. Same shape only; a new shape is a copy with the new frame.
 
 If a scene looks wrong, get{target:'layout'} measures real geometry (boxes, crop math, warnings) -- diagnose before writing a revise.`;
 
