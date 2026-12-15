@@ -48,7 +48,8 @@ import {
   saveBrandKit,
 } from "./persistence/brand-kit.js";
 import { renderProject as renderProjectCore } from "./core/render.js";
-import { queueRender, getJobStatus, listJobs } from "./core/render-queue.js";
+import { queueRender, getJobStatus, listJobs, activeRender } from "./core/render-queue.js";
+import { exportRender, parseExportTarget, renderIsStale } from "./core/render-export.js";
 import { queueJob, getJob, listAllJobs } from "./core/job-queue.js";
 import { ensureSpeakerNeeds, openTakeNeeds, waitForTake, personCarries, ensureClipNeed } from "./core/take-needs.js";
 import { pinFilmAxes } from "./core/film-axes.js";
@@ -410,7 +411,7 @@ export async function renderStatusFields(project: {
     const outPath = path.join(projectOutputDir(project.tenant_id, project.project_id), "output.mp4");
     const st = await fs.stat(outPath).catch(() => null);
     if (!st) return { rendered: false };
-    const stale = !!(project.updated_at && new Date(project.updated_at).getTime() > st.mtime.getTime() + 2000);
+    const stale = renderIsStale(project.updated_at, st.mtime);
     return {
       rendered: true,
       download_url: outputUrl(project.tenant_id, project.project_id, "output.mp4"),
@@ -532,6 +533,7 @@ JOBS AND DELIVERY
 - generate and render are async: they return a job_id; poll job{action:'status'} (or wait). Relay progress.
 - A completed render job carries download_url (direct MP4) and preview_url (Studio). GIVE THE HUMAN THOSE LINKS; never SSH or server filesystem access.
 - Later, get(project_id) / list return rendered, download_url and render_stale (the MP4 predates the latest edits; offer a re-render).
+- A platform caps the picture (X: 1280x1024)? render(project_id, export:'x') resizes the finished MP4 in seconds -- no new render. Same shape only; a new shape is a copy with the new frame.
 
 If a scene looks wrong, get{target:'layout'} measures real geometry (boxes, crop math, warnings) -- diagnose before writing a revise.`;
 
@@ -2756,6 +2758,7 @@ export function createMcpServer(): McpServer {
       quality: z.enum(["preview", "production"]).optional().describe("Render quality (default: production)"),
       format: z.enum(["video", "image", "slideshow", "gif", "social", "email-header", "thumbnail"]).optional().describe("Override output format (default: project format)"),
       audio_only: z.boolean().optional().describe("Skip scene rendering; only (re-)apply audio mix + overlays to the existing rendered video. Requires a prior full render."),
+      export: z.string().optional().describe("Resize the film's FINISHED render for where it ships, in seconds and without rendering: a platform ('x': fits X's 1280x1024 cap, checks its length and file limits) or an exact size of the same shape ('1280x720'). Writes output.<target>.mp4 beside the master and returns its download_url. Refuses another shape (needs a re-layout), a larger size (render bigger) and a stale render (render first)."),
 
       token: z.string().optional().describe("Auth token (required when AUTH_TOKENS is configured)"),
     },
@@ -2833,6 +2836,31 @@ export function createMcpServer(): McpServer {
         } catch (e: any) {
           return err(`Scene render failed: ${e.message}`);
         }
+      }
+
+      // Export: resize the finished render, no new render.
+      if (params.export) {
+        const target = parseExportTarget(params.export);
+        if ("error" in target) return err(target.error);
+        const res = await exportRender({
+          outputDir: projectOutputDir(params.tenant_id!, params.project_id),
+          projectUpdatedAt: project.updated_at,
+          rendering: !!activeRender(params.tenant_id!, params.project_id),
+          target,
+        });
+        if (!res.ok) return err(res.reason);
+        return ok({
+          status: "exported",
+          target: res.target,
+          width: res.width,
+          height: res.height,
+          duration_seconds: Number(res.duration.toFixed(2)),
+          size_bytes: res.size_bytes,
+          download_url: outputUrl(params.tenant_id!, params.project_id, res.filename),
+          message: res.already_fits
+            ? "The render already fits " + res.target + "; the export is the master as it is."
+            : "Resized from the finished render -- same film, " + res.width + "x" + res.height + ". The master output.mp4 is unchanged.",
+        });
       }
 
       // Full project render -- queue it and return immediately

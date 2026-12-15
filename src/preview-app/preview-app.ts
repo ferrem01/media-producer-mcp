@@ -1504,6 +1504,7 @@ ${QUOTIENT_CSS}
         <button class="btn btn-primary" id="render-btn" title="Render the film to MP4 (production quality)">&#8681; Render</button>
         <button class="btn btn-primary" id="render-menu-btn" title="Render options">&#9662;</button>
         <a class="btn btn-primary" id="download-btn" style="display:none;text-decoration:none;" download>&#8681; Download MP4</a>
+        <button class="btn btn-secondary" id="export-x-btn" style="display:none;" title="Download a copy sized for X (fits its 1280x1024 cap) -- resized from this render in seconds, no new render">&#8681; For X</button>
         <button class="btn btn-secondary" id="share-btn" style="display:none;" title="Get a link anyone can watch -- full quality, no download">&#128279; Share</button>
         <button class="btn btn-secondary" id="rerender-btn" style="display:none;" title="Render again with the latest edits">&#8635; Re-render</button>
       </span>
@@ -5015,6 +5016,7 @@ ${QUOTIENT_CSS}
       menu: document.getElementById('render-menu'),
       dl: document.getElementById('download-btn'),
       share: document.getElementById('share-btn'),
+      exportX: document.getElementById('export-x-btn'),
       rr: document.getElementById('rerender-btn')
     };
   }
@@ -5038,6 +5040,7 @@ ${QUOTIENT_CSS}
       r.dl.style.display = 'none';
       r.rr.style.display = 'none';
       if (r.share) r.share.style.display = 'none';
+      if (r.exportX) r.exportX.style.display = 'none';
       return;
     }
     var rs = render.status;
@@ -5056,6 +5059,7 @@ ${QUOTIENT_CSS}
         : 'Download the rendered film (' + fmtMB(rs.size_bytes) + ')';
       r.rr.style.display = '';
       if (r.share) r.share.style.display = '';
+      if (r.exportX) r.exportX.style.display = '';
     } else {
       r.btn.style.display = '';
       r.btn.className = 'btn btn-primary' + (render.lastFailed ? ' failed' : '');
@@ -5064,6 +5068,7 @@ ${QUOTIENT_CSS}
       r.dl.style.display = 'none';
       r.rr.style.display = 'none';
       if (r.share) r.share.style.display = 'none';
+      if (r.exportX) r.exportX.style.display = 'none';
     }
   }
   function fmtMB(bytes) {
@@ -5201,6 +5206,26 @@ ${QUOTIENT_CSS}
         sp.appendChild(spEl('div', 'sp-meta', 'Render of ' + when.toLocaleString() + (sh.duration ? ' · ' + Math.round(sh.duration) + 's' : '')));
       });
     }
+    // For X: the finished render resized to fit X's cap (core/render-export.ts).
+    // The server refuses a stale render or one mid-render with the reason.
+    if (r.exportX) r.exportX.addEventListener('click', function() {
+      var p = state.currentProject;
+      if (!p || r.exportX.disabled) return;
+      r.exportX.disabled = true;
+      var label = r.exportX.innerHTML;
+      r.exportX.textContent = '⏳ Sizing for X…';
+      api('POST', '/render-export/' + state.tenantId + '/' + p.project_id, { target: 'x' })
+        .then(function(resp) {
+          var a = document.createElement('a');
+          a.href = resp.output_url;
+          var fname = ((p.name || p.project_id) + '').replace(/[^A-Za-z0-9 _-]/g, '').replace(/ +/g, '-').replace(/^-+|-+$/g, '');
+          a.setAttribute('download', (fname || p.project_id) + '-x.mp4');
+          document.body.appendChild(a); a.click(); a.remove();
+          studioStatus('Sized for X: ' + resp.width + 'x' + resp.height + ', ' + fmtMB(resp.size_bytes) + '.', 'ok');
+        })
+        .catch(function(e) { studioStatus('Could not size it for X: ' + (e && e.message || e), 'err'); })
+        .then(function() { r.exportX.disabled = false; r.exportX.innerHTML = label; });
+    });
     if (r.share) r.share.addEventListener('click', function(ev) {
       ev.stopPropagation();
       if (sp.style.display === 'block') { sp.style.display = 'none'; return; }

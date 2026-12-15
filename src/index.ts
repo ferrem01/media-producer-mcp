@@ -74,6 +74,7 @@ import { getLibraryHtml } from "./preview-app/library-app.js";
 import { getBrandPageHtml } from "./preview-app/brand-page.js";
 import { ensureProjectPoster } from "./core/poster.js";
 import { queueRender, getJobStatus, listJobs, activeRender, sweepRenderWorkDirs } from "./core/render-queue.js";
+import { exportRender, parseExportTarget, renderIsStale } from "./core/render-export.js";
 import { getJob, listAllJobs, queueJob } from "./core/job-queue.js";
 import { deployLockPath, writeDeployLock, isDeploying, machineStats, sweepOrphans } from "./core/server-health.js";
 import { assembleSceneAuto, loadSharedUtilities, generateBrandCSS, generateFontLinks, type ComponentSource } from "./core/scene-assembler.js";
@@ -1382,7 +1383,7 @@ async function streamFile(req: http.IncomingMessage, res: http.ServerResponse, f
       // test/tenant-enforcement.test.ts, which fails on unregistered routes).
       const tenantSeg =
         urlPath.match(/^\/api\/revise\/undo\/([^/]+)/) ||
-        urlPath.match(/^\/api\/(?:projects|library|project-version|scene-thumbnail|scene-thumb|preview-scene|preview-composite|render|render-status|share|job|generate-scenes|actor-test|heygen-avatars|cast|locations|recast|generated-take|scene-performance|storyboard-revise|capture-component|brand-kit|brand-asset|upload-asset|recorder-events|recorder-generate|booth-narration|booth-script|booth-films|speaker-cut|speaker-restore|take-edit|speaker-background|take-look|take-status|blur-preview|reanalyze-asset|studio-log|analyze-asset|revise|regenerate|storyboard-scene|camera-moves|scene-sfx|sample-options|music-level|speaker-waveform|preview-speaker|speaker-transcript|speaker-level|voice-line|compress-waiting|timelapse|media-edits|generate-image|need-source|stock-search|music|music-options|sfx-options|arm-need|armed-need|take-qr|traces|take|take-poster|storyboard|provide-asset|team)\/([^/]+)/);
+        urlPath.match(/^\/api\/(?:projects|library|project-version|scene-thumbnail|scene-thumb|preview-scene|preview-composite|render|render-status|render-export|share|job|generate-scenes|actor-test|heygen-avatars|cast|locations|recast|generated-take|scene-performance|storyboard-revise|capture-component|brand-kit|brand-asset|upload-asset|recorder-events|recorder-generate|booth-narration|booth-script|booth-films|speaker-cut|speaker-restore|take-edit|speaker-background|take-look|take-status|blur-preview|reanalyze-asset|studio-log|analyze-asset|revise|regenerate|storyboard-scene|camera-moves|scene-sfx|sample-options|music-level|speaker-waveform|preview-speaker|speaker-transcript|speaker-level|voice-line|compress-waiting|timelapse|media-edits|generate-image|need-source|stock-search|music|music-options|sfx-options|arm-need|armed-need|take-qr|traces|take|take-poster|storyboard|provide-asset|team)\/([^/]+)/);
       if (tenantSeg && !requireTenant(req, res, decodeURIComponent(tenantSeg[1]))) return;
 
       // ── Auth: Get current user (requires auth) ──
@@ -3305,8 +3306,38 @@ Rules:
             size_bytes: st ? st.size : 0,
             project_updated_at: rsProj?.updated_at || null,
             // Edited since the file was written -> the download is stale.
-            stale: !!(st && rsProj?.updated_at && new Date(rsProj.updated_at).getTime() > st.mtime.getTime() + 2000),
+            stale: !!(st && renderIsStale(rsProj?.updated_at, st.mtime)),
             output_url: st ? `/output/${encodeURIComponent(rsTenant)}/projects/${encodeURIComponent(rsProject)}/output.mp4` : null,
+          });
+        } catch (e: any) {
+          jsonResponse(res, 500, { error: e?.message || String(e) });
+        }
+        return;
+      }
+
+      // ── API: Export the finished render for a platform (Studio's "for X") ──
+      // POST /api/render-export/{tenant}/{project}  {target: "x" | "1280x720"}
+      // Resizes output.mp4 in seconds -- no render (core/render-export.ts).
+      const rxMatch = urlPath.match(/^\/api\/render-export\/([^/]+)\/([^/]+)$/);
+      if (rxMatch && method === "POST") {
+        const [, rxTenant, rxProject] = rxMatch.map(decodeURIComponent);
+        try {
+          const rxBody = await parseBody(req).catch(() => ({} as any));
+          const target = parseExportTarget(String(rxBody?.target || ""));
+          if ("error" in target) { jsonResponse(res, 400, { error: target.error }); return; }
+          const rxProj = await loadProject(rxTenant, rxProject);
+          if (!rxProj) { jsonResponse(res, 404, { error: "Project not found" }); return; }
+          const out = await exportRender({
+            outputDir: path.join(config.dataDir, rxTenant, "projects", rxProject, "output"),
+            projectUpdatedAt: rxProj.updated_at,
+            rendering: !!activeRender(rxTenant, rxProject),
+            target,
+          });
+          if (!out.ok) { jsonResponse(res, 409, { error: out.reason, code: out.code }); return; }
+          jsonResponse(res, 200, {
+            target: out.target, width: out.width, height: out.height,
+            size_bytes: out.size_bytes, already_fits: out.already_fits,
+            output_url: `/output/${encodeURIComponent(rxTenant)}/projects/${encodeURIComponent(rxProject)}/${out.filename}`,
           });
         } catch (e: any) {
           jsonResponse(res, 500, { error: e?.message || String(e) });
