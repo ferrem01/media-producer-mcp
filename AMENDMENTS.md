@@ -6,6 +6,22 @@ session can pick up mid-thread.
 
 ---
 
+## 2026-12-14 — tiktok-text: the creator app's text box (UGC ads)
+
+Marc asked for the Claude + Quotient Reels ad to look like UGC. The library
+had editorial and kinetic type but not the cue that makes a vertical ad read
+as made on a phone: the TikTok "classic" text box, each line in its own
+rounded box with heavy sans type. New `tiktok-text` (captions): styles classic
+(white box, black type), dark, color and outline; lines pop on their cue and
+hold to the cut; *stars* colour a word; the type sizes itself to the box,
+measured by scrollWidth (a flex item reports the box's width, not the text's)
+and re-measured on each pop and when web fonts land.
+
+It is the frame's caption, so it joins FIXED_TO_FRAME in scene-assembler: a
+camera push into the screen behind it never crops or grows the words.
+
+---
+
 ## 2026-12-09 — The math-symbol field holds still while the camera pushes in
 
 `symbol-field` is the frame's ornament, so it is now pinned to the frame like

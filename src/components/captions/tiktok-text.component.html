@@ -1,0 +1,99 @@
+<template>
+  <div class="tkt">
+    <div class="tkt-stack"></div>
+  </div>
+</template>
+
+<style scoped>
+  /* tiktok-text: the creator app's own text box -- the thing that makes a
+     vertical ad read as UGC rather than a brand film. Each line sits in its
+     own rounded box (TikTok "classic": white box, black bold type), the boxes
+     touch so a two-line caption reads as one stepped label. */
+  .tkt { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+  .tkt.is-left { justify-content: flex-start; }
+  .tkt.is-top { align-items: flex-start; }
+  .tkt-stack { display: flex; flex-direction: column; align-items: center; }
+  .tkt.is-left .tkt-stack { align-items: flex-start; }
+  .tkt-line { display: inline-block; flex: none; white-space: nowrap; line-height: 1.12; padding: 0.14em 0.42em 0.18em;
+    border-radius: 0.26em; font-weight: 800; letter-spacing: -0.01em; margin-top: -0.06em; position: relative; }
+  .tkt-line:first-child { margin-top: 0; }
+  .tkt.is-outline .tkt-line { background: transparent !important; padding: 0.04em 0.1em;
+    -webkit-text-stroke: 0.09em #000; paint-order: stroke fill; text-shadow: 0 0.04em 0.12em rgba(0,0,0,0.35); }
+  .tkt-acc { color: var(--tkt-acc); }
+</style>
+
+<script>
+  function createTimeline(el, data, ctx) {
+    var tl = gsap.timeline();
+    var root = el.querySelector('.tkt');
+    var stack = el.querySelector('.tkt-stack');
+    var style = data.style || 'classic';
+    var STYLES = {
+      classic: { box: '#ffffff', ink: '#000000' },
+      dark: { box: 'rgba(0,0,0,0.82)', ink: '#ffffff' },
+      color: { box: data.box_color || 'var(--mp-color-primary, #e2784e)', ink: '#ffffff' },
+      outline: { box: 'transparent', ink: '#ffffff' }
+    };
+    var S = STYLES[style] || STYLES.classic;
+    var box = data.box_color || S.box;
+    var ink = data.text_color || S.ink;
+    if (style === 'outline') root.classList.add('is-outline');
+    if (data.align === 'left') root.classList.add('is-left');
+    if (data.valign === 'top') root.classList.add('is-top');
+    root.style.setProperty('--tkt-acc', data.accent || 'var(--mp-color-primary, #e2784e)');
+    stack.style.fontFamily = data.font || "'TikTok Sans', Inter, 'Helvetica Neue', Arial, sans-serif";
+
+    // lines: [{text, at?}] or one string with \n breaks. *stars* = accent.
+    var raw = Array.isArray(data.lines) ? data.lines : String(data.text || '').split('\n').map(function (t) { return { text: t }; });
+    var AT = Number(data.at); if (!isFinite(AT)) AT = 0.15;
+    var STAG = Number(data.stagger); if (!isFinite(STAG)) STAG = 0.12;
+    var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
+    var lines = raw.filter(function (l) { return l && String(l.text || '').trim(); }).map(function (l, i) {
+      var d = document.createElement('div');
+      d.className = 'tkt-line';
+      d.style.background = box; d.style.color = ink;
+      if (data.font_weight) d.style.fontWeight = String(data.font_weight);
+      d.innerHTML = esc(l.text).replace(/\*([^*]+)\*/g, '<span class="tkt-acc">$1</span>');
+      stack.appendChild(d);
+      var at = Number(l.at); if (!isFinite(at)) at = AT + i * STAG;
+      return { el: d, at: at };
+    });
+
+    // Size: the font fills the box -- the widest line at most 94% of the box
+    // width, the stack at most 96% of its height. Re-fit once fonts land.
+    // The element can be built before it is laid out (no width yet): measure
+    // again on the next frames and when the fonts land, until it has a box.
+    var tries = 0;
+    function fit() {
+      var W = el.clientWidth, H = el.clientHeight;
+      if (!W || !H) { if (tries++ < 30) requestAnimationFrame(fit); return; }
+      var size = Number(data.font_size) || Math.min(W * 0.085, H / Math.max(1, lines.length) / 1.35);
+      stack.style.fontSize = size + 'px';
+      var widest = 0;
+      lines.forEach(function (l) { widest = Math.max(widest, l.el.scrollWidth, l.el.offsetWidth); });
+      var k = Math.min(1, (W * 0.94) / Math.max(1, widest), (H * 0.96) / Math.max(1, stack.offsetHeight));
+      if (k < 1) stack.style.fontSize = (size * k) + 'px';
+    }
+    fit();
+    requestAnimationFrame(fit);
+    // A web font that lands late widens the line after the first measure.
+    if (document.fonts) {
+      if (document.fonts.ready) document.fonts.ready.then(fit);
+      if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', fit);
+    }
+
+    // Entrance: each box pops on its cue (the app's own snap), or cuts in.
+    var pop = data.entrance !== 'cut';
+    lines.forEach(function (l) {
+      gsap.set(l.el, { autoAlpha: 0 });
+      // Each pop re-measures first (cheap, idempotent): the fit is right by
+      // the time the words show, whatever loaded since the build.
+      if (pop) tl.fromTo(l.el, { autoAlpha: 0, scale: 0.82 }, { autoAlpha: 1, scale: 1, duration: 0.22, ease: 'back.out(2.2)', immediateRender: false, onStart: fit }, l.at);
+      else tl.fromTo(l.el, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.02, ease: 'none', immediateRender: false }, l.at);
+    });
+    // Held to the cut by default (a hard-cut ad); exit_at takes it off.
+    var ex = Number(data.exit_at);
+    if (isFinite(ex) && ex < ctx.duration) lines.forEach(function (l) { tl.to(l.el, { autoAlpha: 0, duration: 0.02, ease: 'none' }, ex); });
+    return tl;
+  }
+</script>

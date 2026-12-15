@@ -1,0 +1,24 @@
+{
+  "type": "tiktok-text",
+  "label": "TikTok text (the creator app's text box)",
+  "category": "captions",
+  "description": "The text box creators put on their own videos, the cue that makes a vertical ad read as UGC rather than a brand film. Each line sits in its own rounded box with heavy sans type, the boxes touching so two lines read as one stepped label. Styles: classic (white box, black type, the default), dark (black box, white type), color (brand-colour box, white type) and outline (white type with a black stroke, no box). Lines pop in on their cue (or cut in) and hold to the cut; *stars* colour a word. The type sizes itself to fill the placed box. Use for hooks, POV lines and the on-screen words of a no-voiceover Reels or TikTok ad.",
+  "data": {
+    "lines": { "type": "array", "label": "Lines, each its own box: [{text, at?}] -- *stars* colour a word; at = scene seconds it pops (default at + n x stagger)", "optional": true },
+    "text": { "type": "string", "label": "Shorthand for lines: one string, \\n between lines", "optional": true },
+    "style": { "type": "string", "label": "classic (white box, black type) | dark | color | outline", "optional": true, "enum": ["classic", "dark", "color", "outline"], "default": "classic" },
+    "box_color": { "type": "string", "label": "Box colour override (style color: default the brand primary)", "optional": true },
+    "text_color": { "type": "string", "label": "Type colour override", "optional": true },
+    "accent": { "type": "string", "label": "Colour of the *starred* words (default the brand primary)", "optional": true },
+    "font": { "type": "string", "label": "Font family (default TikTok Sans, then Inter)", "optional": true },
+    "font_weight": { "type": "number", "label": "Weight (default 800)", "optional": true },
+    "font_size": { "type": "number", "label": "Fixed size in px (default: fills the box)", "optional": true },
+    "align": { "type": "string", "label": "center (default) | left", "optional": true, "enum": ["center", "left"] },
+    "valign": { "type": "string", "label": "center (default) | top -- where the stack sits in its box", "optional": true, "enum": ["center", "top"] },
+    "at": { "type": "number", "label": "When the first line pops (scene seconds, default 0.15)", "optional": true },
+    "stagger": { "type": "number", "label": "Seconds between lines without their own at (default 0.12)", "optional": true },
+    "entrance": { "type": "string", "label": "pop (default: a quick scale snap) | cut", "optional": true, "enum": ["pop", "cut"] },
+    "exit_at": { "type": "number", "label": "Scene seconds the lines leave (default: held to the cut)", "optional": true }
+  },
+  "example": { "lines": [{ "text": "POV: your agent" }, { "text": "runs your *nurture*" }], "style": "classic" }
+}

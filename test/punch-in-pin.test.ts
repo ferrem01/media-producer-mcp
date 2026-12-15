@@ -32,6 +32,10 @@ describe("pinnedToFrame", () => {
     expect(pinnedToFrame({ id: "cap", type: "reel-caption-lane" }, {}, false)).toBe(true);
   });
 
+  it("pins the creator-app text box to the frame: a push behind it never crops the words", () => {
+    expect(pinnedToFrame({ id: "cap", type: "tiktok-text", data: {} }, punchIn, false)).toBe(true);
+  });
+
   it("holds the math-symbol field still while a push frames the words; fixed: false rides along", () => {
     expect(pinnedToFrame({ id: "sym", type: "symbol-field", data: {} }, punchIn, false)).toBe(true);
     expect(pinnedToFrame({ id: "sym", type: "symbol-field", data: { fixed: false } }, punchIn, false)).toBe(false);
