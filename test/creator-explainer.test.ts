@@ -84,6 +84,50 @@ describe("float-card", () => {
   });
 });
 
+describe("float-card partner equation", () => {
+  it("leads with the logos, joined by the mark, then the headline", async () => {
+    const comp = { id: "card", type: "float-card", position: { x: "7%", y: "12%", width: "86%", height: "23%" },
+      data: { cards: [{ at: 0.1, logos: [{ src: "/a.png", label: "Claude" }, { src: "/b.png", label: "Quotient" }], join: "+", logos_first: true, headline: "= *goated* marketing" }] } };
+    await withScene([comp], [{ type: "float-card", source: await src("props/float-card.component.html") }], async (at) => {
+      const order = await at(1.0, `
+        const card = document.querySelector('.flc-card');
+        return { kids: [...card.children].map((k) => k.className), join: [...card.querySelectorAll('.flc-join')].map((j) => j.textContent),
+          logosAbove: card.querySelector('.flc-logos').getBoundingClientRect().bottom <= card.querySelector('.flc-head').getBoundingClientRect().top + 1 };`);
+      expect(order.kids).toEqual(["flc-logos", "flc-head"]);
+      expect(order.join).toEqual(["+"]);
+      expect(order.logosAbove).toBe(true);
+    });
+  }, 60000);
+});
+
+describe("filmed-laptop", () => {
+  it("frames the screen box: the bezel hugs it, the keyboard sits below it, and the frame takes the screen's pose", async () => {
+    const box = { x: "-10%", y: "22%", width: "120%", height: "50%" };
+    const pose = { rotate_x: 14, rotate_y: -16 };
+    const comps = [
+      { id: "screen", type: "filmed-laptop-probe", position: box, pose, z_index: 3, data: {} },
+      { id: "laptop", type: "filmed-laptop", position: box, pose, z_index: 4, data: {} },
+    ];
+    const probe = '<template><div style="position:absolute;inset:0;background:#fff"></div></template><script>function createTimeline(){return gsap.timeline();}</script>';
+    await withScene(comps, [
+      { type: "filmed-laptop", source: await src("effects/filmed-laptop.component.html") },
+      { type: "filmed-laptop-probe", source: probe },
+    ], async (at) => {
+      const r = await at(1.0, `
+        const s = document.querySelector('[data-cid="screen"]'), l = document.querySelector('[data-cid="laptop"]');
+        // Layout offsets, not projected rects: under the 3D pose a wider deck's
+        // projected box overlaps the bezel's even though it sits below it.
+        const base = l.querySelector('.fl-base'), bez = l.querySelector('.fl-bezel');
+        return { sameTransform: getComputedStyle(s).transform === getComputedStyle(l).transform && getComputedStyle(l).transform !== 'none',
+          baseBelow: base.offsetTop >= bez.offsetTop + bez.offsetHeight,
+          bezelShadow: getComputedStyle(bez).boxShadow.includes('0px 0px 0px') };`);
+      expect(r.sameTransform).toBe(true);
+      expect(r.baseBelow).toBe(true);
+      expect(r.bezelShadow).toBe(true);
+    });
+  }, 60000);
+});
+
 describe("word-captions", () => {
   it("shows three-word chunks on the real word times, the spoken word lit, a sentence never straddled", async () => {
     const words = [

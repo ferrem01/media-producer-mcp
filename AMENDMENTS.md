@@ -27,6 +27,16 @@ word times, breaking after punctuation, the spoken word in the accent;
 clean (white + shadow), outline (white italic, black stroke -- reads on a
 light screen) and pill. Both are the frame's, so FIXED_TO_FRAME.
 
+Then the ad that started the thread (Gojiberry's "= GOATED LEADS"): a
+person, a partner equation over their head, and a phone filming the laptop
+through the real setup. `filmed-laptop` (effects) is that phone's view: a
+bezel, the keyboard deck and a glare, laid as an OVERLAY on the same box and
+pose as the live screen component under it -- the assembler has no nesting,
+so frame and screen tilt together by sharing both (the sway is the scene
+camera's, never the frame's alone, or the bezel would slide off the screen).
+float-card gained `join` and `logos_first` for the equation
+("[Claude] + [Quotient] = goated marketing").
+
 ---
 
 ## 2026-12-15 — Export: the finished render, resized for where it ships
