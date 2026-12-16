@@ -54,7 +54,10 @@ const FIXED_TO_FRAME = new Set(["reel-caption-lane", "stack-list",
   "lower-third",
   // The creator app's text box is the frame's caption: a push into the screen
   // behind it must not crop or grow the words.
-  "tiktok-text"]);
+  "tiktok-text",
+  // The creator explainer's card over the person's head and the word-by-word
+  // captions under them are the frame's, the same way.
+  "float-card", "word-captions"]);
 export function isFixedToFrame(type: string): boolean { return FIXED_TO_FRAME.has(type); }
 /** A PUNCH-IN ON THE PERSON MOVES THE PERSON, NEVER THE GRAPHICS. Over a
  *  person, a whole-scene camera move is an editor punching in on the take;
@@ -135,6 +138,15 @@ import { config } from "../config.js";
  *  the direct path skipped it, so hand-authored/template-sibling logo
  *  components rendered an img with no src -- an invisible logo. */
 export function bakeDirectLogoData(comp: { type: string; data: Record<string, unknown> }): Record<string, unknown> {
+  // A float-card names its logos by domain; each gets the same logo.dev URL.
+  if (comp.type === "float-card") {
+    const bake = (card: any) => card && Array.isArray(card.logos)
+      ? { ...card, logos: card.logos.map((l: any) => (l && l.domain && !l.src ? { ...l, __url: buildLogoDevUrl({ domain: l.domain, size: 96, theme: "light" }, config.logoDevToken) } : l)) }
+      : card;
+    const d: Record<string, any> = { ...(comp.data || {}) };
+    if (Array.isArray(d.cards)) d.cards = d.cards.map(bake);
+    return bake(d);
+  }
   if (comp.type !== "logo") return comp.data;
   const ld: Record<string, any> = { ...(comp.data || {}) };
   const isProminent = ld.prominent === true || ld.prominent === "true";

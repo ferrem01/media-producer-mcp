@@ -6,6 +6,39 @@ session can pick up mid-thread.
 
 ---
 
+## 2026-12-16 — The creator-explainer cut: float-card and word-captions
+
+Marc pointed the UGC ad at two Reels by an AI-tools creator (@aiwithunnati).
+Measured, not guessed (the second Reel's edit model came with its post
+data): something new on screen every 1.5-3 s, the person sitting LOW with
+the top third free, and two pieces of graphic that carry it -- a card over
+their head whose content swaps on the words they say, and burned-in captions
+two to four words at a time with the spoken word lit up. The library had
+neither (tiktok-text boxes read as a meme; caption-karaoke and
+reel-caption-lane spread words evenly instead of on the take's times).
+
+`float-card` (props): one cream card, a small italic serif kicker over a
+heavy sans headline (PP Museum over Inter on the Quotient kit), swapping on
+each card's `at`; a card can carry logos by domain (baked to logo.dev URLs
+in bakeDirectLogoData, like the logo component), a typing field, a checklist
+that ticks, a screenshot or sticker, a button a cursor clicks.
+`word-captions` (captions): chunks of up to three words from the take's own
+word times, breaking after punctuation, the spoken word in the accent;
+clean (white + shadow), outline (white italic, black stroke -- reads on a
+light screen) and pill. Both are the frame's, so FIXED_TO_FRAME.
+
+Then the ad that started the thread (Gojiberry's "= GOATED LEADS"): a
+person, a partner equation over their head, and a phone filming the laptop
+through the real setup. `filmed-laptop` (effects) is that phone's view: a
+bezel, the keyboard deck and a glare, laid as an OVERLAY on the same box and
+pose as the live screen component under it -- the assembler has no nesting,
+so frame and screen tilt together by sharing both (the sway is the scene
+camera's, never the frame's alone, or the bezel would slide off the screen).
+float-card gained `join` and `logos_first` for the equation
+("[Claude] + [Quotient] = goated marketing").
+
+---
+
 ## 2026-12-15 — Export: the finished render, resized for where it ships
 
 X refused the lead-scoring launch film: it takes nothing wider than 1280 px

@@ -1,0 +1,112 @@
+<template>
+  <div class="wcp"></div>
+</template>
+
+<style scoped>
+  /* word-captions: the creator's burned-in captions -- two to four words at
+     a time on the beat of the voice, the word being said lit up. Timed by
+     the real words (a take's spine), never spread evenly: a caption that
+     runs ahead of the mouth reads as fake. */
+  .wcp { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+  .wcp-chunk { position: absolute; left: 0; right: 0; top: 50%; display: flex; flex-wrap: wrap; justify-content: center;
+    align-items: baseline; gap: 0.08em 0; padding: 0 4%; text-align: center; line-height: 1.08;
+    font-family: var(--wcp-font); font-weight: 800; letter-spacing: -0.01em; color: var(--wcp-ink); }
+  /* A word's own side margins, not the flex gap, keep the space: the lit
+     word scales up and must never touch its neighbours. */
+  .wcp-w { display: inline-block; white-space: nowrap; transform-origin: 50% 70%; margin: 0 0.15em; }
+  .wcp.is-clean .wcp-w { text-shadow: 0 0.04em 0.18em rgba(0,0,0,0.55), 0 0 0.06em rgba(0,0,0,0.35); }
+  .wcp.is-outline .wcp-w { font-style: italic; -webkit-text-stroke: 0.1em #000; paint-order: stroke fill;
+    text-shadow: 0 0.05em 0.1em rgba(0,0,0,0.4); }
+  .wcp.is-pill .wcp-w { padding: 0.02em 0.16em; border-radius: 0.2em; }
+</style>
+
+<script>
+  function createTimeline(el, data, ctx) {
+    var tl = gsap.timeline();
+    var root = el.querySelector('.wcp');
+    var style = data.style || 'clean';
+    root.classList.add('is-' + style);
+    var ACC = data.accent || (style === 'outline' ? '#ffe14d' : 'var(--mp-color-primary, #e2784e)');
+    var INK = data.text_color || (style === 'outline' ? '#ffffff' : '#ffffff');
+    root.style.setProperty('--wcp-ink', INK);
+    root.style.setProperty('--wcp-font', data.font || "var(--mp-font-family, 'Inter', system-ui, sans-serif)");
+    var num = function (v, d) { var n = Number(v); return isFinite(n) ? n : d; };
+
+    // The words: [{text, at, end?}] from the take, else text spread from at to end.
+    var words = Array.isArray(data.words) ? data.words.filter(function (w) { return w && String(w.text || '').trim(); }) : [];
+    if (!words.length && data.text) {
+      var parts = String(data.text).split(/\s+/).filter(Boolean);
+      var a = num(data.at, 0.1), e = num(data.end, ctx.duration - 0.1);
+      var step = (e - a) / Math.max(1, parts.length);
+      words = parts.map(function (t, i) { return { text: t, at: a + i * step }; });
+    }
+    words = words.map(function (w) { return { text: String(w.text).trim(), at: num(w.at, 0), end: num(w.end, NaN) }; })
+      .sort(function (x, y) { return x.at - y.at; });
+    if (!words.length) return tl;
+
+    // Chunks: up to max_words, breaking after punctuation (a phrase never
+    // straddles a sentence end).
+    var MAX = Math.max(1, num(data.max_words, 3));
+    var chunks = [], cur = [];
+    words.forEach(function (w) {
+      cur.push(w);
+      if (cur.length >= MAX || /[.,!?;:]["'”’)]*$/.test(w.text)) { chunks.push(cur); cur = []; }
+    });
+    if (cur.length) chunks.push(cur);
+
+    var CASE = data.uppercase ? 'uppercase' : 'none';
+    var built = chunks.map(function (ch) {
+      var d = document.createElement('div');
+      d.className = 'wcp-chunk';
+      d.style.textTransform = CASE;
+      var spans = ch.map(function (w) {
+        var s = document.createElement('span');
+        s.className = 'wcp-w';
+        s.textContent = data.strip_punctuation === false ? w.text : w.text.replace(/[.,;:]+$/, '');
+        d.appendChild(s);
+        return s;
+      });
+      root.appendChild(d);
+      return { el: d, spans: spans, words: ch };
+    });
+
+    // Size: a chunk's widest form fits the box width; the box height caps it.
+    function fit() {
+      var W = el.clientWidth, H = el.clientHeight;
+      if (!W || !H) return;
+      var base = num(data.font_size, 0) || Math.min(H * 0.42, W * 0.085);
+      root.style.fontSize = base + 'px';
+      built.forEach(function (b) {
+        b.el.style.fontSize = '';
+        var k = Math.min(1, (H * 0.96) / Math.max(1, b.el.offsetHeight));
+        if (k < 1) b.el.style.fontSize = k + 'em';
+        b.el.style.marginTop = (-b.el.offsetHeight / 2) + 'px';
+      });
+    }
+    fit();
+    requestAnimationFrame(fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+
+    var pill = style === 'pill';
+    built.forEach(function (b, i) {
+      var start = b.words[0].at;
+      var last = b.words[b.words.length - 1];
+      var next = built[i + 1];
+      var end = next ? next.words[0].at : (isFinite(last.end) ? last.end + 0.35 : Math.min(ctx.duration, last.at + 0.8));
+      gsap.set(b.el, { autoAlpha: 0 });
+      tl.fromTo(b.el, { autoAlpha: 0, y: '0.12em', scale: 0.94 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.12, ease: 'power2.out', immediateRender: false, onStart: fit }, start);
+      if (end < ctx.duration) tl.to(b.el, { autoAlpha: 0, duration: 0.03, ease: 'none' }, end);
+      // The word being said lights up, then goes back to ink.
+      b.spans.forEach(function (s, j) {
+        var w = b.words[j];
+        var off = j + 1 < b.words.length ? b.words[j + 1].at : end;
+        var on = pill ? { backgroundColor: ACC, color: '#ffffff', scale: 1.06 } : { color: ACC, scale: 1.08 };
+        var offSt = pill ? { backgroundColor: 'rgba(0,0,0,0)', color: INK, scale: 1 } : { color: INK, scale: 1 };
+        gsap.set(s, offSt);
+        tl.to(s, Object.assign({ duration: 0.06, ease: 'none' }, on), w.at);
+        if (off < end - 0.01) tl.to(s, Object.assign({ duration: 0.06, ease: 'none' }, offSt), off);
+      });
+    });
+    return tl;
+  }
+</script>
