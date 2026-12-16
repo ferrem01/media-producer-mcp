@@ -9,9 +9,11 @@
      runs ahead of the mouth reads as fake. */
   .wcp { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
   .wcp-chunk { position: absolute; left: 0; right: 0; top: 50%; display: flex; flex-wrap: wrap; justify-content: center;
-    align-items: baseline; gap: 0.08em 0.26em; padding: 0 4%; text-align: center; line-height: 1.08;
+    align-items: baseline; gap: 0.08em 0; padding: 0 4%; text-align: center; line-height: 1.08;
     font-family: var(--wcp-font); font-weight: 800; letter-spacing: -0.01em; color: var(--wcp-ink); }
-  .wcp-w { display: inline-block; white-space: nowrap; transform-origin: 50% 70%; }
+  /* A word's own side margins, not the flex gap, keep the space: the lit
+     word scales up and must never touch its neighbours. */
+  .wcp-w { display: inline-block; white-space: nowrap; transform-origin: 50% 70%; margin: 0 0.15em; }
   .wcp.is-clean .wcp-w { text-shadow: 0 0.04em 0.18em rgba(0,0,0,0.55), 0 0 0.06em rgba(0,0,0,0.35); }
   .wcp.is-outline .wcp-w { font-style: italic; -webkit-text-stroke: 0.1em #000; paint-order: stroke fill;
     text-shadow: 0 0.05em 0.1em rgba(0,0,0,0.4); }
