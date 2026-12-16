@@ -1,0 +1,165 @@
+<template>
+  <div class="flc"></div>
+</template>
+
+<style scoped>
+  /* float-card: the card a creator's explainer floats over their own head --
+     one cream card in the top third whose content swaps on the words they
+     say (a billing card on "paying", a typing field on "your own address",
+     two logos on "Google or Microsoft"). One slot, many cards: the swap
+     every second or two IS the pace of the format. */
+  .flc { position: absolute; inset: 0; display: flex; justify-content: center; align-items: flex-start; }
+  .flc-card { position: absolute; top: 0; left: 50%; box-sizing: border-box; width: 100%;
+    transform-origin: 50% 0; border-radius: 1.1em; padding: 1em 1.2em 1.1em;
+    background: var(--flc-bg); color: var(--flc-ink);
+    box-shadow: 0 1.2em 2.6em rgba(0,0,0,0.28), 0 0.2em 0.6em rgba(0,0,0,0.14);
+    font-family: var(--mp-font-family, 'Inter', system-ui, sans-serif); text-align: center; }
+  .flc.is-left .flc-card { text-align: left; }
+  .flc-kicker { font-family: var(--mp-font-heading, 'PP Museum', 'Newsreader', Georgia, serif); font-style: italic;
+    font-weight: 400; font-size: 0.9em; opacity: 0.72; line-height: 1.15; margin-bottom: 0.15em; }
+  .flc-head { font-weight: 800; font-size: 1.75em; line-height: 1.02; letter-spacing: -0.025em; }
+  .flc-card.is-caps .flc-head { text-transform: uppercase; }
+  .flc-sub { font-size: 0.78em; opacity: 0.66; margin-top: 0.35em; line-height: 1.25; }
+  .flc-acc { color: var(--flc-acc); }
+  .flc-logos { display: flex; justify-content: center; gap: 0.6em; margin-top: 0.55em; }
+  .flc.is-left .flc-logos { justify-content: flex-start; }
+  .flc-logo { display: flex; flex-direction: column; align-items: center; gap: 0.25em; }
+  .flc-logo-tile { width: 2.9em; height: 2.9em; border-radius: 0.6em; background: #fff; display: flex; align-items: center;
+    justify-content: center; box-shadow: 0 0.12em 0.4em rgba(0,0,0,0.14); }
+  .flc-logo-tile img { width: 64%; height: 64%; object-fit: contain; }
+  .flc-logo-label { font-size: 0.55em; opacity: 0.7; font-weight: 600; }
+  .flc-field { margin-top: 0.55em; background: #fff; border-radius: 0.55em; padding: 0.5em 0.7em; text-align: left;
+    font-weight: 600; font-size: 0.95em; color: #1c1b19; box-shadow: inset 0 0 0 0.06em rgba(0,0,0,0.12); min-height: 1.2em; }
+  .flc-field-ph { opacity: 0.38; }
+  .flc-caret { display: inline-block; width: 0.07em; height: 1em; background: currentColor; vertical-align: -0.12em; margin-left: 0.04em; }
+  .flc-list { margin-top: 0.5em; display: flex; flex-direction: column; gap: 0.32em; text-align: left; }
+  .flc-item { display: flex; align-items: center; gap: 0.5em; font-size: 0.78em; font-weight: 600; }
+  .flc-box { width: 1.15em; height: 1.15em; border-radius: 0.3em; box-shadow: inset 0 0 0 0.09em rgba(0,0,0,0.28); position: relative; flex: none; }
+  .flc-box-on { position: absolute; inset: 0; border-radius: 0.3em; background: var(--flc-ok); display: flex; align-items: center;
+    justify-content: center; color: #fff; font-size: 0.8em; font-weight: 800; }
+  .flc-img { margin-top: 0.55em; border-radius: 0.55em; overflow: hidden; box-shadow: 0 0.1em 0.5em rgba(0,0,0,0.16); background: #fff; }
+  .flc-img img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+  .flc-img.is-contain { background: none; box-shadow: none; border-radius: 0; }
+  .flc-img.is-contain img { object-fit: contain; object-position: center; }
+  .flc-btn { position: relative; display: inline-flex; margin-top: 0.6em; padding: 0.55em 1.3em; border-radius: 999px;
+    background: var(--flc-acc); color: #fff; font-weight: 800; font-size: 0.95em; }
+  .flc-cursor { position: absolute; width: 1.3em; height: 1.3em; right: -0.2em; bottom: -0.9em; pointer-events: none; }
+</style>
+
+<script>
+  function createTimeline(el, data, ctx) {
+    var tl = gsap.timeline();
+    var root = el.querySelector('.flc');
+    var dark = data.theme === 'dark';
+    root.style.setProperty('--flc-bg', data.card_color || (dark ? 'rgba(26,25,24,0.94)' : 'rgba(246,244,238,0.97)'));
+    root.style.setProperty('--flc-ink', data.text_color || (dark ? '#f6f4ee' : '#1c1b19'));
+    root.style.setProperty('--flc-acc', data.accent || 'var(--mp-color-primary, #e2784e)');
+    root.style.setProperty('--flc-ok', data.check_color || '#2fa86b');
+    if (data.align === 'left') root.classList.add('is-left');
+    var esc = function (s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
+    var rich = function (s) { return esc(s).replace(/\*([^*]+)\*/g, '<span class="flc-acc">$1</span>').replace(/\n/g, '<br>'); };
+    var num = function (v, d) { var n = Number(v); return isFinite(n) ? n : d; };
+
+    var list = Array.isArray(data.cards) && data.cards.length ? data.cards : [data];
+    var cards = list.map(function (c, i) {
+      var card = document.createElement('div');
+      card.className = 'flc-card' + (c.caps ? ' is-caps' : '');
+      var html = '';
+      if (c.kicker) html += '<div class="flc-kicker">' + rich(c.kicker) + '</div>';
+      if (c.headline) html += '<div class="flc-head">' + rich(c.headline) + '</div>';
+      if (c.sub) html += '<div class="flc-sub">' + rich(c.sub) + '</div>';
+      if (Array.isArray(c.logos) && c.logos.length) {
+        html += '<div class="flc-logos">' + c.logos.map(function (l) {
+          var src = l.src || l.__url || '';
+          return '<div class="flc-logo"><div class="flc-logo-tile">' + (src ? '<img src="' + esc(src) + '" alt="">' : '') +
+            '</div>' + (l.label ? '<div class="flc-logo-label">' + esc(l.label) + '</div>' : '') + '</div>';
+        }).join('') + '</div>';
+      }
+      if (c.field) html += '<div class="flc-field"><span class="flc-typed"></span><span class="flc-caret"></span><span class="flc-field-ph"></span></div>';
+      if (Array.isArray(c.checklist) && c.checklist.length) {
+        html += '<div class="flc-list">' + c.checklist.map(function (it) {
+          return '<div class="flc-item"><span class="flc-box"><span class="flc-box-on">&#10003;</span></span><span>' + esc(it.text || it) + '</span></div>';
+        }).join('') + '</div>';
+      }
+      if (c.image && c.image.src) {
+        var contain = c.image.fit === 'contain';
+        html += '<div class="flc-img' + (contain ? ' is-contain' : '') + '" style="height:' + num(c.image.height, 6) + 'em"><img src="' + esc(c.image.src) + '" alt=""></div>';
+      }
+      if (c.button) {
+        html += '<div><span class="flc-btn">' + esc(c.button.text || c.button) +
+          (c.button.click_at != null ? '<svg class="flc-cursor" viewBox="0 0 24 24"><path d="M4 2l16 9-7 2-3 7z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>' : '') +
+          '</span></div>';
+      }
+      card.innerHTML = html;
+      root.appendChild(card);
+      var at = num(c.at, i === 0 ? 0.1 : i * 1.6);
+      return { el: card, at: at, c: c };
+    }).sort(function (a, b) { return a.at - b.at; });
+
+    // Size: one em is a 22nd of the box width, so the card reads the same at
+    // any box; a card taller than the box shrinks to fit it.
+    function fit() {
+      var W = el.clientWidth, H = el.clientHeight;
+      if (!W || !H) return;
+      root.style.fontSize = (num(data.font_size, 0) || W / 22) + 'px';
+      cards.forEach(function (k) {
+        k.el.style.fontSize = '';
+        var h = k.el.offsetHeight;
+        if (h > H) k.el.style.fontSize = (H / h) + 'em';
+      });
+    }
+    fit();
+    requestAnimationFrame(fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+
+    var exitAt = num(data.exit_at, Infinity);
+    cards.forEach(function (k, i) {
+      var next = cards[i + 1];
+      var end = Math.min(next ? next.at : Infinity, exitAt, num(k.c.until, Infinity));
+      gsap.set(k.el, { autoAlpha: 0, xPercent: -50, x: 0 });
+      // In: a quick lift and settle -- the snap of a creator's edit app.
+      tl.fromTo(k.el, { autoAlpha: 0, y: '0.8em', scale: 0.9 },
+        { autoAlpha: 1, y: 0, scale: 1, duration: 0.26, ease: 'back.out(2)', immediateRender: false, onStart: fit }, k.at);
+      // Out: the next card replaces it (a cut, so two never stack), or it
+      // falls away at exit_at / until.
+      if (isFinite(end) && end < ctx.duration) {
+        tl.to(k.el, next && end === next.at
+          ? { autoAlpha: 0, duration: 0.04, ease: 'none' }
+          : { autoAlpha: 0, y: '-0.4em', scale: 0.96, duration: 0.16, ease: 'power2.in' }, next && end === next.at ? end : Math.max(k.at + 0.2, end - 0.16));
+      }
+      var c = k.c;
+      // A typing field: the text types in from type_at, a placeholder before.
+      if (c.field) {
+        var f = typeof c.field === 'string' ? { text: c.field } : c.field;
+        var typed = k.el.querySelector('.flc-typed');
+        var ph = k.el.querySelector('.flc-field-ph');
+        ph.textContent = f.placeholder || '';
+        var text = String(f.text || '');
+        var t0 = num(f.type_at, k.at + 0.3);
+        var per = num(f.per_char, 0.05);
+        var st = { n: 0 };
+        tl.to(st, { n: text.length, duration: Math.max(0.05, text.length * per), ease: 'none', immediateRender: false,
+          onUpdate: function () { var n = Math.round(st.n); typed.textContent = text.slice(0, n); ph.style.display = n ? 'none' : ''; } }, t0);
+      }
+      // A checklist: each box ticks at its own at.
+      if (Array.isArray(c.checklist)) {
+        var boxes = k.el.querySelectorAll('.flc-box-on');
+        c.checklist.forEach(function (it, j) {
+          gsap.set(boxes[j], { scale: 0, autoAlpha: 0 });
+          var ta = num(it.at, k.at + 0.4 + j * 0.35);
+          tl.to(boxes[j], { scale: 1, autoAlpha: 1, duration: 0.18, ease: 'back.out(3)' }, ta);
+        });
+      }
+      // A button the cursor clicks at click_at: it glides in, the button dips.
+      if (c.button && c.button.click_at != null) {
+        var cur = k.el.querySelector('.flc-cursor');
+        var btn = k.el.querySelector('.flc-btn');
+        var ca = num(c.button.click_at, k.at + 0.6);
+        tl.fromTo(cur, { x: '2.2em', y: '1.6em', autoAlpha: 0 }, { x: 0, y: 0, autoAlpha: 1, duration: 0.35, ease: 'power2.out', immediateRender: false }, Math.max(k.at, ca - 0.4));
+        tl.to(btn, { scale: 0.92, duration: 0.08, ease: 'power2.in' }, ca);
+        tl.to(btn, { scale: 1, duration: 0.18, ease: 'back.out(3)' }, ca + 0.08);
+      }
+    });
+    return tl;
+  }
+</script>

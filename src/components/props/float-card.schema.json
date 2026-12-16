@@ -1,0 +1,26 @@
+{
+  "type": "float-card",
+  "label": "Float card (the creator explainer's card over their head)",
+  "category": "props",
+  "description": "The card a creator's explainer floats over their own head in a vertical video: one cream card in the top third whose content SWAPS on the words they say, every second or two -- a billing card on 'paying', a typing field on 'your own address', two logos on 'Google or Microsoft', a ticking checklist on 'step by step'. The swap is the pace of the format. Each card: a small italic serif kicker over a heavy sans headline (*stars* colour a word), and optionally logos (by domain), a typing field, a checklist that ticks, a screenshot, or a button a cursor clicks. Place it in the top third over the person (x 8%, y 13%, width 84%); it is pinned to the frame, so a camera push never moves it. One float-card per scene; give its cards ats on the spoken words.",
+  "data": {
+    "cards": { "type": "array", "label": "The cards in order, each replacing the last at its at: [{at, kicker?, headline?, sub?, caps?, until?, logos?: [{domain|src, label?}], field?: {text, placeholder?, type_at?, per_char?} | string, checklist?: [{text, at?}], image?: {src, height? (em), fit? (cover | contain: a sticker or logo shown whole, no plate)}, button?: {text, click_at?}}]", "optional": true },
+    "kicker": { "type": "string", "label": "Single card shorthand: the italic serif kicker", "optional": true },
+    "headline": { "type": "string", "label": "Single card shorthand: the headline (*stars* colour a word, \\n breaks)", "optional": true },
+    "theme": { "type": "string", "label": "light (cream card, default) | dark", "optional": true, "enum": ["light", "dark"] },
+    "card_color": { "type": "string", "label": "Card fill override", "optional": true },
+    "text_color": { "type": "string", "label": "Type colour override", "optional": true },
+    "accent": { "type": "string", "label": "Colour of *starred* words and the button (default the brand primary)", "optional": true },
+    "check_color": { "type": "string", "label": "Checklist tick colour (default green)", "optional": true },
+    "align": { "type": "string", "label": "center (default) | left", "optional": true, "enum": ["center", "left"] },
+    "font_size": { "type": "number", "label": "Base size in px (default a 22nd of the box width)", "optional": true },
+    "exit_at": { "type": "number", "label": "Scene seconds the last card leaves (default: held to the cut)", "optional": true }
+  },
+  "example": {
+    "cards": [
+      { "at": 0.2, "kicker": "still paying", "headline": "*Google*", "sub": "every month?" },
+      { "at": 1.6, "kicker": "an email that ends in", "headline": "YOUR OWN DOMAIN", "field": { "text": "you@yourdomain.com" } },
+      { "at": 3.2, "kicker": "your step-by-step", "headline": "SETUP GUIDE", "checklist": [{ "text": "Deploy" }, { "text": "Add your domain" }] }
+    ]
+  }
+}

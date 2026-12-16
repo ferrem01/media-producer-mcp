@@ -1,0 +1,21 @@
+{
+  "type": "word-captions",
+  "label": "Word captions (a creator's burned-in captions, word by word)",
+  "category": "captions",
+  "description": "The burned-in captions of a creator's talking video: two to four words at a time on the beat of the voice, the word being said lit up. Timed by the real words of the take (give `words` the scene's spine: [{text, at}]), so the captions never run ahead of the mouth. Styles: clean (white heavy sans with a soft shadow, the spoken word in the accent, default), outline (white italic with a black stroke, the spoken word yellow) and pill (the spoken word on an accent pill). Chunks break after punctuation, so a phrase never straddles a sentence. Place it in the lower middle over the person (x 6%, y 66%, width 88%, height 9%); it is pinned to the frame.",
+  "data": {
+    "words": { "type": "array", "label": "The spoken words with their times: [{text, at, end?}] (scene seconds) -- the take's spine", "optional": true },
+    "text": { "type": "string", "label": "Fallback without word times: the line, spread evenly from at to end", "optional": true },
+    "at": { "type": "number", "label": "With text: when the first word lands (default 0.1)", "optional": true },
+    "end": { "type": "number", "label": "With text: when the last word lands (default the scene's end)", "optional": true },
+    "style": { "type": "string", "label": "clean (default) | outline | pill", "optional": true, "enum": ["clean", "outline", "pill"] },
+    "max_words": { "type": "number", "label": "Words per chunk at most (default 3)", "optional": true },
+    "accent": { "type": "string", "label": "The spoken word's colour (default the brand primary; outline: yellow)", "optional": true },
+    "text_color": { "type": "string", "label": "The other words' colour (default white)", "optional": true },
+    "font": { "type": "string", "label": "Font family (default the brand font)", "optional": true },
+    "font_size": { "type": "number", "label": "Size in px (default from the box)", "optional": true },
+    "uppercase": { "type": "boolean", "label": "Caps", "optional": true },
+    "strip_punctuation": { "type": "boolean", "label": "Drop trailing commas and full stops (default true)", "optional": true }
+  },
+  "example": { "words": [{ "text": "Your", "at": 0.2 }, { "text": "peers", "at": 0.45 }, { "text": "are", "at": 0.7 }, { "text": "running", "at": 0.85 }, { "text": "marketing", "at": 1.2 }, { "text": "with", "at": 1.5 }, { "text": "AI.", "at": 1.7 }], "style": "clean" }
+}
