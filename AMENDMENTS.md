@@ -6,6 +6,40 @@ session can pick up mid-thread.
 
 ---
 
+## 2026-12-16 — The screen pin: a phone filming a real laptop
+
+Marc on the Nia cut's laptop beats: "make it almost like someone's holding a
+phone, recording their actual laptop ... a certain shape to it and a certain
+lighting." Drawn chrome (filmed-laptop's bezel and keyboard on a posed box)
+reads as a graphic, however good. A photograph reads as a room.
+
+`pin` (component level, core/screen-pin.ts): the component lays out at a real
+screen's size (`width`, `aspect`, default 1440 at 16:10) and one CSS matrix3d
+lands its four corners on four points of the frame (`corners`, percent, TL TR
+BR BL) -- the corners of a blank laptop screen in a photo. The photo is the
+shot; the screen is live. `region` puts a component on part of that screen,
+in perspective, so an app's chrome and the page inside it (quotient-app-shell
+and quotient-flow) are two components pinned to the same corners -- components
+cannot nest. `handheld` (0-1) sways the pin the way a phone in a hand sways:
+a function of time alone, applied about the frame's centre, so the photo
+(pinned past the frame's edges) and its screen move as one object at the same
+value. filmed-laptop with bezel 0 and keyboard false is the panel's sheen,
+pinned on the same corners.
+
+Measured on the way (the local still harness, the Nia s3 beat):
+- A pinned component measured the frame-wide wrapper, not its screen: the
+  flow laid out a 1000x1750 stage and drew nothing on the screen. The
+  component's `el` is now the screen box (or its zoom layer).
+- The render's camera box overscans the frame by 20px; a pin computed in frame
+  pixels landed 20px up and left. The pin script takes the wrapper's layout
+  offset out at boot (the Studio composite has no overscan and gets 0).
+- The global max-width clamp squeezed a photo pinned past the frame to the
+  camera box's width, leaving a black bar where the sway pulled it in.
+- `pose` on a pinned component is ignored (a tilt would tip the frame).
+- The add tool's component schema did not list `pose`: zod dropped it, so a
+  laptop beat added with a tilt rendered flat. `pose` and `pin` are both in
+  it now (test/screen-pin.test.ts guards it).
+
 ## 2026-12-16 — The creator-explainer cut: float-card and word-captions
 
 Marc pointed the UGC ad at two Reels by an AI-tools creator (@aiwithunnati).
