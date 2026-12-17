@@ -15,7 +15,7 @@
 
 import { sampleWorkDir } from "./sample-work.js";
 import { captionsYieldToCover } from "./caption-yield.js";
-import { fitBoxFor, wrapInFitBox } from "./fit-box.js";
+import { placeComponentHtml, hasPin, pinScript, readPin } from "./screen-pin.js";
 import { stickerData, ensureStickerFiles } from "./sticker-library.js";
 import { bindSpeakerLayerData, isSpeakerLayer, speakerRendersInside } from "./speaker-layer.js";
 import { normalizeHtmlUrls } from "./normalize-urls.js";
@@ -399,7 +399,7 @@ export async function assembleScene(options: AssembleOptions): Promise<string> {
     componentBlocks.push(
       `  <!-- Component: ${comp.type} (${comp.id}) -->\n` +
       `  <div class="mp-component" data-cid="${comp.id}"${isBackdrop ? ` data-mp-backdrop="1" data-ctype="${comp.type}"` : ""}${(comp as any).frame_anchor ? ` data-mp-frame="${String((comp as any).frame_anchor).replace(/"/g, "")}"` : ""}${isCutInProof(comp) ? ` data-mp-cutaway="1"` : ""}${pinnedToFrame(comp, scene, personInRig) ? ` data-mp-fixed="1"` : ""} style="${posStyle}${isCutInProof(comp) ? "; background:#fff" : ""}">\n` +
-      `    ${wrapInFitBox(boundHtml, fitBoxFor(comp as any, canvas))}\n` +
+      `    ${placeComponentHtml(comp as any, boundHtml, canvas)}\n` +
       `  </div>`
     );
 
@@ -588,6 +588,7 @@ __mpAfterFonts(function() {
 
 ${componentScripts.join("\n\n")}
 ${wrapperChoreoScript(scene.components, scene.duration_seconds, "", canvas.width, canvas.height)}
+${hasPin(scene.components) ? pinScript("master", "document.body", scene.duration_seconds, canvas) : ""}
   // Fold any orphan animations the components created (loose gsap.to/from not
   // added to the master) ONTO the master, so the renderer -- which seeks the
   // master deterministically -- captures them frame-accurately instead of
@@ -894,7 +895,8 @@ export function wrapperChoreoScript(
     .filter((c) => c.pose || c.enter || c.exit || (c as any).data?.cut_top != null || (c as any).frame_anchor || isScatterLane(c))
     .map((c) => ({
       cid: `${cidPrefix}${c.id}`,
-      pose: c.pose || null,
+      // A pinned component's place is its screen; a tilt would tip the frame.
+      pose: readPin((c as any).pin) ? null : (c.pose || null),
       enter: c.enter || null,
       exit: c.exit || null,
       frame: (c as any).frame_anchor || null,
@@ -2530,6 +2532,9 @@ export function buildPositionStyle(comp: SceneComponent): string {
   const parts: string[] = [];
   const pos = comp.position;
   const z = comp.z_index ?? 0;
+  // A pinned component's wrapper is the frame: its screen box inside
+  // carries the place (core/screen-pin.ts), and the zoom goes in there too.
+  if (readPin(comp.pin)) return `left:0; top:0; width:100%; height:100%; pointer-events:none; z-index:${z}`;
 
   if (!pos) {
     // Default: fill entire scene
@@ -2674,6 +2679,12 @@ export function buildComponentScript(
   return `  // ── ${comp.type} (${comp.id}) ──
   (function() {
     var el = document.querySelector('[data-cid="${comp.id}"]');
+    // A pinned component lays out on its screen (core/screen-pin.ts): the
+    // screen box (or the zoom layer inside it) is its el, not the frame-wide wrapper.
+    if (el && el.firstElementChild && el.firstElementChild.classList.contains('mp-pin')) {
+      el = el.firstElementChild;
+      if (el.firstElementChild && el.firstElementChild.classList.contains('mp-pin-zoom')) el = el.firstElementChild;
+    }
     // A legacy widget lays out in its design box (core/fit-box.ts): that box is its el.
     if (el && el.firstElementChild && el.firstElementChild.classList.contains('mp-fit')) {
       // Exact scale from the slot's real layout size (a % slot resolves against

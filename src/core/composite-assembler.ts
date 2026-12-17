@@ -13,7 +13,7 @@
  */
 
 import { captionsYieldToCover } from "./caption-yield.js";
-import { fitBoxFor, wrapInFitBox } from "./fit-box.js";
+import { placeComponentHtml, hasPin, pinScript } from "./screen-pin.js";
 import { stickerData, ensureStickerFiles } from "./sticker-library.js";
 import { bindSpeakerLayerData, isSpeakerLayer, speakerRendersInside } from "./speaker-layer.js";
 import { normalizeHtmlUrls } from "./normalize-urls.js";
@@ -232,7 +232,7 @@ export async function assembleComposite(options: CompositeOptions): Promise<stri
 
       componentBlocks.push(
         `    <div class="mp-component" data-cid="${scopedCid}"${BACKDROP_TYPES.has(comp.type) ? ' data-mp-backdrop="1"' : ""}${isCutInProof(comp) ? ' data-mp-cutaway="1"' : ""}${pinnedToFrame(comp, scene, personInRig) ? ' data-mp-fixed="1"' : ""} style="${posStyle}${isCutInProof(comp) ? "; background:#fff" : ""}">\n` +
-        `      ${wrapInFitBox(boundHtml, fitBoxFor(comp as any, canvas))}\n` +
+        `      ${placeComponentHtml(comp as any, boundHtml, canvas)}\n` +
         `    </div>`
       );
 
@@ -259,6 +259,9 @@ export async function assembleComposite(options: CompositeOptions): Promise<stri
     // The generator emits master.* calls -- rewrite to sceneTl like the rest.
     const choreo = wrapperChoreoScript(scene.components, scene.duration_seconds, `${scene.id}__`, canvas.width, canvas.height);
     if (choreo) componentScripts.push(choreo.replace(/master\./g, "sceneTl."));
+    if (hasPin(scene.components)) {
+      componentScripts.push(pinScript("sceneTl", `document.querySelector('.mp-scene[data-scene-id="${scene.id}"]')`, scene.duration_seconds, canvas));
+    }
 
     // Media source-maps: stamp each edited video with data-mp-edl so the
     // preview's sync loop plays it through its edit (condensed screencasts).

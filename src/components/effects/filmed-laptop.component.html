@@ -49,9 +49,9 @@
     root.style.setProperty('--fl-glare', String(glare));
     root.style.setProperty('--fl-base-h', (data.keyboard === false ? 0 : (Number(data.keyboard_height) || 30)) + '%');
     if (data.keyboard === false) root.querySelector('.fl-base').style.display = 'none';
-    // The phone's sway is the scene camera's (a slow pan moves the screen and
-    // this frame together); moving the frame alone would slide the bezel off
-    // the screen it frames.
+    // The phone's sway is never this frame's own: moving it alone would slide
+    // the bezel off the screen it frames. Pinned to a photo, pin.handheld
+    // sways photo, screen and this sheen as one (core/screen-pin.ts).
     return tl;
   }
 </script>

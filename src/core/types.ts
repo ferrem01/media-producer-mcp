@@ -199,6 +199,10 @@ export interface SceneComponent {
    *  frames, where desktop-sized type is unreadable. */
   zoom?: number;
   pose?: ComponentPose;
+  /** Pinned onto a screen in a photo (core/screen-pin.ts): laid out at the
+   *  screen's size and mapped onto its four corners; replaces position and
+   *  pose. */
+  pin?: import("./screen-pin.js").ComponentPin;
   enter?: ComponentAnimation;
   exit?: ComponentAnimation;
   /** A cutaway on a tall frame is FRAMED on one of its own [data-anchor]

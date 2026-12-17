@@ -169,6 +169,33 @@ const anchorsSchema = z.record(z.object({
   offset: z.number().optional(),
 })).optional().describe("Word anchors by data path ('at', 'lines[1].at', 'enter.at'): {word, occurrence?, edge?, offset?}. The time lands on that spoken word when the scene's words are known (now, or when the take lands); keep a numeric value in the data so it plays before then.");
 
+/** Component 3D pose: the standing tilt, and optionally the ARRIVAL --
+ *  the pose it starts in, eased to the standing pose (the object settling
+ *  flat, a shadow floor tightening under it). Wrapper level: any
+ *  component. */
+const poseObject = z.object({
+  rotate_x: z.number().optional(),
+  rotate_y: z.number().optional(),
+  from: z.object({ rotate_x: z.number().optional(), rotate_y: z.number().optional(), scale: z.number().optional() }).optional()
+    .describe("The pose the object ARRIVES in (e.g. {rotate_x: 28, rotate_y: -12}); it eases to the standing pose over duration"),
+  duration: z.number().optional().describe("Seconds the arrival takes (default 1.2)"),
+  at: z.number().optional().describe("Scene seconds the arrival starts (default: the component's entrance)"),
+  ease: z.string().optional().describe("GSAP ease for the arrival (default power3.out)"),
+  floor: z.boolean().optional().describe("A soft shadow under the object that tightens as it settles (default true when from is set)"),
+});
+/** A screen pin (core/screen-pin.ts): the component laid out at a real
+ *  screen's size and mapped onto four points of the frame -- the corners of
+ *  a laptop screen in a photo -- with an optional handheld sway. */
+const pinObject = z.object({
+  corners: z.array(z.tuple([z.number(), z.number()])).length(4)
+    .describe("The screen's corners in the frame, percent [x, y]: top-left, top-right, bottom-right, bottom-left"),
+  width: z.number().optional().describe("The width the component lays out at, px (default 1440)"),
+  aspect: z.number().optional().describe("The screen's width / height (default 1.6, a 16:10 laptop)"),
+  handheld: z.number().min(0).max(1).optional().describe("Handheld sway 0-1; give the photo (pinned past the frame's edges) and its screen the same value so they move as one"),
+  region: z.tuple([z.number(), z.number(), z.number(), z.number()]).optional()
+    .describe("The part of the screen this component fills, percent of the screen [x, y, width, height]: an app's page in its chrome's content well, both pinned to the same corners"),
+});
+
 export const componentSchema = z.object({
   id: z.string(),
   type: z.string(),
@@ -179,6 +206,8 @@ export const componentSchema = z.object({
   exit: animationSchema,
   anchors: anchorsSchema,
   zoom: z.number().optional().describe("CSS zoom on the wrapper (a tall frame sets 1.8 so fixed-pixel type reads on a phone); the box stays where the layout put it"),
+  pose: poseObject.optional().describe("3D pose: the standing tilt and, with from, the arrival it eases in from"),
+  pin: pinObject.optional().describe("Pin the component onto a screen in a photo: its four corners in the frame (percent), the layout width and aspect, and a handheld sway shared with the photo. Replaces position and pose."),
 });
 
 /** A beat: one thought inside a scene's continuous take (see SceneBeat). */
@@ -199,21 +228,8 @@ const parseJsonParam = (v: unknown): unknown => {
   try { return JSON.parse(s); } catch { return v; }
 };
 
-/** Component 3D pose: the standing tilt, and optionally the ARRIVAL --
- *  the pose it starts in, eased to the standing pose (the object settling
- *  flat, a shadow floor tightening under it). Wrapper level: any
- *  component. */
-const poseObject = z.object({
-  rotate_x: z.number().optional(),
-  rotate_y: z.number().optional(),
-  from: z.object({ rotate_x: z.number().optional(), rotate_y: z.number().optional(), scale: z.number().optional() }).optional()
-    .describe("The pose the object ARRIVES in (e.g. {rotate_x: 28, rotate_y: -12}); it eases to the standing pose over duration"),
-  duration: z.number().optional().describe("Seconds the arrival takes (default 1.2)"),
-  at: z.number().optional().describe("Scene seconds the arrival starts (default: the component's entrance)"),
-  ease: z.string().optional().describe("GSAP ease for the arrival (default power3.out)"),
-  floor: z.boolean().optional().describe("A soft shadow under the object that tightens as it settles (default true when from is set)"),
-});
 const poseSchema = z.preprocess(parseJsonParam, poseObject.nullable()).optional();
+const pinSchema = z.preprocess(parseJsonParam, pinObject.nullable()).optional();
 
 /** Scene audio hints (voiceover text + sync points). */
 const audioHintsSchema = z.preprocess(parseJsonParam, z.object({
@@ -1465,6 +1481,7 @@ export function createMcpServer(): McpServer {
       z_index: z.number().optional(),
       enter: animationSchema,
       exit: animationSchema,
+      pin: pinSchema.describe("Pin the component onto a screen in a photo (a laptop on a desk): corners [[x,y] x4, percent, TL TR BR BL], width (layout px, default 1440), aspect (default 1.6), handheld 0-1 (the same on the photo, pinned past the frame edges, so both sway as one), region [x,y,w,h] percent of the screen (a page inside an app shell on the same corners). Replaces position and pose. Pass null to clear."),
       pose: poseSchema.describe("Component 3D pose: the standing tilt (rotate_x / rotate_y degrees) and, with from, the ARRIVAL it eases in from (the naano landing page: from {rotate_x: 28, rotate_y: -12} to flat over 1.2 s, a shadow floor under it). Pass null to clear."),
 
       // Overlay-level updates
@@ -1937,6 +1954,11 @@ export function createMcpServer(): McpServer {
           if (params.pose !== undefined) {
             if (params.pose === null) delete (comp as any).pose;
             else (comp as any).pose = params.pose;
+            updated = true;
+          }
+          if (params.pin !== undefined) {
+            if (params.pin === null) delete (comp as any).pin;
+            else (comp as any).pin = params.pin;
             updated = true;
           }
           if (params.anchors !== undefined) {
